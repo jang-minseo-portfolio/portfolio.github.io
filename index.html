@@ -54,18 +54,26 @@ h2{font-weight:900;font-size:24px;line-height:1.4;margin-bottom:14px}
 .dt.on::after{background:#fff}
 @media(min-width:800px){.intro{left:32px;bottom:38px}.dots{right:28px;bottom:36px}}
 
+.arr{position:absolute;top:0;bottom:0;z-index:3;width:clamp(56px,9vw,120px);border:0;background:none;display:grid;place-items:center;opacity:0;transition:opacity .25s;cursor:pointer}
+.arr.l{left:0}.arr.r{right:0}
+.arr:hover,.arr:focus-visible{opacity:1}
+.arr svg{width:36px;height:36px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 6px rgba(0,0,0,.6))}
+@media(hover:none){.arr{opacity:.75}}
 .reel{padding-top:40px}
 .rv{aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line);color:var(--mut);display:grid;place-items:center;font-size:15px}
 .rv iframe,.rv video{width:100%;height:100%;border:0;background:#000}
 
 .tabs{position:sticky;top:0;z-index:20;background:rgba(10,10,10,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);min-height:52px}
 .bar{display:flex;align-items:center;gap:12px;padding-top:8px;padding-bottom:8px}
-.tabrow{display:flex;gap:8px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+.tabrow{display:flex;gap:0;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
 .tabrow::-webkit-scrollbar{display:none}
 .tag{margin-bottom:4px;opacity:.9}
 @media(max-width:799px){.lg{padding:3px 8px;font-size:11px}.langs{flex:none}}
-.tab{flex:none;border:1px solid #3a3a3a;background:#111;border-radius:99px;padding:6px 15px;font-size:14px}
-.tab.on{background:#f2f2f2;border-color:#f2f2f2;color:#0a0a0a;font-weight:700}
+.tab{flex:none;position:relative;border:0;background:none;border-radius:0;padding:6px 15px;font-size:14px;color:rgba(255,255,255,.6);transition:color .25s,text-shadow .25s}
+.tab:first-child{padding-left:0}
+.tab+.tab::before{content:"";position:absolute;left:0;top:50%;height:14px;width:1px;background:rgba(255,255,255,.28);transform:translateY(-50%)}
+.tab:hover,.tab:focus-visible{color:#fff;text-shadow:0 0 10px rgba(255,255,255,.85),0 0 22px rgba(255,255,255,.4)}
+.tab.on{color:#fff;font-weight:700}
 .cat{scroll-margin-top:62px;padding-top:44px}
 .cat h3{font-weight:900;font-size:24px;line-height:1.3}
 .cat h3 small{font-weight:400;font-size:13px;color:var(--mut);margin-left:8px}
@@ -169,7 +177,8 @@ h2{font-weight:900;font-size:24px;line-height:1.4;margin-bottom:14px}
 <header class="hero" id="hero">
   <button class="slides" id="slides"></button>
   <div class="veil"></div>
-  <div class="intro" id="intro"><div class="tag">[Jang Min Seo]</div><div class="hl" id="hl"></div><h1 id="name"></h1><p id="role"></p></div>
+  <div class="intro" id="intro"><div class="hl" id="hl"></div><h1 id="name"></h1><p id="role"></p></div>
+  <button class="arr l" id="al"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 4 7 12 15 20"/></svg></button><button class="arr r" id="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 4 17 12 9 20"/></svg></button>
   <div class="dots" id="dots"></div>
 </header>
 <main>
@@ -222,7 +231,7 @@ function slide(n){const L=S.categories.length;
   if(n>=L){pos=L+1;sl=0}else if(n<0){pos=0;sl=L-1}else{pos=n+1;sl=n}
   trk.style.setProperty("--i",pos);
   document.querySelectorAll(".dt").forEach((e,i)=>e.classList.toggle("on",i===sl));
-  $("hl").textContent=pad(sl+1)+"  "+t(S.categories[sl].name)}
+  $("hl").textContent=t(S.categories[sl].name)}
 
 function build(){
   const u=UI[lang];
@@ -232,7 +241,7 @@ function build(){
   $("kana").textContent=S.kana||"";$("photo").alt=u.photo;
   $("reelH").textContent=u.reel;$("flowH").textContent=u.flow;$("thanks").textContent=u.thanks;
   $("sh").textContent=u.sheet;$("close").textContent=u.close;$("copy").textContent=u.copy;$("back").textContent=u.back;$("up").setAttribute("aria-label",u.up);
-  $("tabs").setAttribute("aria-label",u.cats);$("sheet").setAttribute("aria-label",u.sheet);
+  $("tabs").setAttribute("aria-label",u.cats);$("al").setAttribute("aria-label",u.prev);$("ar").setAttribute("aria-label",u.next);$("sheet").setAttribute("aria-label",u.sheet);
 
   const sd=$("slides"),dt=$("dots");sd.innerHTML="";dt.innerHTML="";
   trk=h("div","trk");sd.appendChild(trk);
@@ -342,9 +351,12 @@ function renderDetail(i){
   [[-1,u.prev],[1,u.next]].forEach(([k,lb])=>{const b=h("button");b.append(h("small",0,lb),flat[(i+k+L)%L].title);b.onclick=()=>goW((i+k+L)%L);nv.appendChild(b)});
   if(L>1)d.appendChild(nv);
 }
+function pauseReel(){const f=$("rv").querySelector("iframe"),v=$("rv").querySelector("video");
+  if(f&&f.contentWindow)try{f.contentWindow.postMessage(JSON.stringify({method:"pause"}),"*")}catch(e){}
+  if(v)v.pause()}
 function route(){
   const m=/^#work-(\d+)$/.exec(location.hash),i=m?+m[1]-1:-1,dv=$("dv");
-  if(i>=0&&i<flat.length){cur=i;renderDetail(i);dv.hidden=false;dv.scrollTop=0;document.body.style.overflow="hidden"}
+  if(i>=0&&i<flat.length){pauseReel();cur=i;renderDetail(i);dv.hidden=false;dv.scrollTop=0;document.body.style.overflow="hidden"}
   else{dv.hidden=true;$("dc").innerHTML="";document.body.style.overflow=""}
 }
 const openW=i=>{location.hash="work-"+(i+1)};
@@ -361,16 +373,10 @@ document.addEventListener("keydown",e=>{
 ["contextmenu","dragstart"].forEach(ev=>document.addEventListener(ev,e=>{if(e.target.tagName==="IMG"||e.target.closest(".ba,video"))e.preventDefault()}));
 
 /* 첫 화면 */
-let sx0=null,dx=0,dragged=false;
-const sd0=$("slides");
-sd0.addEventListener("pointerdown",e=>{sx0=e.clientX;dx=0;dragged=false;trk.style.transition="none";sd0.setPointerCapture(e.pointerId)});
-sd0.addEventListener("pointermove",e=>{if(sx0===null)return;dx=e.clientX-sx0;if(Math.abs(dx)>6)dragged=true;trk.style.setProperty("--dx",dx+"px")});
-const endDrag=()=>{if(sx0===null)return;const w=sd0.clientWidth;sx0=null;trk.style.transition="";trk.style.setProperty("--dx","0px");
-  if(dx<-w*.12)slide(sl+1);else if(dx>w*.12)slide(sl-1);else trk.style.setProperty("--i",pos)};
-sd0.addEventListener("pointerup",endDrag);sd0.addEventListener("pointercancel",endDrag);
-sd0.onclick=()=>{if(!dragged)openW(fi[sl])};
+$("slides").onclick=()=>openW(fi[sl]);
+$("al").onclick=()=>slide(sl-1);$("ar").onclick=()=>slide(sl+1);
 $("up").onclick=()=>scrollTo({top:0,behavior:RM?"auto":"smooth"});
-if(!RM)setInterval(()=>{if(!document.hidden&&$("dv").hidden&&sx0===null&&scrollY<innerHeight*.7)slide(sl+1)},4800);
+if(!RM)setInterval(()=>{if(!document.hidden&&$("dv").hidden&&scrollY<innerHeight*.7)slide(sl+1)},4800);
 
 function spy(){
   if(!secs.length)return;

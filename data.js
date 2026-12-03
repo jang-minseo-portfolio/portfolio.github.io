@@ -93,7 +93,7 @@ window.SITE = {
    },
    "works": [
     {
-     "src": "img/work01.svg",
+     "src": "img/cleanup.jpg",
      "tools": "Nuke",
      "summary": {
       "ko": "촬영 영상에서 불필요한 물체와 얼룩을 지운 작업입니다.",
@@ -134,7 +134,7 @@ window.SITE = {
    },
    "works": [
     {
-     "src": "img/work02.svg",
+     "src": "img/roto.jpg",
      "tools": "Nuke",
      "summary": {
       "ko": "움직이는 인물의 윤곽을 프레임마다 따낸 작업입니다.",
@@ -158,7 +158,7 @@ window.SITE = {
    },
    "works": [
     {
-     "src": "img/work03.svg",
+     "src": "img/wire_removal.jpg",
      "tools": "Nuke",
      "summary": {
       "ko": "인물을 지탱하던 와이어를 배경을 복원해 지운 작업입니다.",
@@ -182,7 +182,7 @@ window.SITE = {
    },
    "works": [
     {
-     "src": "img/work04.svg",
+     "src": "img/matte.jpg",
      "tools": "Nuke",
      "summary": {
       "ko": "3D 공간 위에 배경을 그려 넣어 새로운 장면을 만든 작업입니다.",
@@ -206,7 +206,7 @@ window.SITE = {
    },
    "works": [
     {
-     "src": "img/work05.svg",
+     "src": "img/keying.jpg",
      "tools": "Nuke",
      "summary": {
       "ko": "그린 스크린 인물을 깔끔하게 따내고 피부를 다듬은 작업입니다.",
