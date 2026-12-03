@@ -13,23 +13,47 @@ window.SITE = {
   "en": "I composite live-action footage with CG backgrounds so they sit together naturally. I want to help finish the picture in Japan's VFX and CG studios."
  },
  "tools": [
-  "Nuke",
+  "CLIP STUDIO PAINT",
+  "Photoshop",
+  "Illustrator",
+  "Premiere Pro",
   "After Effects",
-  "Photoshop"
+  "Maya",
+  "Substance 3D Painter",
+  "Nuke",
+  "Unreal Engine"
  ],
  "reel": "",
  "education": [
   {
-   "period": "20XX – 20XX",
+   "period": "2018 ",
    "school": {
-    "ko": "○○대학교",
-    "ja": "○○大学",
-    "en": "○○ University"
+    "ko": "울산애니원고등학교 입학",
+    "ja": "蔚山アニウォン高等学校 入学",
+    "en": "Entered Ulsan Anione Highschool"
+
+   "period": "2021 ",
+   "school": {
+    "ko": "울산애니원고등학교 졸업",
+    "ja": "蔚山アニウォン高等学校 卒業",
+    "en": "Graduated from Ulsan Anione Highschool"
+
+   "period": "2021 ",
+   "school": {
+    "ko": "한성대학교 입학",
+    "ja": "漢城大学 入学",
+    "en": "Entered Hansung University"
+
+   "period": "2026 ",
+   "school": {
+    "ko": "한성대학교 졸업",
+    "ja": "漢城大学 卒業",
+    "en": "Graduated from Hansung University"
    },
    "major": {
-    "ko": "○○학과",
-    "ja": "○○学科",
-    "en": "Dept. of ○○"
+    "ko": "영상・애니메이션디자인트랙",
+    "ja": "映像・アニメーションデザイントラック",
+    "en": "Time-Based Media & Animation Design Track"
    }
   }
  ],
@@ -41,9 +65,12 @@ window.SITE = {
     "en": "Languages"
    },
    "value": {
-    "ko": "한국어(모국어) / 일본어(레벨 입력)",
-    "ja": "韓国語（母語）／ 日本語（レベルを入力）",
-    "en": "Korean (native) / Japanese (enter level)"
+    "ko": "한국어 - 모국어
+일본어 - Japanese (JLPT N3 / N2 응시 예정)",
+    "ja": "韓国語 — ネイティブ
+日本語 — JLPT N3取得 / N2受験予定（2026年12月）",
+    "en": "Korean — Native
+Japanese — JLPT N3 / N2 Candidate (Dec. 2026)"
    }
   },
   {
