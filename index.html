@@ -58,9 +58,12 @@ h2{font-weight:900;font-size:24px;line-height:1.4;margin-bottom:14px}
 .rv{aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line);color:var(--mut);display:grid;place-items:center;font-size:15px}
 .rv iframe,.rv video{width:100%;height:100%;border:0;background:#000}
 
-.tabs{position:sticky;top:0;z-index:20;background:rgba(10,10,10,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-top:48px}
-.tabs .wide{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
-.tabs .wide::-webkit-scrollbar{display:none}
+.tabs{position:sticky;top:0;z-index:20;background:rgba(10,10,10,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);min-height:52px}
+.bar{display:flex;align-items:center;gap:12px;padding-top:8px;padding-bottom:8px}
+.tabrow{display:flex;gap:8px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+.tabrow::-webkit-scrollbar{display:none}
+.tag{margin-bottom:4px;opacity:.9}
+@media(max-width:799px){.lg{padding:3px 8px;font-size:11px}.langs{flex:none}}
 .tab{flex:none;border:1px solid #3a3a3a;background:#111;border-radius:99px;padding:6px 15px;font-size:14px}
 .tab.on{background:#f2f2f2;border-color:#f2f2f2;color:#0a0a0a;font-weight:700}
 .cat{scroll-margin-top:62px;padding-top:44px}
@@ -162,16 +165,15 @@ h2{font-weight:900;font-size:24px;line-height:1.4;margin-bottom:14px}
 </style>
 </head>
 <body>
-<div class="top"><span class="tag">[Jang Min Seo]</span><div class="langs" id="langs" role="group" aria-label="Language"></div></div>
+<nav class="tabs" id="tabs"><div class="wide bar"><div class="tabrow" id="tabrow"></div><div class="langs" id="langs" role="group" aria-label="Language"></div></div></nav>
 <header class="hero" id="hero">
   <button class="slides" id="slides"></button>
   <div class="veil"></div>
-  <div class="intro" id="intro"><div class="hl" id="hl"></div><h1 id="name"></h1><p id="role"></p></div>
+  <div class="intro" id="intro"><div class="tag">[Jang Min Seo]</div><div class="hl" id="hl"></div><h1 id="name"></h1><p id="role"></p></div>
   <div class="dots" id="dots"></div>
 </header>
 <main>
   <section class="wide reel"><h2 id="reelH"></h2><div class="rv" id="rv"></div></section>
-  <nav class="tabs" id="tabs"><div class="wide"></div></nav>
   <div class="wide" id="gallery"></div>
   <section class="wide flow" id="flow"><h2 id="flowH"></h2><ol class="steps" id="steps"></ol></section>
 </main>
@@ -199,17 +201,18 @@ h2{font-weight:900;font-size:24px;line-height:1.4;margin-bottom:14px}
 <script>
 const S=window.SITE,$=id=>document.getElementById(id);
 const h=(tg,c,x)=>{const e=document.createElement(tg);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const AL="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share";
 const ICON='<svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 13 9 5 9-5"/></svg>';
 const UI={
-ko:{edu:"학력·기본 정보",reel:"데모릴",flow:"제작 프로세스",soon:"데모릴 준비 중입니다",thanks:"[끝까지 봐주셔서 진심으로 감사합니다.]",cart:n=>"의뢰서 · "+n+"건",sheet:"의뢰서에 담은 작품",close:"닫기",copy:"목록 복사",ok:"복사했어요",ng:"복사하지 못했어요",rm:"빼기",add:"의뢰서에 담기",del:"의뢰서에서 빼기",zoom:" 자세히 보기",more:"자세히 보기 →",back:"← 돌아가기",tools:"사용 툴",steps:"제작 순서",photo:"프로필 사진",cats:"작품 카테고리",prev:"이전 작업",next:"다음 작업",ba:"Before / After 비교",up:"맨 위로",video:"영상",image:"이미지"},
-ja:{edu:"学歴・基本情報",reel:"デモリール",flow:"制作プロセス",soon:"デモリールは準備中です",thanks:"[ご覧いただき、誠にありがとうございます。]",cart:n=>"依頼書 · "+n+"件",sheet:"依頼書に追加した作品",close:"閉じる",copy:"リストをコピー",ok:"コピーしました",ng:"コピーできませんでした",rm:"外す",add:"依頼書に追加",del:"依頼書から外す",zoom:" の詳細を見る",more:"詳しく見る →",back:"← 戻る",tools:"使用ツール",steps:"制作手順",photo:"プロフィール写真",cats:"作品カテゴリ",prev:"前の作品",next:"次の作品",ba:"Before / After 比較",up:"ページの先頭へ",video:"動画",image:"画像"},
-en:{edu:"Education & Profile",reel:"Demo Reel",flow:"Process",soon:"Demo reel coming soon",thanks:"[Thank you very much for visiting.]",cart:n=>"Request · "+n,sheet:"Works added to request",close:"Close",copy:"Copy list",ok:"Copied",ng:"Copy failed",rm:"Remove",add:"Add to request",del:"Remove from request",zoom:": view details",more:"View details →",back:"← Back",tools:"Tools",steps:"Steps",photo:"Profile photo",cats:"Work categories",prev:"Previous",next:"Next",ba:"Before / After comparison",up:"Back to top",video:"Video",image:"Image"}};
+ko:{edu:"학력·기본 정보",reel:"데모릴",flow:"제작 프로세스",soon:"데모릴 준비 중입니다",thanks:"[끝까지 봐주셔서 진심으로 감사합니다.]",cart:n=>"의뢰서 · "+n+"건",sheet:"의뢰서에 담은 작품",close:"닫기",copy:"목록 복사",ok:"복사했어요",ng:"복사하지 못했어요",rm:"빼기",add:"의뢰서에 담기",del:"의뢰서에서 빼기",zoom:" 자세히 보기",more:"자세히 보기 →",back:"← 돌아가기",tools:"사용 툴",steps:"제작 순서",photo:"프로필 사진",cats:"작품 카테고리",prev:"이전 작업",next:"다음 작업",ba:"Before / After 비교",up:"맨 위로",video:"영상",image:"이미지",final:"완성 영상"},
+ja:{edu:"学歴・基本情報",reel:"デモリール",flow:"制作プロセス",soon:"デモリールは準備中です",thanks:"[ご覧いただき、誠にありがとうございます。]",cart:n=>"依頼書 · "+n+"件",sheet:"依頼書に追加した作品",close:"閉じる",copy:"リストをコピー",ok:"コピーしました",ng:"コピーできませんでした",rm:"外す",add:"依頼書に追加",del:"依頼書から外す",zoom:" の詳細を見る",more:"詳しく見る →",back:"← 戻る",tools:"使用ツール",steps:"制作手順",photo:"プロフィール写真",cats:"作品カテゴリ",prev:"前の作品",next:"次の作品",ba:"Before / After 比較",up:"ページの先頭へ",video:"動画",image:"画像",final:"完成映像"},
+en:{edu:"Education & Profile",reel:"Demo Reel",flow:"Process",soon:"Demo reel coming soon",thanks:"[Thank you very much for visiting.]",cart:n=>"Request · "+n,sheet:"Works added to request",close:"Close",copy:"Copy list",ok:"Copied",ng:"Copy failed",rm:"Remove",add:"Add to request",del:"Remove from request",zoom:": view details",more:"View details →",back:"← Back",tools:"Tools",steps:"Steps",photo:"Profile photo",cats:"Work categories",prev:"Previous",next:"Next",ba:"Before / After comparison",up:"Back to top",video:"Video",image:"Image",final:"Final video"}};
 let lang="ja",flat=[],fi=[],picked=new Set(),secs=[],ts=[],cur=0,sl=0,pos=0,trk=null,hov=false;
 try{const p=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang");if(UI[p])lang=p}catch(e){}
 const t=v=>v==null?"":typeof v==="string"?v:(v[lang]||v.ja||v.en||v.ko||"");
 const pad=n=>String(n).padStart(2,"0");
 const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
-const tabs=$("tabs").firstElementChild,g=$("gallery");
+const tabs=$("tabrow"),g=$("gallery");
 const io=("IntersectionObserver" in window&&!RM)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12}):null;
 const rev=e=>{e.classList.add("rev");io?io.observe(e):e.classList.add("in");return e};
 $("photo").src=S.photo;
@@ -246,7 +249,7 @@ function build(){
   const rv=$("rv"),r=S.reel;rv.innerHTML="";
   if(!r)rv.appendChild(h("span",0,u.soon));
   else if(/\.(mp4|webm)(\?|$)/i.test(r)){const v=h("video");v.src=r;v.controls=true;v.playsInline=true;rv.appendChild(v)}
-  else{const f=h("iframe");f.src=r;f.title=u.reel;f.allowFullscreen=true;rv.appendChild(f)}
+  else{const f=h("iframe");f.src=r;f.title=u.reel;f.allowFullscreen=true;f.allow=AL;f.referrerPolicy="strict-origin-when-cross-origin";rv.appendChild(f)}
 
   secs=S.categories.map(c=>({name:t(c.name),works:c.works})).concat(S.sub?[{name:t(S.sub.name),note:t(S.sub.note),works:S.sub.works,sub:1}]:[]);
   flat=[];fi=[];tabs.innerHTML="";g.innerHTML="";
@@ -317,13 +320,15 @@ function slider(w,u){
 }
 function player(src,title){const w=h("div","pv");
   if(/\.(mp4|webm)(\?|$)/i.test(src)){const v=h("video");v.src=src;v.controls=true;v.playsInline=true;v.preload="metadata";v.setAttribute("controlsList","nodownload");w.appendChild(v)}
-  else{const f=h("iframe");f.src=src;f.title=title;f.allowFullscreen=true;f.allow="fullscreen; picture-in-picture";w.appendChild(f)}
+  else{const f=h("iframe");f.src=src;f.title=title;f.allowFullscreen=true;f.allow=AL;f.referrerPolicy="strict-origin-when-cross-origin";w.appendChild(f)}
   return w}
 function renderDetail(i){
   const u=UI[lang],it=flat[i],w=it.w,d=$("dc");d.innerHTML="";
   d.append(h("p","dn",it.cat),h("h2",0,it.title));
-  const modes=[w.before?{l:"Before / After",f:()=>slider(w,u)}:{l:u.image,f:()=>{const f=h("div","fig"),im=h("img");im.alt="";im.draggable=false;im.src=w.src;f.appendChild(im);return f}}];
-  (w.videos||[]).forEach((v,j,a)=>modes.push({l:v.title?t(v.title):u.video+(a.length>1?" "+(j+1):""),f:()=>player(v.src,it.title)}));
+  const modes=[];
+  (w.videos||[]).forEach((v,j)=>modes.push({l:v.title?t(v.title):(j?u.video+" "+(j+1):u.final),f:()=>player(v.src,it.title)}));
+  if(w.before)modes.push({l:"Before / After",f:()=>slider(w,u)});
+  if(!modes.length)modes.push({l:u.image,f:()=>{const f=h("div","fig"),im=h("img");im.alt="";im.draggable=false;im.src=w.src;f.appendChild(im);return f}});
   const md=h("div","media"),sg=h("div","seg");
   const pick=k=>{md.innerHTML="";md.appendChild(modes[k].f());sg.querySelectorAll("button").forEach((b,i)=>b.classList.toggle("on",i===k))};
   modes.forEach((m,k)=>{const b=h("button",0,m.l);b.onclick=()=>pick(k);sg.appendChild(b)});

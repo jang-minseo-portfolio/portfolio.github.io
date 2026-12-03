@@ -23,7 +23,7 @@ window.SITE = {
   "Nuke",
   "Unreal Engine"
  ],
- "reel": "<iframe src="https://player.vimeo.com/video/1252326101?title=0&amp;byline=0&amp;portrait=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" width="1920" height="1080" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="showreel_minseo_v08"></iframe>",
+ "reel": "https://player.vimeo.com/video/1252326101?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479",
  "education": [
   {
    "period": "2018",
@@ -93,7 +93,7 @@ window.SITE = {
    },
    "works": [
     {
-     "src": "<iframe src="https://player.vimeo.com/video/1252326336?title=0&amp;byline=0&amp;portrait=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" width="400" height="300" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="04_graffiti"></iframe>",
+     "src": "img/work01.svg",
      "tools": "Nuke",
      "summary": {
       "ko": "촬영 영상에서 불필요한 물체와 얼룩을 지운 작업입니다.",
@@ -117,6 +117,11 @@ window.SITE = {
        "ja": "グレインと色を合わせてなじませる",
        "en": "Match grain and color to blend it in"
       }
+     ],
+     "videos": [
+      {
+       "src": "https://player.vimeo.com/video/1252326336?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
+      }
      ]
     }
    ]
@@ -129,14 +134,19 @@ window.SITE = {
    },
    "works": [
     {
-     "src": "<iframe src="https://player.vimeo.com/video/1252326397?title=0&amp;byline=0&amp;portrait=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" width="1920" height="1080" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="05_checkerboard"></iframe>",
+     "src": "img/work02.svg",
      "tools": "Nuke",
      "summary": {
       "ko": "움직이는 인물의 윤곽을 프레임마다 따낸 작업입니다.",
       "ja": "動く人物の輪郭をフレームごとに切り抜いた作業です。",
       "en": "Frame-by-frame cutout of a moving subject."
      },
-     "before": "img/work02_before.svg"
+     "before": "img/work02_before.svg",
+     "videos": [
+      {
+       "src": "https://player.vimeo.com/video/1252326397?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
+      }
+     ]
     }
    ]
   },
@@ -148,14 +158,19 @@ window.SITE = {
    },
    "works": [
     {
-     "src": "<iframe src="https://player.vimeo.com/video/1252326433?title=0&amp;byline=0&amp;portrait=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" width="400" height="300" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="final_output"></iframe>",
+     "src": "img/work03.svg",
      "tools": "Nuke",
      "summary": {
       "ko": "인물을 지탱하던 와이어를 배경을 복원해 지운 작업입니다.",
       "ja": "人物を支えていたワイヤーを、背景を復元して消した作業です。",
       "en": "Wires removed by rebuilding the background behind them."
      },
-     "before": "img/work03_before.svg"
+     "before": "img/work03_before.svg",
+     "videos": [
+      {
+       "src": "https://player.vimeo.com/video/1252326433?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
+      }
+     ]
     }
    ]
   },
@@ -167,14 +182,19 @@ window.SITE = {
    },
    "works": [
     {
-     "src": "<iframe src="https://player.vimeo.com/video/1252326566?title=0&amp;byline=0&amp;portrait=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" width="400" height="300" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="test_scene_v23"></iframe>",
+     "src": "img/work04.svg",
      "tools": "Nuke",
      "summary": {
       "ko": "3D 공간 위에 배경을 그려 넣어 새로운 장면을 만든 작업입니다.",
       "ja": "3D空間の上に背景を描き込み、新しい画を作った作業です。",
       "en": "A new scene built by painting a background over 3D space."
      },
-     "before": "img/work04_before.svg"
+     "before": "img/work04_before.svg",
+     "videos": [
+      {
+       "src": "https://player.vimeo.com/video/1252326566?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
+      }
+     ]
     }
    ]
   },
@@ -186,14 +206,19 @@ window.SITE = {
    },
    "works": [
     {
-     "src": "<iframe src="https://player.vimeo.com/video/1252326248?title=0&amp;byline=0&amp;portrait=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" width="3840" height="2160" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="final"></iframe>",
+     "src": "img/work05.svg",
      "tools": "Nuke",
      "summary": {
       "ko": "그린 스크린 인물을 깔끔하게 따내고 피부를 다듬은 작업입니다.",
       "ja": "グリーンバックの人物をきれいに抜き、肌を整えた作業です。",
       "en": "Clean key of a green-screen subject with beauty retouching."
      },
-     "before": "img/work05_before.svg"
+     "before": "img/work05_before.svg",
+     "videos": [
+      {
+       "src": "https://player.vimeo.com/video/1252326248?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
+      }
+     ]
     }
    ]
   }
