@@ -22,3 +22,11 @@ DeepL 키가 있으면 `DEEPL_KEY=키 python3 translate.py`로 더 자연스럽�
 
 ## 주의
 GitHub 저장소는 공개라서 올린 이미지는 누구나 내려받을 수 있습니다. 우클릭 방지는 억지력일 뿐이니, 워터마크를 넣은 이미지만 올리세요.
+
+## 영상 넣기
+- 데모릴: `data.js`의 `"reel"`에 영상 주소 또는 `video/reel.mp4` 같은 파일 경로를 넣습니다.
+- 작업별 영상: 각 작업(`works`의 항목)에 `"videos"`를 추가하면 상세 페이지에서 이미지/영상을 골라 볼 수 있습니다.
+  `"videos": [ { "src": "video/cleanup.mp4", "title": {"ko":"메이킹","ja":"メイキング","en":"Making"} } ]`
+  (title은 생략 가능, 여러 개 넣을 수 있습니다)
+- 외부 영상은 YouTube는 `https://www.youtube-nocookie.com/embed/영상ID`, Vimeo는 `https://player.vimeo.com/video/숫자` 형태의 퍼가기 주소를 씁니다.
+- MP4를 직접 올릴 때: GitHub 웹 업로드는 파일당 25MB까지입니다. H.264로 짧게(30~40초) 압축하세요.

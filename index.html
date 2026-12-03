@@ -39,8 +39,8 @@ h2{font-weight:900;font-size:24px;line-height:1.4;margin-bottom:14px}
 .lg.on{background:#f2f2f2;border-color:#f2f2f2;color:#0a0a0a;font-weight:700}
 
 .hero{position:relative;height:calc(100svh - 52px);min-height:420px;overflow:hidden}
-.slides{position:absolute;inset:0;width:100%;border:0;padding:0;background:none;cursor:pointer;display:block;overflow:hidden;translate:0 calc(var(--p,0)*60px)}
-.trk{display:flex;height:100%;transform:translateX(calc(var(--i,0)*-100%));transition:transform .9s cubic-bezier(.65,0,.35,1)}
+.slides{touch-action:pan-y;user-select:none;-webkit-user-select:none;position:absolute;inset:0;width:100%;border:0;padding:0;background:none;cursor:pointer;display:block;overflow:hidden;translate:0 calc(var(--p,0)*60px)}
+.trk{display:flex;height:100%;transform:translateX(calc(var(--i,0)*-100% + var(--dx,0px)));transition:transform .9s cubic-bezier(.65,0,.35,1)}
 .sl{flex:0 0 100%;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,var(--bg) 2%,rgba(10,10,10,.6) 30%,rgba(10,10,10,0) 62%)}
 .veil{position:absolute;inset:0;z-index:2;background:var(--bg);opacity:var(--p,0);pointer-events:none}
@@ -82,7 +82,7 @@ h2{font-weight:900;font-size:24px;line-height:1.4;margin-bottom:14px}
 .sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding-top:12px}
 .sgrid .fig{border-radius:10px}
 .cap{font-size:13px;color:var(--mut);margin-top:6px}
-@media(min-width:800px){.work{grid-template-columns:1.7fr 1fr;gap:clamp(28px,4vw,64px);align-items:center}.cat:nth-child(even) .work{grid-template-columns:1fr 1.7fr}.cat:nth-child(even) .work .fig{order:2}.work .det p{font-size:clamp(15px,1.3vw,18px)}.cat h3{font-size:30px}.sgrid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:800px){.work{grid-template-columns:1.7fr 1fr;gap:clamp(28px,4vw,64px);align-items:center}.work .det p{font-size:clamp(15px,1.3vw,18px)}.cat h3{font-size:30px}.sgrid{grid-template-columns:repeat(4,1fr)}}
 
 .flow{padding-top:64px}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s}
@@ -150,6 +150,11 @@ h2{font-weight:900;font-size:24px;line-height:1.4;margin-bottom:14px}
 .ba .lab{position:absolute;top:10px;font-size:12px;font-weight:700;background:rgba(0,0,0,.65);color:#fff;padding:2px 10px;border-radius:99px;pointer-events:none}
 .ba .l{left:10px}.ba .r{right:10px}
 .dc .fig{cursor:default}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.seg button{border:1px solid #444;background:transparent;border-radius:99px;padding:6px 16px;font-size:14px}
+.seg button.on{background:#f2f2f2;border-color:#f2f2f2;color:#0a0a0a;font-weight:700}
+.pv{aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.pv iframe,.pv video{width:100%;height:100%;border:0;display:block}
 .dnav{display:flex;gap:10px;margin-top:40px}
 .dnav button{flex:1;border:1px solid #333;background:var(--soft);border-radius:14px;padding:12px 14px;text-align:left;font-size:14px;font-weight:700}
 .dnav small{display:block;font-weight:400;color:var(--mut)}
@@ -196,9 +201,9 @@ const S=window.SITE,$=id=>document.getElementById(id);
 const h=(tg,c,x)=>{const e=document.createElement(tg);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const ICON='<svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 13 9 5 9-5"/></svg>';
 const UI={
-ko:{edu:"학력·기본 정보",reel:"데모릴",flow:"제작 프로세스",soon:"데모릴 준비 중입니다",thanks:"[끝까지 봐주셔서 진심으로 감사합니다.]",cart:n=>"의뢰서 · "+n+"건",sheet:"의뢰서에 담은 작품",close:"닫기",copy:"목록 복사",ok:"복사했어요",ng:"복사하지 못했어요",rm:"빼기",add:"의뢰서에 담기",del:"의뢰서에서 빼기",zoom:" 자세히 보기",more:"자세히 보기 →",back:"← 돌아가기",tools:"사용 툴",steps:"제작 순서",photo:"프로필 사진",cats:"작품 카테고리",prev:"이전 작업",next:"다음 작업",ba:"Before / After 비교",up:"맨 위로"},
-ja:{edu:"学歴・基本情報",reel:"デモリール",flow:"制作プロセス",soon:"デモリールは準備中です",thanks:"[ご覧いただき、誠にありがとうございます。]",cart:n=>"依頼書 · "+n+"件",sheet:"依頼書に追加した作品",close:"閉じる",copy:"リストをコピー",ok:"コピーしました",ng:"コピーできませんでした",rm:"外す",add:"依頼書に追加",del:"依頼書から外す",zoom:" の詳細を見る",more:"詳しく見る →",back:"← 戻る",tools:"使用ツール",steps:"制作手順",photo:"プロフィール写真",cats:"作品カテゴリ",prev:"前の作品",next:"次の作品",ba:"Before / After 比較",up:"ページの先頭へ"},
-en:{edu:"Education & Profile",reel:"Demo Reel",flow:"Process",soon:"Demo reel coming soon",thanks:"[Thank you very much for visiting.]",cart:n=>"Request · "+n,sheet:"Works added to request",close:"Close",copy:"Copy list",ok:"Copied",ng:"Copy failed",rm:"Remove",add:"Add to request",del:"Remove from request",zoom:": view details",more:"View details →",back:"← Back",tools:"Tools",steps:"Steps",photo:"Profile photo",cats:"Work categories",prev:"Previous",next:"Next",ba:"Before / After comparison",up:"Back to top"}};
+ko:{edu:"학력·기본 정보",reel:"데모릴",flow:"제작 프로세스",soon:"데모릴 준비 중입니다",thanks:"[끝까지 봐주셔서 진심으로 감사합니다.]",cart:n=>"의뢰서 · "+n+"건",sheet:"의뢰서에 담은 작품",close:"닫기",copy:"목록 복사",ok:"복사했어요",ng:"복사하지 못했어요",rm:"빼기",add:"의뢰서에 담기",del:"의뢰서에서 빼기",zoom:" 자세히 보기",more:"자세히 보기 →",back:"← 돌아가기",tools:"사용 툴",steps:"제작 순서",photo:"프로필 사진",cats:"작품 카테고리",prev:"이전 작업",next:"다음 작업",ba:"Before / After 비교",up:"맨 위로",video:"영상",image:"이미지"},
+ja:{edu:"学歴・基本情報",reel:"デモリール",flow:"制作プロセス",soon:"デモリールは準備中です",thanks:"[ご覧いただき、誠にありがとうございます。]",cart:n=>"依頼書 · "+n+"件",sheet:"依頼書に追加した作品",close:"閉じる",copy:"リストをコピー",ok:"コピーしました",ng:"コピーできませんでした",rm:"外す",add:"依頼書に追加",del:"依頼書から外す",zoom:" の詳細を見る",more:"詳しく見る →",back:"← 戻る",tools:"使用ツール",steps:"制作手順",photo:"プロフィール写真",cats:"作品カテゴリ",prev:"前の作品",next:"次の作品",ba:"Before / After 比較",up:"ページの先頭へ",video:"動画",image:"画像"},
+en:{edu:"Education & Profile",reel:"Demo Reel",flow:"Process",soon:"Demo reel coming soon",thanks:"[Thank you very much for visiting.]",cart:n=>"Request · "+n,sheet:"Works added to request",close:"Close",copy:"Copy list",ok:"Copied",ng:"Copy failed",rm:"Remove",add:"Add to request",del:"Remove from request",zoom:": view details",more:"View details →",back:"← Back",tools:"Tools",steps:"Steps",photo:"Profile photo",cats:"Work categories",prev:"Previous",next:"Next",ba:"Before / After comparison",up:"Back to top",video:"Video",image:"Image"}};
 let lang="ja",flat=[],fi=[],picked=new Set(),secs=[],ts=[],cur=0,sl=0,pos=0,trk=null,hov=false;
 try{const p=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang");if(UI[p])lang=p}catch(e){}
 const t=v=>v==null?"":typeof v==="string"?v:(v[lang]||v.ja||v.en||v.ko||"");
@@ -211,7 +216,7 @@ $("photo").src=S.photo;
 [["ko","한국어"],["ja","日本語"],["en","English"]].forEach(([k,n])=>{const b=h("button","lg",n);b.dataset.l=k;b.onclick=()=>setLang(k);$("langs").appendChild(b)});
 function setLang(k){lang=k;try{localStorage.setItem("lang",k)}catch(e){}build();if(!$("dv").hidden)renderDetail(cur)}
 function slide(n){const L=S.categories.length;
-  if(n>=L){pos=L;sl=0}else if(n<0){pos=sl=L-1}else pos=sl=n;
+  if(n>=L){pos=L+1;sl=0}else if(n<0){pos=0;sl=L-1}else{pos=n+1;sl=n}
   trk.style.setProperty("--i",pos);
   document.querySelectorAll(".dt").forEach((e,i)=>e.classList.toggle("on",i===sl));
   $("hl").textContent=pad(sl+1)+"  "+t(S.categories[sl].name)}
@@ -228,12 +233,15 @@ function build(){
 
   const sd=$("slides"),dt=$("dots");sd.innerHTML="";dt.innerHTML="";
   trk=h("div","trk");sd.appendChild(trk);
-  const mk=src=>{const im=h("img","sl");im.src=src;im.alt="";im.draggable=false;return im};
+  const mk=(src,c)=>{const im=h("img","sl");im.src=src;im.alt="";im.draggable=false;if(c)im.setAttribute("aria-hidden","true");return im};
+  const L=S.categories.length,first=S.categories[0].works[0].src,last=S.categories[L-1].works[0].src;
+  trk.appendChild(mk(last,1));
   S.categories.forEach((c,i)=>{trk.appendChild(mk(c.works[0].src));
     const d=h("button","dt");d.setAttribute("aria-label",pad(i+1)+" "+t(c.name));d.onclick=()=>slide(i);dt.appendChild(d)});
-  const cl=mk(S.categories[0].works[0].src);cl.setAttribute("aria-hidden","true");trk.appendChild(cl);
-  trk.addEventListener("transitionend",()=>{if(pos===S.categories.length){trk.style.transition="none";pos=0;trk.style.setProperty("--i",0);void trk.offsetWidth;trk.style.transition=""}});
-  trk.style.transition="none";trk.style.setProperty("--i",sl);requestAnimationFrame(()=>trk.style.transition="");
+  trk.appendChild(mk(first,1));
+  trk.addEventListener("transitionend",e=>{if(e.target!==trk)return;const j=pos===L+1?1:pos===0?L:0;
+    if(j){trk.style.transition="none";pos=j;trk.style.setProperty("--i",j);void trk.offsetWidth;trk.style.transition=""}});
+  trk.style.transition="none";trk.style.setProperty("--i",sl+1);requestAnimationFrame(()=>trk.style.transition="");
 
   const rv=$("rv"),r=S.reel;rv.innerHTML="";
   if(!r)rv.appendChild(h("span",0,u.soon));
@@ -307,11 +315,19 @@ function slider(w,u){
   r.oninput=()=>b.style.setProperty("--x",r.value+"%");
   b.append(a,f,h("span","lab l","Before"),h("span","lab r","After"),h("span","line"),r);return b;
 }
+function player(src,title){const w=h("div","pv");
+  if(/\.(mp4|webm)(\?|$)/i.test(src)){const v=h("video");v.src=src;v.controls=true;v.playsInline=true;v.preload="metadata";v.setAttribute("controlsList","nodownload");w.appendChild(v)}
+  else{const f=h("iframe");f.src=src;f.title=title;f.allowFullscreen=true;f.allow="fullscreen; picture-in-picture";w.appendChild(f)}
+  return w}
 function renderDetail(i){
   const u=UI[lang],it=flat[i],w=it.w,d=$("dc");d.innerHTML="";
   d.append(h("p","dn",it.cat),h("h2",0,it.title));
-  if(w.before)d.appendChild(slider(w,u));
-  else{const f=h("div","fig"),im=h("img");im.alt="";im.draggable=false;im.src=w.src;f.appendChild(im);d.appendChild(f)}
+  const modes=[w.before?{l:"Before / After",f:()=>slider(w,u)}:{l:u.image,f:()=>{const f=h("div","fig"),im=h("img");im.alt="";im.draggable=false;im.src=w.src;f.appendChild(im);return f}}];
+  (w.videos||[]).forEach((v,j,a)=>modes.push({l:v.title?t(v.title):u.video+(a.length>1?" "+(j+1):""),f:()=>player(v.src,it.title)}));
+  const md=h("div","media"),sg=h("div","seg");
+  const pick=k=>{md.innerHTML="";md.appendChild(modes[k].f());sg.querySelectorAll("button").forEach((b,i)=>b.classList.toggle("on",i===k))};
+  modes.forEach((m,k)=>{const b=h("button",0,m.l);b.onclick=()=>pick(k);sg.appendChild(b)});
+  if(modes.length>1)d.appendChild(sg);d.appendChild(md);pick(0);
   const x=h("div","det");
   if(w.tools)x.appendChild(h("p","tl",u.tools+": "+t(w.tools)));
   if(w.summary)x.appendChild(h("p",0,t(w.summary)));
@@ -324,7 +340,7 @@ function renderDetail(i){
 function route(){
   const m=/^#work-(\d+)$/.exec(location.hash),i=m?+m[1]-1:-1,dv=$("dv");
   if(i>=0&&i<flat.length){cur=i;renderDetail(i);dv.hidden=false;dv.scrollTop=0;document.body.style.overflow="hidden"}
-  else{dv.hidden=true;document.body.style.overflow=""}
+  else{dv.hidden=true;$("dc").innerHTML="";document.body.style.overflow=""}
 }
 const openW=i=>{location.hash="work-"+(i+1)};
 const goW=i=>{history.replaceState(null,"","#work-"+(i+1));route()};
@@ -337,14 +353,19 @@ document.addEventListener("keydown",e=>{
   if(e.key==="ArrowLeft")goW((cur-1+flat.length)%flat.length);
   if(e.key==="ArrowRight")goW((cur+1)%flat.length);
 });
-["contextmenu","dragstart"].forEach(ev=>document.addEventListener(ev,e=>{if(e.target.tagName==="IMG"||e.target.closest(".ba"))e.preventDefault()}));
+["contextmenu","dragstart"].forEach(ev=>document.addEventListener(ev,e=>{if(e.target.tagName==="IMG"||e.target.closest(".ba,video"))e.preventDefault()}));
 
 /* 첫 화면 */
-$("slides").onclick=()=>openW(fi[sl]);
+let sx0=null,dx=0,dragged=false;
+const sd0=$("slides");
+sd0.addEventListener("pointerdown",e=>{sx0=e.clientX;dx=0;dragged=false;trk.style.transition="none";sd0.setPointerCapture(e.pointerId)});
+sd0.addEventListener("pointermove",e=>{if(sx0===null)return;dx=e.clientX-sx0;if(Math.abs(dx)>6)dragged=true;trk.style.setProperty("--dx",dx+"px")});
+const endDrag=()=>{if(sx0===null)return;const w=sd0.clientWidth;sx0=null;trk.style.transition="";trk.style.setProperty("--dx","0px");
+  if(dx<-w*.12)slide(sl+1);else if(dx>w*.12)slide(sl-1);else trk.style.setProperty("--i",pos)};
+sd0.addEventListener("pointerup",endDrag);sd0.addEventListener("pointercancel",endDrag);
+sd0.onclick=()=>{if(!dragged)openW(fi[sl])};
 $("up").onclick=()=>scrollTo({top:0,behavior:RM?"auto":"smooth"});
-$("hero").addEventListener("mouseenter",()=>hov=true);
-$("hero").addEventListener("mouseleave",()=>hov=false);
-if(!RM)setInterval(()=>{if(!hov&&!document.hidden&&$("dv").hidden&&scrollY<innerHeight*.7)slide(sl+1)},4800);
+if(!RM)setInterval(()=>{if(!document.hidden&&$("dv").hidden&&sx0===null&&scrollY<innerHeight*.7)slide(sl+1)},4800);
 
 function spy(){
   if(!secs.length)return;
