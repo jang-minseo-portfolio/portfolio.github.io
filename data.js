@@ -6,12 +6,6 @@ window.SITE = {
   "ja": "コンポジットデザイナー",
   "en": "Compositing Artist"
  },
- "photo": "img/profile.svg",
- "lead": {
-  "ko": "실사 소스와 CG 배경을 자연스럽게 어우러지게 하는 합성을 해왔습니다. 일본의 VFX·CG 제작 현장에서 영상의 마무리를 맡고 싶습니다.",
-  "ja": "実写素材とCG背景を自然になじませる合成を担当してきました。日本のVFX・CG制作の現場で、映像の仕上げを支えたいと考えています。",
-  "en": "I composite live-action footage with CG backgrounds so they sit together naturally. I want to help finish the picture in Japan's VFX and CG studios."
- },
  "tools": [
   "CLIP STUDIO PAINT",
   "Photoshop",
@@ -96,9 +90,9 @@ window.SITE = {
      "src": "img/cleanup.jpg",
      "tools": "Nuke, Photoshop",
      "summary": {
-      "ko": "촬영 영상에서 불필요한 물체와 얼룩을 지운 작업입니다.",
-      "ja": "撮影映像から不要な物や汚れを消したクリーンアップです。",
-      "en": "Removal of unwanted objects and stains from the footage."
+      "ko": "촬영 영상에서 불필요한 얼룩을 지우고 그래피티를 추가했습니다.",
+      "ja": "撮影映像から不要な汚れを消し、グラフィティを追加しました。",
+      "en": "Removed unwanted stains from the footage and added graffiti."
      },
      "before": "img/work01_before.svg",
      "process": [
@@ -185,9 +179,9 @@ window.SITE = {
      "src": "img/matte.jpg",
      "tools": "Nuke, Maya, Substance 3D Painter, Photoshop",
      "summary": {
-      "ko": "3D 공간 위에 배경을 그려 넣어 새로운 장면을 만든 작업입니다.",
-      "ja": "3D空間の上に背景を描き込み、新しい画を作った作業です。",
-      "en": "A new scene built by painting a background over 3D space."
+      "ko": "3D 공간을 만들어 인물 소스를 합성했습니다.",
+      "ja": "3D空間を作り、人物素材を合成しました。",
+      "en": "Built a 3D space and composited the subject footage into it."
      },
      "before": "img/work04_before.svg",
      "videos": [
@@ -209,9 +203,9 @@ window.SITE = {
      "src": "img/keying.jpg",
      "tools": "Nuke",
      "summary": {
-      "ko": "그린 스크린 인물을 깔끔하게 따내고 피부를 다듬은 작업입니다.",
-      "ja": "グリーンバックの人物をきれいに抜き、肌を整えた作業です。",
-      "en": "Clean key of a green-screen subject with beauty retouching."
+      "ko": "그린 스크린 인물을 따내고 피부, 입술을 다듬은 작업입니다.",
+      "ja": "グリーンバックの人物を抜き、肌と唇を整えた作業です。",
+      "en": "Keyed a green-screen subject and refined the skin and lips."
      },
      "before": "img/work05_before.svg",
      "videos": [
@@ -252,55 +246,5 @@ window.SITE = {
     }
    }
   ]
- },
- "process": [
-  {
-   "title": {
-    "ko": "소스 확인",
-    "ja": "素材の確認",
-    "en": "Review the footage"
-   },
-   "text": {
-    "ko": "촬영 소스의 노이즈, 블러, 라이팅을 확인하고 작업 방향을 정합니다.",
-    "ja": "撮影素材のノイズ、ブレ、ライティングを確認し、作業方針を決めます。",
-    "en": "Check noise, blur and lighting in the plate, then decide the approach."
-   }
-  },
-  {
-   "title": {
-    "ko": "사전 작업",
-    "ja": "下準備",
-    "en": "Prep"
-   },
-   "text": {
-    "ko": "로토스코핑이나 키잉으로 피사체를 분리하고 트래킹으로 움직임을 맞춥니다.",
-    "ja": "ロトスコープやキーイングで被写体を切り出し、トラッキングで動きを合わせます。",
-    "en": "Isolate the subject with roto or keying and match the motion with tracking."
-   }
-  },
-  {
-   "title": {
-    "ko": "합성",
-    "ja": "合成",
-    "en": "Compositing"
-   },
-   "text": {
-    "ko": "색감, 대비, 가장자리, 입자감을 배경에 맞춰 자연스럽게 녹입니다.",
-    "ja": "色味、コントラスト、エッジ、粒子感を背景に合わせてなじませます。",
-    "en": "Match color, contrast, edges and grain to the background."
-   }
-  },
-  {
-   "title": {
-    "ko": "마무리",
-    "ja": "仕上げ",
-    "en": "Finishing"
-   },
-   "text": {
-    "ko": "영상 전체를 다시 보고 어색한 부분을 고쳐 렌더링합니다.",
-    "ja": "動画で全体を見直し、違和感のある箇所を修正して書き出します。",
-    "en": "Review the whole shot, fix anything that looks off, and render."
-   }
-  }
- ]
+ }
 };
