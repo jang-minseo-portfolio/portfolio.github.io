@@ -94,7 +94,7 @@ window.SITE = {
    "works": [
     {
      "src": "img/cleanup.jpg",
-     "tools": "Nuke",
+     "tools": "Nuke, Photoshop",
      "summary": {
       "ko": "촬영 영상에서 불필요한 물체와 얼룩을 지운 작업입니다.",
       "ja": "撮影映像から不要な物や汚れを消したクリーンアップです。",
@@ -159,7 +159,7 @@ window.SITE = {
    "works": [
     {
      "src": "img/wire_removal.jpg",
-     "tools": "Nuke",
+     "tools": "Nuke, Photoshop",
      "summary": {
       "ko": "인물을 지탱하던 와이어를 배경을 복원해 지운 작업입니다.",
       "ja": "人物を支えていたワイヤーを、背景を復元して消した作業です。",
@@ -183,7 +183,7 @@ window.SITE = {
    "works": [
     {
      "src": "img/matte.jpg",
-     "tools": "Nuke",
+     "tools": "Nuke, Maya, Substance 3D Painter, Photoshop",
      "summary": {
       "ko": "3D 공간 위에 배경을 그려 넣어 새로운 장면을 만든 작업입니다.",
       "ja": "3D空間の上に背景を描き込み、新しい画を作った作業です。",
