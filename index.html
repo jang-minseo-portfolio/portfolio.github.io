@@ -220,6 +220,23 @@ html.cx,html.cx *{cursor:none!important}
 .cya svg{width:34px;height:34px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 6px rgba(0,0,0,.6));opacity:.75;transition:opacity .2s,transform .2s}
 .cya:hover svg,.cya:focus-visible svg{opacity:1;transform:scale(1.15)}
 @media(prefers-reduced-motion:reduce){.cc{transition:none}}
+
+/* ---- square thumbnail grid (3 per row) ---- */
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.4vw,20px);padding:24px 0 12px}
+.tile .fig{aspect-ratio:1/1}
+.ov{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:clamp(10px,1.6vw,22px);color:#fff;background:linear-gradient(to top,rgba(0,0,0,.82),rgba(0,0,0,.25) 55%,rgba(0,0,0,0));opacity:0;transition:opacity .3s;pointer-events:none}
+.ov small{font-size:12px;letter-spacing:.12em;opacity:.7}
+.ov b{font-size:clamp(14px,1.6vw,20px);font-weight:700;line-height:1.35}
+.fig:hover .ov,.fig:focus-visible .ov{opacity:1}
+@media(hover:none){.ov{opacity:1}}
+.cat.sub{padding-top:90px}
+@media(max-width:560px){.tgrid{grid-template-columns:repeat(2,1fr)}}
+.mt{display:grid;grid-template-columns:110px 1fr;gap:10px 18px;margin:26px 0 0;padding-top:20px;border-top:1px solid var(--line);font-size:15px}
+.mt dt{color:var(--mut);font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding-top:3px}
+.mt dd{margin:0}
+.mt ol{margin:0;padding-left:1.3em}
+.mt li{margin-bottom:4px}
+.dc .wl{font-size:13px;letter-spacing:.14em;color:var(--mut);text-transform:lowercase}
 </style>
 </head>
 <body>
@@ -273,9 +290,9 @@ const h=(tg,c,x)=>{const e=document.createElement(tg);if(c)e.className=c;if(x!=n
 const AL="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share";
 const ICON='<svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 13 9 5 9-5"/></svg>';
 const UI={
-ko:{edu:"학력·기본 정보",flow:"제작 프로세스",soon:"데모릴 준비 중입니다",thanks:"[끝까지 봐주셔서 진심으로 감사합니다.]",cart:n=>"의뢰서 · "+n+"건",sheet:"의뢰서에 담은 작품",close:"닫기",copy:"목록 복사",ok:"복사했어요",ng:"복사하지 못했어요",rm:"빼기",add:"의뢰서에 담기",del:"의뢰서에서 빼기",zoom:" 자세히 보기",more:"자세히 보기 →",back:"← 돌아가기",tools:"사용 툴",steps:"제작 순서",photo:"프로필 사진",cats:"작품 카테고리",prev:"이전 작업",next:"다음 작업",ba:"Before / After 비교",up:"맨 위로",video:"영상",image:"이미지",final:"완성 영상",proc:"과정 영상",hint:"탭해서 전환",morew:"다른 작업"},
-ja:{edu:"学歴・基本情報",flow:"制作プロセス",soon:"デモリールは準備中です",thanks:"[ご覧いただき、誠にありがとうございます。]",cart:n=>"依頼書 · "+n+"件",sheet:"依頼書に追加した作品",close:"閉じる",copy:"リストをコピー",ok:"コピーしました",ng:"コピーできませんでした",rm:"外す",add:"依頼書に追加",del:"依頼書から外す",zoom:" の詳細を見る",more:"詳しく見る →",back:"← 戻る",tools:"使用ツール",steps:"制作手順",photo:"プロフィール写真",cats:"作品カテゴリ",prev:"前の作品",next:"次の作品",ba:"Before / After 比較",up:"ページの先頭へ",video:"動画",image:"画像",final:"完成映像",proc:"制作過程",hint:"タップで切替",morew:"ほかの作品"},
-en:{edu:"Education & Profile",flow:"Process",soon:"Demo reel coming soon",thanks:"[Thank you very much for visiting.]",cart:n=>"Request · "+n,sheet:"Works added to request",close:"Close",copy:"Copy list",ok:"Copied",ng:"Copy failed",rm:"Remove",add:"Add to request",del:"Remove from request",zoom:": view details",more:"View details →",back:"← Back",tools:"Tools",steps:"Steps",photo:"Profile photo",cats:"Work categories",prev:"Previous",next:"Next",ba:"Before / After comparison",up:"Back to top",video:"Video",image:"Image",final:"Final video",proc:"Process",hint:"TAP TO SWITCH",morew:"More works"}};
+ko:{section:"섹션",category:"카테고리",credit:"크레딧",secv:"VFX · 컴포지트",edu:"학력·기본 정보",flow:"제작 프로세스",soon:"데모릴 준비 중입니다",thanks:"[끝까지 봐주셔서 진심으로 감사합니다.]",cart:n=>"의뢰서 · "+n+"건",sheet:"의뢰서에 담은 작품",close:"닫기",copy:"목록 복사",ok:"복사했어요",ng:"복사하지 못했어요",rm:"빼기",add:"의뢰서에 담기",del:"의뢰서에서 빼기",zoom:" 자세히 보기",more:"자세히 보기 →",back:"← 돌아가기",tools:"사용 툴",steps:"제작 순서",photo:"프로필 사진",cats:"작품 카테고리",prev:"이전 작업",next:"다음 작업",ba:"Before / After 비교",up:"맨 위로",video:"영상",image:"이미지",final:"완성 영상",proc:"과정 영상",hint:"탭해서 전환",morew:"다른 작업"},
+ja:{section:"セクション",category:"カテゴリ",credit:"クレジット",secv:"Visual Effects（コンポジット）",edu:"学歴・基本情報",flow:"制作プロセス",soon:"デモリールは準備中です",thanks:"[ご覧いただき、誠にありがとうございます。]",cart:n=>"依頼書 · "+n+"件",sheet:"依頼書に追加した作品",close:"閉じる",copy:"リストをコピー",ok:"コピーしました",ng:"コピーできませんでした",rm:"外す",add:"依頼書に追加",del:"依頼書から外す",zoom:" の詳細を見る",more:"詳しく見る →",back:"← 戻る",tools:"使用ツール",steps:"制作手順",photo:"プロフィール写真",cats:"作品カテゴリ",prev:"前の作品",next:"次の作品",ba:"Before / After 比較",up:"ページの先頭へ",video:"動画",image:"画像",final:"完成映像",proc:"制作過程",hint:"タップで切替",morew:"ほかの作品"},
+en:{section:"section",category:"category",credit:"credit",secv:"Visual Effects (Compositing)",edu:"Education & Profile",flow:"Process",soon:"Demo reel coming soon",thanks:"[Thank you very much for visiting.]",cart:n=>"Request · "+n,sheet:"Works added to request",close:"Close",copy:"Copy list",ok:"Copied",ng:"Copy failed",rm:"Remove",add:"Add to request",del:"Remove from request",zoom:": view details",more:"View details →",back:"← Back",tools:"Tools",steps:"Steps",photo:"Profile photo",cats:"Work categories",prev:"Previous",next:"Next",ba:"Before / After comparison",up:"Back to top",video:"Video",image:"Image",final:"Final video",proc:"Process",hint:"TAP TO SWITCH",morew:"More works"}};
 let lang="ja",flat=[],fi=[],picked=new Set(),secs=[],ts=[],cur=0,sl=0,heroOK=true,reelVis=false;
 try{const p=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang");if(UI[p])lang=p}catch(e){}
 const t=v=>v==null?"":typeof v==="string"?v:(v[lang]||v.ja||v.en||v.ko||"");
@@ -321,34 +338,28 @@ function build(){
 
   secs=S.categories.map(c=>({name:t(c.name),works:c.works})).concat(S.sub?[{name:t(S.sub.name),note:t(S.sub.note),works:S.sub.works,sub:1}]:[]);
   flat=[];fi=[];tabs.innerHTML="";g.innerHTML="";
+  let mainGrid=null;
   secs.forEach((c,ci)=>{
-    const id="c"+ci,tb=h("button","tab",c.name);tb.onclick=()=>$(id).scrollIntoView();tabs.appendChild(tb);
-    const s=h("section","cat");s.id=id;fi[ci]=flat.length;
-    const hd=h("h3");if(!c.sub)hd.appendChild(h("span","num",pad(ci+1)));hd.append(c.name);
-    if(c.note)hd.appendChild(h("small",0,c.note));
-    s.appendChild(rev(hd));
-    const wl=h("div",c.sub?"sgrid":"");s.appendChild(wl);
+    const tb=h("button","tab",c.name);tabs.appendChild(tb);fi[ci]=flat.length;
+    let wl;
+    if(c.sub){const s=h("section","cat sub");s.id="c"+ci;const hd=h("h3");hd.append(c.name);if(c.note)hd.appendChild(h("small",0,c.note));
+      s.appendChild(rev(hd));wl=h("div","tgrid");s.appendChild(wl);g.appendChild(s);tb.onclick=()=>s.scrollIntoView()}
+    else{if(!mainGrid){mainGrid=h("div","tgrid");mainGrid.id="tg";g.appendChild(mainGrid)}wl=mainGrid;const k=fi[ci];tb.onclick=()=>openW(k)}
     c.works.forEach((w,wi)=>{
       const it={w,cat:(c.sub?"":pad(ci+1)+"  ")+c.name,title:w.title?t(w.title):c.name+(c.works.length>1?" "+pad(wi+1):"")},i=flat.push(it)-1;
-      const box=rev(h("div",c.sub?"":"work")),fig=h("div","fig"),im=h("img");
+      const box=rev(h("div","tile")),fig=h("div","fig"),im=h("img");
       im.alt="";im.loading="lazy";im.draggable=false;im.src=w.src;fig.appendChild(im);
+      const ov=h("div","ov");if(!c.sub)ov.appendChild(h("small",0,pad(ci+1)));ov.appendChild(h("b",0,it.title));fig.appendChild(ov);
       fig.tabIndex=0;fig.setAttribute("role","button");fig.setAttribute("aria-label",it.title+u.zoom);
       fig.onclick=()=>openW(i);fig.onkeydown=e=>{if(e.target===fig&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openW(i)}};
       const vs=(w.videos||[])[0]&&w.videos[0].src;
       if(vs&&HOV){let f=null;
-        fig.onmouseenter=()=>{if(f)return;f=h("iframe");f.src=vimeo(vs,"autoplay=1&muted=1&loop=1");f.allow=AL;f.tabIndex=-1;f.setAttribute("aria-hidden","true");fig.appendChild(f)};
+        fig.onmouseenter=()=>{if(f)return;f=h("iframe");f.src=vimeo(vs,"autoplay=1&muted=1&loop=1");f.allow=AL;f.tabIndex=-1;f.setAttribute("aria-hidden","true");fig.insertBefore(f,ov)};
         fig.onmouseleave=()=>{if(f){f.remove();f=null}}}
       if(!c.sub){const on=picked.has(i),b=h("button","add",on?"✓":"+");b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",on?u.del:u.add);
         b.onclick=e=>{e.stopPropagation();toggle(i)};it.btn=b;fig.appendChild(b)}
-      box.appendChild(fig);
-      if(c.sub)box.appendChild(h("p","cap",it.title));
-      else{const d=h("div","det");
-        if(w.tools)d.appendChild(h("p","tl",u.tools+": "+t(w.tools)));
-        if(w.summary)d.appendChild(h("p",0,t(w.summary)));
-        const m=h("button","more",u.more);m.onclick=()=>openW(i);d.appendChild(m);box.appendChild(d)}
-      wl.appendChild(box);
+      box.appendChild(fig);wl.appendChild(box);
     });
-    g.appendChild(s);
   });
   ts=[...tabs.children];
 
@@ -434,7 +445,7 @@ function cyl(start){
   return wrap}
 function renderDetail(i){
   const u=UI[lang],it=flat[i],w=it.w,d=$("dc");d.innerHTML="";
-  d.append(h("p","dn",it.cat),h("h2",0,it.title));
+  d.append(h("p","wl","works"),h("h2",0,it.title));
   const vids=w.videos||[],modes=[];
   if(vids[0])modes.push({l:vids[0].title?t(vids[0].title):u.final,f:()=>player(vids[0].src,it.title)});
   if(w.before)modes.push({l:"Before / After",f:()=>slider(w,u)});
@@ -444,9 +455,14 @@ function renderDetail(i){
   if(modes.length>1)d.appendChild(wheel(modes,pick));
   d.appendChild(md);pick(0);
   const x=h("div","det");
-  if(w.tools)x.appendChild(h("p","tl",u.tools+": "+t(w.tools)));
   if(w.summary)x.appendChild(h("p",0,t(w.summary)));
-  if(w.process&&w.process.length){x.appendChild(h("h3",0,u.steps));const ol=h("ol");w.process.forEach(s=>ol.appendChild(h("li",0,t(s))));x.appendChild(ol)}
+  const dl=h("dl","mt"),row=(k,v)=>{dl.appendChild(h("dt",0,k));const dd=h("dd");if(typeof v==="string")dd.textContent=v;else dd.appendChild(v);dl.appendChild(dd)};
+  row(u.section,u.secv);
+  row(u.category,it.title);
+  if(w.tools)row(u.tools,t(w.tools));
+  row(u.credit,"Compositor : "+t(S.name));
+  if(w.process&&w.process.length){const ol=h("ol");w.process.forEach(p=>ol.appendChild(h("li",0,t(p))));row(u.steps,ol)}
+  x.appendChild(dl);
   d.appendChild(x);
   const cw=$("cyw");cw.innerHTML="";if(flat.length>1){cw.appendChild(h("h3","mw",u.morew));cw.appendChild(cyl(i))}
 }
@@ -491,7 +507,7 @@ function stage(){
   bls.forEach((b,i)=>{const d=(N-1-i)/(N-1),k=cl((w-d*.6)/.4);b.style.visibility=k>0?"visible":"hidden";b.style.transform="rotateX("+((1-k)*90)+"deg)"});
 }
 function spy(){
-  if(!secs.length)return;
+  return;
   let k=-1;secs.forEach((_,i)=>{if($("c"+i).getBoundingClientRect().top<=90)k=i});
   ts.forEach((x,i)=>x.classList.toggle("on",i===k));
   const a=tabs.querySelector(".on");if(a)a.scrollIntoView({block:"nearest",inline:"center"});
