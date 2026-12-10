@@ -97,9 +97,9 @@ window.SITE = {
      "before": "img/work01_before.svg",
      "process": [
       {
-       "ko": "카메라 움직임을 트래킹",
-       "ja": "カメラの動きをトラッキングする",
-       "en": "Track the camera movement"
+       "ko": "소스 영상 확인 · 카메라 움직임 트래킹",
+       "ja": "素材の確認・カメラの動きをトラッキング",
+       "en": "Review the source and track the camera"
       },
       {
        "ko": "깨끗한 배경을 만들어 카드에 붙임",
@@ -107,9 +107,9 @@ window.SITE = {
        "en": "Build a clean plate and project it on a card"
       },
       {
-       "ko": "그레인과 색을 맞춰 자연스럽게 합침",
-       "ja": "グレインと色を合わせてなじませる",
-       "en": "Match grain and color to blend it in"
+       "ko": "그래피티를 합성하고 그레인·색을 맞춤",
+       "ja": "グラフィティを合成し、グレインと色をなじませる",
+       "en": "Composite graffiti, match grain and color"
       }
      ],
      "videos": [
@@ -140,6 +140,23 @@ window.SITE = {
       {
        "src": "https://player.vimeo.com/video/1252326397?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
       }
+     ],
+     "process": [
+      {
+       "ko": "소스 영상 확인",
+       "ja": "素材の確認",
+       "en": "Review the source footage"
+      },
+      {
+       "ko": "프레임마다 인물 윤곽을 따냄",
+       "ja": "フレームごとに人物の輪郭を切り抜く",
+       "en": "Cut out the subject frame by frame"
+      },
+      {
+       "ko": "체커보드로 알파 확인 후 마무리",
+       "ja": "チェッカーボードでアルファを確認して仕上げ",
+       "en": "Check the alpha on a checkerboard and finalize"
+      }
      ]
     }
    ]
@@ -163,6 +180,23 @@ window.SITE = {
      "videos": [
       {
        "src": "https://player.vimeo.com/video/1252326433?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
+      }
+     ],
+     "process": [
+      {
+       "ko": "소스 영상 확인 (와이어 위치 파악)",
+       "ja": "素材の確認（ワイヤー位置の把握）",
+       "en": "Review the source and locate the wires"
+      },
+      {
+       "ko": "배경을 복원해 와이어 제거",
+       "ja": "背景を復元してワイヤーを除去",
+       "en": "Rebuild the background and remove the wires"
+      },
+      {
+       "ko": "최종 컬러·질감 정리",
+       "ja": "最終的な色と質感の調整",
+       "en": "Final color and texture pass"
       }
      ]
     }
@@ -188,6 +222,33 @@ window.SITE = {
       {
        "src": "https://player.vimeo.com/video/1252326566?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
       }
+     ],
+     "process": [
+      {
+       "ko": "소스 영상 확인 (그레이 배경 촬영)",
+       "ja": "素材の確認（グレーバック撮影）",
+       "en": "Review the source shot on a plain backdrop"
+      },
+      {
+       "ko": "3D 공간 제작 후 인물 합성 (브레이크다운)",
+       "ja": "3D空間を制作し人物を合成（ブレイクダウン）",
+       "en": "Build the 3D set and composite the subject (breakdown)"
+      },
+      {
+       "ko": "하늘 합성",
+       "ja": "空の合成",
+       "en": "Sky compositing"
+      },
+      {
+       "ko": "라이팅 조정",
+       "ja": "ライティングの調整",
+       "en": "Lighting adjustment"
+      },
+      {
+       "ko": "피사계 심도 적용 후 마무리",
+       "ja": "被写界深度を加えて仕上げ",
+       "en": "Add depth of field and finalize"
+      }
      ]
     }
    ]
@@ -211,6 +272,28 @@ window.SITE = {
      "videos": [
       {
        "src": "https://player.vimeo.com/video/1252326248?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
+      }
+     ],
+     "process": [
+      {
+       "ko": "그린 스크린 소스 확인",
+       "ja": "グリーンバック素材の確認",
+       "en": "Review the green-screen source"
+      },
+      {
+       "ko": "키잉으로 알파(머리카락 포함) 추출",
+       "ja": "キーイングでアルファ（髪の毛を含む）を抽出",
+       "en": "Pull the alpha, including fine hair"
+      },
+      {
+       "ko": "배경 합성",
+       "ja": "背景の合成",
+       "en": "Composite the background"
+      },
+      {
+       "ko": "피부·입술 뷰티 보정",
+       "ja": "肌と唇のビューティー補正",
+       "en": "Beauty work on skin and lips"
       }
      ]
     }

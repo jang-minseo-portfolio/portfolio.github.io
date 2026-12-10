@@ -45,7 +45,7 @@ html.boot .intro{visibility:hidden}
 html.cx .cur{display:block}
 html.cx,html.cx *{cursor:none!important}
 .ci{width:100%;height:100%;transition:transform .12s ease;transform-origin:7px 3px}
-.cur.h .ci{transform-origin:13px 3px}
+.cur.h .ci{transform-origin:11px 2px}
 .cur.dn .ci{transform:scale(.78)}
 .cur svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 .6px #fff) drop-shadow(0 0 .6px #fff)}
 .cur .hd,.cur.h .a{display:none}.cur.h .hd{display:block}
@@ -66,11 +66,8 @@ html.cx,html.cx *{cursor:none!important}
 @media(max-width:799px){.lg{padding:3px 8px;font-size:11px}.langs{flex:none}}
 
 /* 스크롤 연동 무대 */
-.dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:4;transition:opacity .35s ease-out}
-.hero{position:relative;height:calc(100svh - 52px);min-height:420px;overflow:hidden;transform-origin:50% 70%;will-change:transform;transition:transform .35s cubic-bezier(.22,.61,.36,1)}
+.hero{position:relative;height:calc(100svh - 52px);min-height:420px;overflow:hidden}
 .hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,#0a0a0a 2%,rgba(10,10,10,.6) 30%,rgba(10,10,10,0) 62%)}
-.reelwrap{position:relative;height:200svh;margin-top:18svh}
-.reelpin{position:sticky;top:52px;height:calc(100svh - 52px);overflow:hidden}
 .slides{position:absolute;inset:0;cursor:pointer}
 .sl{position:absolute;inset:0;opacity:0;transition:opacity .8s ease;container-type:size;overflow:hidden}
 .sl.on{opacity:1}
@@ -90,12 +87,10 @@ html.cx,html.cx *{cursor:none!important}
 .dt::after{content:"";position:absolute;left:8px;top:8px;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4);transition:background .3s}
 .dt.on::after{background:#fff}
 @media(min-width:800px){.intro{left:32px;bottom:38px}.dots{right:28px;bottom:36px}}
-.reel{position:absolute;inset:0;pointer-events:none;background:#000;will-change:transform;transition:transform .35s cubic-bezier(.22,.61,.36,1)}
-.reel.live{pointer-events:auto}
-.rv{position:absolute;inset:0;background:#000;color:var(--mut);display:grid;place-items:center;font-size:15px}
+.rv{position:relative;width:min(100%,calc((100svh - 52px)*1.7778));aspect-ratio:16/9;margin:0 auto;background:#000;color:var(--mut);display:grid;place-items:center;font-size:15px}
 .rv iframe,.rv video{width:100%;height:100%;border:0;background:#000}
-.blinds{position:absolute;inset:0;z-index:5;pointer-events:none;perspective:900px;display:none;flex-direction:column}
-.bl{flex:1;background:#fff;transform:rotateX(90deg);transition:transform .4s cubic-bezier(.22,.61,.36,1);margin-bottom:-1px;backface-visibility:hidden;visibility:hidden;will-change:transform}
+.blinds{position:absolute;inset:0;z-index:5;pointer-events:none;perspective:900px;display:flex;flex-direction:column}
+.bl{flex:1;background:#fff;transform:rotateX(90deg);transition:transform .25s ease-out;margin-bottom:-1px;backface-visibility:hidden;visibility:hidden;will-change:transform}
 
 /* Works (흰 화면) */
 .light{background:#fff;color:#111;--ink:#111;--mut:#666;--line:#e4e4e4;--soft:#f5f5f5;padding-bottom:40px}
@@ -168,11 +163,11 @@ html.cx,html.cx *{cursor:none!important}
 .btn.p{background:#f2f2f2;border-color:#f2f2f2;color:#0a0a0a}
 
 /* 상세 페이지 */
-.dv{position:fixed;inset:0;z-index:50;background:var(--bg);color:var(--ink);overflow-y:auto;animation:dvin .45s ease-out}
+.dv{position:fixed;inset:0;z-index:50;background:var(--bg);color:var(--ink);overflow-y:auto;overflow-x:hidden;animation:dvin .45s ease-out}
 @keyframes dvin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .dbar{position:sticky;top:0;z-index:3;padding:10px 18px;background:#0a0a0a;border-bottom:1px solid var(--line)}
 .dback{border:1px solid #555;background:transparent;border-radius:2px;padding:8px 20px;font-size:14px;font-weight:700}
-.dc{max-width:1200px;margin:0 auto;padding:40px 18px 120px}
+.dc{max-width:1200px;margin:0 auto;padding:40px 18px 0}
 .dn{color:var(--mut);font-weight:700;font-size:14px}
 .dc h2{font-size:clamp(26px,6vw,40px);margin:4px 0 20px}
 .dc .det{margin-top:22px}
@@ -192,16 +187,6 @@ html.cx,html.cx *{cursor:none!important}
 .ba .lab{position:absolute;top:10px;font-size:12px;font-weight:700;background:rgba(0,0,0,.65);color:#fff;padding:2px 10px;border-radius:99px;pointer-events:none}
 .ba .l{left:10px}.ba .r{right:10px}
 .mw{margin:96px 0 16px;font-size:16px;font-weight:900}
-.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:8px calc(50% - min(32vw,260px));scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
-.rail::-webkit-scrollbar{display:none}
-.rw{position:relative}
-.ra{position:absolute;top:calc(50% - 20px);z-index:2;width:44px;height:44px;border:1px solid rgba(255,255,255,.4);background:rgba(10,10,10,.7);border-radius:2px;display:grid;place-items:center;padding:0;transition:background .2s}
-.ra:hover{background:#fff}.ra:hover svg{stroke:#000}
-.ra.l{left:clamp(8px,3vw,40px)}.ra.r{right:clamp(8px,3vw,40px)}
-.ra svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.rc{flex:0 0 min(64vw,520px);scroll-snap-align:center;border:0;background:none;padding:0;text-align:left;transition:transform .2s ease,opacity .2s ease}
-.rc .fig{cursor:inherit;border:0}
-.rc span{display:block;margin-top:8px;font-size:14px;font-weight:700}
 
 /* From Uiverse.io by byllzz - https://uiverse.io/byllzz/little-wombat-0
    MIT License, Copyright (c) byllzz (Bilal Malik)  (작업 전환 휠 버튼 — 이 사이트에 맞게 수정) */
@@ -219,6 +204,22 @@ html.cx,html.cx *{cursor:none!important}
 .wheel-selector input:checked+.wheel-label{opacity:1;filter:blur(0);transform:rotate(0deg) translateX(10px);z-index:10}
 .wheel-selector input:checked+.wheel-label .label{text-shadow:0 0 20px rgba(255,255,255,.2)}
 .wheel-selector .next-trigger{position:absolute;inset:0;z-index:100;border:0;background:none}
+.reelsec{background:#0a0a0a;padding:12svh 0}
+.bsec{position:relative;height:90svh;background:#0a0a0a;overflow:hidden}
+.cyw{padding-bottom:120px;overflow:hidden}
+.cyw .mw{max-width:1200px;margin:110px auto 8px;padding:0 18px}
+.cy{position:relative;--w:380px;--R:calc(var(--w)*2.1)}
+.cys{perspective:1800px;perspective-origin:50% 45%;touch-action:pan-y;user-select:none;-webkit-user-select:none;height:calc(var(--w)*.5625 + 80px)}
+.cyst{position:relative;height:100%;transform-style:preserve-3d;transform:translateZ(calc(var(--R)*-1))}
+.cc{position:absolute;left:50%;top:14px;width:var(--w);margin-left:calc(var(--w)/-2);transition:transform .8s cubic-bezier(.22,.61,.36,1),opacity .8s ease;will-change:transform,opacity}
+.cc .fig{border:0;cursor:inherit}
+.cc span{display:block;margin-top:10px;font-size:14px;font-weight:700;text-align:center;opacity:.55;transition:opacity .4s}
+.cc.on span{opacity:1}
+.cya{position:absolute;top:calc(var(--w)*.28125 - 14px);z-index:20;width:48px;height:48px;border:0;background:none;padding:0;display:grid;place-items:center}
+.cya.l{left:clamp(8px,2.5vw,36px)}.cya.r{right:clamp(8px,2.5vw,36px)}
+.cya svg{width:34px;height:34px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 6px rgba(0,0,0,.6));opacity:.75;transition:opacity .2s,transform .2s}
+.cya:hover svg,.cya:focus-visible svg{opacity:1;transform:scale(1.15)}
+@media(prefers-reduced-motion:reduce){.cc{transition:none}}
 </style>
 </head>
 <body>
@@ -226,7 +227,7 @@ html.cx,html.cx *{cursor:none!important}
 <div class="bt" id="bt"><div class="bn" id="bn"></div><div class="br" id="br"></div></div>
 <div class="cur" id="cur" aria-hidden="true"><div class="ci">
   <svg class="a" viewBox="0 0 28 28"><polygon points="6.6,3.3 24.6,17.5 15.3,20.2 6.8,25.7" fill="#111" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></svg>
-  <svg class="hd" viewBox="0 0 28 28"><g fill="#111"><rect x="10.2" y="2" width="5.6" height="18" rx="2.8"/><rect x="10.2" y="11" width="15.6" height="14.5" rx="4.2"/></g><path d="M12.5 16.5 L6.4 21" stroke="#111" stroke-width="5.6" stroke-linecap="round" fill="none"/></svg>
+  <svg class="hd" viewBox="0 0 32 32"><g fill="#111"><rect x="9.7" y="1.5" width="4.5" height="16" rx="2.25"/><rect x="14.2" y="10.5" width="4.2" height="11" rx="2.1"/><rect x="18.4" y="11.6" width="4.2" height="11" rx="2.1"/><rect x="22.6" y="13" width="4.4" height="11" rx="2.2"/><path d="M9.7 16 H27 V24.5 Q27 29.4 22 29.4 H15.5 Q11.5 29.4 9.2 25.8 L9.7 22 Z"/></g><path d="M10.6 21.6 L5.3 15.7" stroke="#111" stroke-width="4.6" stroke-linecap="round" fill="none"/></svg>
 </div></div>
 
 <nav class="tabs" id="tabs"><div class="wide bar"><div class="tabrow" id="tabrow"></div><div class="langs" id="langs" role="group" aria-label="Language"></div></div></nav>
@@ -237,12 +238,9 @@ html.cx,html.cx *{cursor:none!important}
     <button class="arr r" id="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 4 17 12 9 20"/></svg></button>
     <div class="intro" id="intro"><div class="hl" id="hl"></div><h1 id="name"></h1><p id="role"></p></div>
     <div class="dots" id="dots"></div>
-    <div class="dim" id="hd"></div>
   </section>
-<section class="reelwrap" id="reelwrap"><div class="reelpin" id="reelpin">
-  <div class="reel" id="reel" aria-label="Demo Reel"><div class="rv" id="rv"></div><div class="dim" id="rd" style="opacity:1"></div></div>
-  <div class="blinds" id="blinds" aria-hidden="true"></div>
-</div></section>
+<section class="reelsec" id="reelsec"><div class="reel" id="reel" aria-label="Demo Reel"><div class="rv" id="rv"></div></div></section>
+<section class="bsec" id="bsec" aria-hidden="true"><div class="blinds" id="blinds"></div></section>
 
 <main class="light">
   <div class="wide"><h2 class="wh">Works</h2></div>
@@ -266,7 +264,7 @@ html.cx,html.cx *{cursor:none!important}
   <h3 id="sh"></h3><ul id="list"></ul>
   <div class="btns"><button class="btn" id="close"></button><button class="btn p" id="copy"></button></div>
 </div></div>
-<div class="dv" id="dv" hidden role="dialog"><div class="dbar"><button class="dback" id="back"></button></div><div class="dc" id="dc"></div></div>
+<div class="dv" id="dv" hidden role="dialog"><div class="dbar"><button class="dback" id="back"></button></div><div class="dc" id="dc"></div><div class="cyw" id="cyw"></div></div>
 
 <script src="data.js"></script>
 <script>
@@ -402,18 +400,38 @@ function wheel(modes,on){
   modes.forEach((m,k)=>{const inp=h("input");inp.type="radio";inp.name=id;inp.id=id+k;if(!k)inp.checked=true;inp.onchange=()=>sel(k);
     const lb=h("label","wheel-label");lb.htmlFor=id+k;lb.style.setProperty("--i",k);lb.append(h("span","num",pad(k+1)),h("span","label",m.l));ri.append(inp,lb)});
   ws.append(h("div","hint-pop",u.hint),ri);return ws}
-function rail(){
-  const r=h("div","rail");
-  flat.forEach((x,k)=>{const c=h("button","rc"),f=h("div","fig"),im=h("img");im.alt="";im.draggable=false;im.src=x.w.src;f.appendChild(im);
-    c.append(f,h("span",0,x.title));c.onclick=()=>{if(k!==cur)goW(k)};r.appendChild(c)});
-  const fx=()=>{const m=r.getBoundingClientRect(),cx=m.left+m.width/2;
-    [...r.children].forEach(c=>{const b=c.getBoundingClientRect(),d=Math.min(1,Math.abs(b.left+b.width/2-cx)/(m.width*.5));c.style.transform="scale("+(1-.22*d)+")";c.style.opacity=1-.6*d})};
-  r.addEventListener("scroll",()=>requestAnimationFrame(fx),{passive:true});
-  requestAnimationFrame(()=>{const c=r.children[cur];r.style.scrollBehavior="auto";if(c)r.scrollLeft=c.offsetLeft-(r.clientWidth-c.offsetWidth)/2;r.style.scrollBehavior="";fx()});
-  const wr=h("div","rw"),mk=(c,pts,lb,d)=>{const b=h("button","ra "+c);b.type="button";b.setAttribute("aria-label",lb);b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="'+pts+'"/></svg>';
-    b.onclick=()=>{const w=(r.children[0]?r.children[0].offsetWidth+16:400);r.scrollBy({left:d*w,behavior:"smooth"})};return b};
-  const u=UI[lang];wr.append(r,mk("l","15 4 7 12 15 20",u.prev,-1),mk("r","9 4 17 12 9 20",u.next,1));
-  return wr}
+let cylRO=null;
+function cyl(start){
+  const N=flat.length,hf=Math.floor(N/2),STEP=30,u=UI[lang];
+  let pos=start,moved=false,sx=null;
+  const wrap=h("div","cy"),sv=h("div","cys"),stg=h("div","cyst"),cards=[],last=[];
+  const offOf=k=>(((k-pos+hf)%N)+N)%N-hf;
+  const place=()=>cards.forEach((el,k)=>{
+    const o=offOf(k),a=Math.abs(o),op=a===0?1:a===1?.85:.5,wr=last[k]!==undefined&&Math.abs(o-last[k])>1;
+    if(wr){el.style.transition="none";el.style.opacity=0}
+    el.style.transform="rotateY("+o*STEP+"deg) translateZ(var(--R))";el.style.zIndex=10-a;
+    if(wr){void el.offsetWidth;el.style.transition="";requestAnimationFrame(()=>{el.style.opacity=op})}else el.style.opacity=op;
+    el.classList.toggle("on",o===0);last[k]=o});
+  const go=d=>{pos+=d;place()};
+  flat.forEach((x,k)=>{
+    const c=h("div","cc"),f=h("div","fig"),im=h("img");im.alt="";im.draggable=false;im.src=x.w.src;f.appendChild(im);
+    c.append(f,h("span",0,x.title));
+    c.onclick=()=>{if(moved)return;const o=offOf(k);
+      if(o!==0){pos+=o;place()}else if(k!==cur)goW(k);else $("dv").scrollTo({top:0,behavior:"smooth"})};
+    cards.push(c);stg.appendChild(c)});
+  sv.appendChild(stg);
+  sv.addEventListener("pointerdown",e=>{sx=e.clientX;moved=false});
+  sv.addEventListener("pointermove",e=>{if(sx===null)return;const dx=e.clientX-sx;if(Math.abs(dx)>6)moved=true;if(Math.abs(dx)>50){go(dx<0?1:-1);sx=e.clientX}});
+  const up=()=>{sx=null;setTimeout(()=>{moved=false},0)};
+  sv.addEventListener("pointerup",up);sv.addEventListener("pointercancel",up);sv.addEventListener("pointerleave",up);
+  const ar=(c,pts,l,d)=>{const b=h("button","cya "+c);b.type="button";b.setAttribute("aria-label",l);
+    b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="'+pts+'"/></svg>';b.onclick=()=>go(d);return b};
+  wrap.append(sv,ar("l","15 4 7 12 15 20",u.prev,-1),ar("r","9 4 17 12 9 20",u.next,1));
+  place();
+  const layout=()=>{const cw=wrap.clientWidth;if(cw)wrap.style.setProperty("--w",Math.round(Math.max(200,Math.min(cw*.3,460)))+"px")};
+  if(cylRO)cylRO.disconnect();
+  if(window.ResizeObserver){cylRO=new ResizeObserver(layout);cylRO.observe(wrap)}
+  return wrap}
 function renderDetail(i){
   const u=UI[lang],it=flat[i],w=it.w,d=$("dc");d.innerHTML="";
   d.append(h("p","dn",it.cat),h("h2",0,it.title));
@@ -430,7 +448,7 @@ function renderDetail(i){
   if(w.summary)x.appendChild(h("p",0,t(w.summary)));
   if(w.process&&w.process.length){x.appendChild(h("h3",0,u.steps));const ol=h("ol");w.process.forEach(s=>ol.appendChild(h("li",0,t(s))));x.appendChild(ol)}
   d.appendChild(x);
-  if(flat.length>1){d.appendChild(h("h3","mw",u.morew));d.appendChild(rail())}
+  const cw=$("cyw");cw.innerHTML="";if(flat.length>1){cw.appendChild(h("h3","mw",u.morew));cw.appendChild(cyl(i))}
 }
 function pauseReel(){const f=$("rv").querySelector("iframe"),v=$("rv").querySelector("video");
   if(f&&f.contentWindow)try{f.contentWindow.postMessage(JSON.stringify({method:"pause"}),"*")}catch(e){}
@@ -438,7 +456,7 @@ function pauseReel(){const f=$("rv").querySelector("iframe"),v=$("rv").querySele
 function route(){
   const m=/^#work-(\d+)$/.exec(location.hash),i=m?+m[1]-1:-1,dv=$("dv");
   if(i>=0&&i<flat.length){pauseReel();cur=i;renderDetail(i);dv.hidden=false;dv.scrollTop=0;document.body.style.overflow="hidden"}
-  else{dv.hidden=true;$("dc").innerHTML="";document.body.style.overflow=""}
+  else{dv.hidden=true;$("dc").innerHTML="";$("cyw").innerHTML="";document.body.style.overflow=""}
 }
 const openW=i=>{location.hash="work-"+(i+1)};
 const goW=i=>{history.replaceState(null,"","#work-"+(i+1));route()};
@@ -464,18 +482,13 @@ if(!RM)setInterval(()=>{if(!document.hidden&&$("dv").hidden&&heroOK&&!document.d
 /* 스크롤 연동: 첫 화면 축소 → 쇼릴 확대 → 쇼릴 축소 → 블라인드 */
 const N=10,bls=[];for(let i=0;i<N;i++){const b=h("div","bl");$("blinds").appendChild(b);bls.push(b)}
 function stage(){
-  const vh=innerHeight,hero=$("hero"),span=vh-52;
-  const hp=cl(scrollY/hero.offsetHeight);
-  hero.style.transform="scale("+(1-.3*hp)+")";$("hd").style.opacity=hp*.9;
-  const wr=$("reelwrap").getBoundingClientRect();
-  const rin=cl((vh-wr.top)/span),rout=cl((vh-wr.bottom)/span);
-  const rl=$("reel");rl.style.transform="scale("+((.55+.45*rin)*(1-.4*rout))+")";
-  $("rd").style.opacity=cl(1-rin+rout*.9);
-  rl.classList.toggle("live",rin>.95&&rout<.1);
-  const vis=rin>.05&&rout<.9;if(!vis&&reelVis)pauseReel();reelVis=vis;
-  const ok=hp<.98;if(ok!==heroOK){heroOK=ok;if(ok)heroVid(sl,1);else[...$("slides").children].forEach((e,i)=>heroVid(i,0))}
-  const w=cl((rout-.25)/.6),B=$("blinds");B.style.display=w>0?"flex":"none";
-  if(w>0)bls.forEach((b,i)=>{const d=(N-1-i)/(N-1),k=cl((w-d*.6)/.4);b.style.visibility=k>0?"visible":"hidden";b.style.transform="rotateX("+((1-k)*90)+"deg)"});
+  const vh=innerHeight;
+  const ok=$("hero").getBoundingClientRect().bottom>0;
+  if(ok!==heroOK){heroOK=ok;if(ok)heroVid(sl,1);else[...$("slides").children].forEach((e,i)=>heroVid(i,0))}
+  const rr=$("reelsec").getBoundingClientRect(),vis=rr.bottom>0&&rr.top<vh;
+  if(!vis&&reelVis)pauseReel();reelVis=vis;
+  const bs=$("bsec").getBoundingClientRect(),w=cl((vh-bs.top)/(vh*.9));
+  bls.forEach((b,i)=>{const d=(N-1-i)/(N-1),k=cl((w-d*.6)/.4);b.style.visibility=k>0?"visible":"hidden";b.style.transform="rotateX("+((1-k)*90)+"deg)"});
 }
 function spy(){
   if(!secs.length)return;
@@ -490,8 +503,8 @@ addEventListener("resize",stage);
 /* 마우스 커서 */
 if(matchMedia("(hover:hover) and (pointer:fine)").matches){
   const R=document.documentElement,c=$("cur");R.classList.add("cx");
-  const mv=e=>{const hd=!!e.target.closest("a,button,input,label,[role=button],.fig");c.classList.toggle("h",hd);
-    c.style.opacity=e.target.tagName==="IFRAME"?0:1;c.style.transform="translate("+(e.clientX-(hd?13:6.6))+"px,"+(e.clientY-(hd?3:3.3))+"px)"};
+  const mv=e=>{const hd=!!e.target.closest("a,button,input,label,[role=button],.fig,.cc");c.classList.toggle("h",hd);
+    c.style.opacity=e.target.tagName==="IFRAME"?0:1;c.style.transform="translate("+(e.clientX-(hd?11:6.6))+"px,"+(e.clientY-(hd?1.5:3.3))+"px)"};
   addEventListener("mousemove",mv,{passive:true});addEventListener("mouseover",e=>{if(e.target.tagName==="IFRAME")c.style.opacity=0});
   addEventListener("mousedown",()=>c.classList.add("dn"));addEventListener("mouseup",()=>c.classList.remove("dn"));
   document.addEventListener("mouseleave",()=>c.style.opacity=0);
