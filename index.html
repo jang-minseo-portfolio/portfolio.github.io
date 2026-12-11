@@ -16,15 +16,17 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script>document.documentElement.classList.add("boot")</script>
 <style>
 :root{--bg:#0a0a0a;--ink:#f2f2f2;--mut:#9a9a9a;--line:#262626;--soft:#141414}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;background:var(--bg)}
 html.boot,html.boot body{overflow:hidden}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.8 'Noto Sans JP','Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic','Meiryo',sans-serif;word-break:auto-phrase;line-break:strict;overflow-wrap:anywhere;-webkit-text-size-adjust:100%;-webkit-touch-callout:none}
-html[lang=ko] body{font-family:'Noto Sans KR','Noto Sans JP',sans-serif;word-break:keep-all;line-break:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.8 'Inter','Zen Kaku Gothic New','Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic','Meiryo',sans-serif;word-break:auto-phrase;line-break:strict;overflow-wrap:anywhere;-webkit-text-size-adjust:100%;-webkit-touch-callout:none}
+html[lang=ja] body{font-feature-settings:'palt';letter-spacing:.01em}
+html[lang=ko] body{font-family:'Inter','Pretendard Variable','Pretendard','Zen Kaku Gothic New',sans-serif;word-break:keep-all;line-break:auto}
 html[lang=en] body{word-break:normal;line-break:auto;overflow-wrap:break-word}
 .wide{max-width:1680px;margin:0 auto;padding:0 clamp(18px,4vw,56px)}
 :focus-visible{outline:3px solid #888;outline-offset:2px}
@@ -276,6 +278,15 @@ html.cx,html.cx *{cursor:none!important}
 .cc .sh{position:absolute;inset:0;pointer-events:none;opacity:0}
 .cc .sh.r{background:linear-gradient(to right,rgba(0,0,0,.12),#000)}
 .cc .sh.l{background:linear-gradient(to left,rgba(0,0,0,.12),#000)}
+
+/* ---- 가로 스크롤 방지 / 화면 스냅 ---- */
+html,body{overflow-x:clip}
+.bsec{overflow-x:clip}
+.reelsec{height:calc(100svh - 52px);min-height:360px;padding:0;display:flex;align-items:center;justify-content:center}
+.reelsec .reel{width:100%}
+.rv{width:min(94%,calc((100svh - 52px - 56px)*1.7778))}
+.dv{scroll-snap-type:y proximity;scroll-padding-top:64px}
+.dc,.cyw{scroll-snap-align:start}
 </style>
 </head>
 <body>
@@ -347,7 +358,7 @@ function setLang(k){lang=k;try{localStorage.setItem("lang",k)}catch(e){}build();
 
 /* 첫 화면 슬라이드 (페이드 + 완성 영상) */
 function heroVid(i,on){const e=$("slides").children[i];if(!e)return;const v=e.querySelector("video");if(!v)return;
-  if(on){if(heroOK){try{v.currentTime=0}catch(x){}const p=v.play();if(p&&p.catch)p.catch(()=>{})}}else v.pause()}
+  if(on){if(heroOK&&!document.documentElement.classList.contains("boot")){try{v.currentTime=0}catch(x){}const p=v.play();if(p&&p.catch)p.catch(()=>{})}}else v.pause()}
 let heroT=0;
 function arm(){clearTimeout(heroT);if(RM)return;heroT=setTimeout(()=>{
   if(!document.hidden&&$("dv").hidden&&heroOK&&!document.documentElement.classList.contains("boot"))slide(sl+1);else arm()},4000)}
@@ -365,7 +376,7 @@ function build(){
   $("kana").textContent=S.kana||"";
   $("thanks").textContent=u.thanks;
   $("sh").textContent=u.sheet;$("close").textContent=u.close;$("copy").textContent=u.copy;$("back").setAttribute("aria-label",u.close);$("up").setAttribute("aria-label",u.up);
-  $("tabs").setAttribute("aria-label",u.cats);$("sheet").setAttribute("aria-label",u.sheet);$("al").setAttribute("aria-label",u.prev);$("ar").setAttribute("aria-label",u.next);
+  $("tabs").setAttribute("aria-label",u.cats);$("al").setAttribute("aria-label",u.prev);$("ar").setAttribute("aria-label",u.next);$("sheet").setAttribute("aria-label",u.sheet);
 
   const sd=$("slides"),dt=$("dots");sd.innerHTML="";dt.innerHTML="";
   S.categories.forEach((c,i)=>{const e=h("div","sl"),im=h("img");im.src=c.works[0].src;im.alt="";im.draggable=false;e.appendChild(im);if(c.works[0].hero){const v=h("video");v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload="auto";v.setAttribute("aria-hidden","true");v.tabIndex=-1;v.src=c.works[0].hero;e.appendChild(v)}sd.appendChild(e);
@@ -521,7 +532,7 @@ function route(){
 const openW=i=>{location.hash="work-"+(i+1)};
 const goW=i=>{history.replaceState(null,"","#work-"+(i+1));route()};
 const closeD=()=>{history.pushState(null,"",location.pathname+location.search);route()};
-$("back").onclick=closeD;$("dv").addEventListener("click",e=>{if(e.target===$("dv"))closeD()});
+$("al").onclick=()=>slide(sl-1);$("ar").onclick=()=>slide(sl+1);$("back").onclick=closeD;$("dv").addEventListener("click",e=>{if(e.target===$("dv"))closeD()});
 addEventListener("hashchange",route);addEventListener("popstate",route);
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape"){if(!$("sheet").hidden)$("sheet").hidden=true;else if(!$("dv").hidden)closeD()}
@@ -535,7 +546,7 @@ document.addEventListener("keydown",e=>{
 const sdv=$("slides");
 sdv.onclick=()=>openW(fi[sl]);
 sdv.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openW(fi[sl])}};
-$("al").onclick=()=>slide(sl-1);$("ar").onclick=()=>slide(sl+1);
+
 $("up").onclick=()=>scrollTo({top:0,behavior:RM?"auto":"smooth"});
 
 
@@ -589,6 +600,18 @@ function bootOut(){
     $("bt").animate([{opacity:1},{opacity:0}],{duration:300,fill:"forwards"}).finished.then(()=>{$("bt").remove();$("boot").remove()})})
 }
 build();route();
+/* 첫 화면 ↔ 쇼릴 화면 스냅: 스크롤이 멈추면 가까운 쪽 화면이 모니터에 꽉 차도록 맞춘다 */
+(()=>{let t=0,last=scrollY,dir=1,busy=false;
+  const at=id=>$(id).getBoundingClientRect().top+scrollY-52;
+  addEventListener("scroll",()=>{if(busy)return;const y=scrollY;if(y!==last){dir=y>last?1:-1;last=y}
+    clearTimeout(t);t=setTimeout(()=>{
+      if(!$("dv").hidden||document.documentElement.classList.contains("boot"))return;
+      const y=scrollY,r=at("reelsec"),vh=innerHeight,e=r+$("reelsec").offsetHeight;let to=null;
+      if(y>2&&y<r){const f=y/r;to=dir>0?(f>.08?r:0):(f<.92?0:r)}
+      else if(y>=r&&y<e-vh*.3){const f=(y-r)/(vh*.7);if(dir<0||f<.35)to=r}
+      if(to!==null&&Math.abs(to-y)>4){busy=true;scrollTo({top:Math.max(0,to),behavior:RM?"auto":"smooth"});setTimeout(()=>{busy=false;last=scrollY},RM?50:800)}
+    },130)},{passive:true})})();
+
 if(RM||/^#work-/.test(location.hash)){document.documentElement.classList.remove("boot");$("boot").remove();$("bt").remove()}
 else{enc($("bn"),"Jang Min Seo",()=>enc($("br"),"Compositing Artist",()=>setTimeout(bootOut,1000)));$("boot").onclick=bootOut;setTimeout(bootOut,9000)}
 </script>
