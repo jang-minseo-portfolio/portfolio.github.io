@@ -17,7 +17,7 @@ window.SITE = {
   "Nuke",
   "Unreal Engine"
  ],
- "reel": "https://player.vimeo.com/video/1252326101?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479",
+ "reel": "https://player.vimeo.com/video/1254452363?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479",
  "education": [
   {
    "period": "2018",
@@ -94,7 +94,7 @@ window.SITE = {
       "ja": "撮影映像から不要な汚れを消し、グラフィティを追加しました。",
       "en": "Removed unwanted stains from the footage and added graffiti."
      },
-     "before": "img/work01_before.svg",
+     "before": "img/work01_before.jpg",
      "process": [
       {
        "ko": "소스 영상 확인 · 카메라 움직임 트래킹",
@@ -137,7 +137,7 @@ window.SITE = {
       "ja": "動く人物の輪郭をフレームごとに切り抜いた作業です。",
       "en": "Frame-by-frame cutout of a moving subject."
      },
-     "before": "img/work02_before.svg",
+     "before": "img/work02_before.jpg",
      "videos": [
       {
        "src": "https://player.vimeo.com/video/1252326397?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
@@ -180,7 +180,7 @@ window.SITE = {
       "ja": "人物を支えていたワイヤーを、背景を復元して消した作業です。",
       "en": "Wires removed by rebuilding the background behind them."
      },
-     "before": "img/work03_before.svg",
+     "before": "img/work03_before.jpg",
      "videos": [
       {
        "src": "https://player.vimeo.com/video/1252326433?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
@@ -223,10 +223,10 @@ window.SITE = {
       "ja": "3D空間を作り、人物素材を合成しました。",
       "en": "Built a 3D space and composited the subject footage into it."
      },
-     "before": "img/work04_before.svg",
+     "before": "img/work04_before.jpg",
      "videos": [
       {
-       "src": "https://player.vimeo.com/video/1252326566?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
+       "src": "https://player.vimeo.com/video/1254452409?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
       }
      ],
      "process": [
@@ -276,7 +276,7 @@ window.SITE = {
       "ja": "グリーンバックの人物を抜き、肌と唇を整えた作業です。",
       "en": "Keyed a green-screen subject and refined the skin and lips."
      },
-     "before": "img/work05_before.svg",
+     "before": "img/work05_before.jpg",
      "videos": [
       {
        "src": "https://player.vimeo.com/video/1252326248?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
