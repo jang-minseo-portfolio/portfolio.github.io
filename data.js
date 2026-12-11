@@ -116,7 +116,9 @@ window.SITE = {
       {
        "src": "https://player.vimeo.com/video/1252326336?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
       }
-     ]
+     ],
+     "hero": "vid/cleanup_hero.mp4",
+     "hover": "vid/cleanup_sq.mp4"
     }
    ]
   },
@@ -157,7 +159,9 @@ window.SITE = {
        "ja": "チェッカーボードでアルファを確認して仕上げ",
        "en": "Check the alpha on a checkerboard and finalize"
       }
-     ]
+     ],
+     "hero": "vid/roto_hero.mp4",
+     "hover": "vid/roto_sq.mp4"
     }
    ]
   },
@@ -198,7 +202,9 @@ window.SITE = {
        "ja": "最終的な色と質感の調整",
        "en": "Final color and texture pass"
       }
-     ]
+     ],
+     "hero": "vid/wire_hero.mp4",
+     "hover": "vid/wire_sq.mp4"
     }
    ]
   },
@@ -249,7 +255,9 @@ window.SITE = {
        "ja": "被写界深度を加えて仕上げ",
        "en": "Add depth of field and finalize"
       }
-     ]
+     ],
+     "hero": "vid/matte_hero.mp4",
+     "hover": "vid/matte_sq.mp4"
     }
    ]
   },
@@ -295,7 +303,9 @@ window.SITE = {
        "ja": "肌と唇のビューティー補正",
        "en": "Beauty work on skin and lips"
       }
-     ]
+     ],
+     "hero": "vid/keying_hero.mp4",
+     "hover": "vid/keying_sq.mp4"
     }
    ]
   }
