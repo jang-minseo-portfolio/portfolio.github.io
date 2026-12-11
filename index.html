@@ -600,17 +600,27 @@ function bootOut(){
     $("bt").animate([{opacity:1},{opacity:0}],{duration:300,fill:"forwards"}).finished.then(()=>{$("bt").remove();$("boot").remove()})})
 }
 build();route();
-/* 첫 화면 ↔ 쇼릴 화면 스냅: 스크롤이 멈추면 가까운 쪽 화면이 모니터에 꽉 차도록 맞춘다 */
-(()=>{let t=0,last=scrollY,dir=1,busy=false;
-  const at=id=>$(id).getBoundingClientRect().top+scrollY-52;
+/* 화면 넘기기: 첫 화면 → 쇼릴 → (블라인드 + Works) 세 구간을 살짝만 스크롤해도 한 번에 넘어간다 */
+(()=>{let t=0,last=scrollY,dir=1,busy=false,raf=0,lock=0;
+  const stops=()=>[0,$("reelsec").getBoundingClientRect().top+scrollY-52,document.querySelector("main.light").getBoundingClientRect().top+scrollY-52];
+  const off=()=>!$("dv").hidden||document.documentElement.classList.contains("boot");
+  const go=to=>{busy=true;cancelAnimationFrame(raf);const from=scrollY,d=to-from,T=RM?1:Math.min(1700,Math.max(650,Math.abs(d)*.7)),t0=performance.now();
+    const f=n=>{const k=Math.min(1,(n-t0)/T),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;scrollTo({top:from+d*e,behavior:"instant"});
+      if(k<1)raf=requestAnimationFrame(f);else{busy=false;last=scrollY;lock=performance.now()+250}};raf=requestAnimationFrame(f)};
+  addEventListener("wheel",e=>{
+    if(e.ctrlKey||off()||Math.abs(e.deltaX)>Math.abs(e.deltaY)||Math.abs(e.deltaY)<2)return;
+    const [a,b,c]=stops(),y=scrollY,n=performance.now(),d=e.deltaY;
+    if(busy||n<lock){if(y<c+8||busy){e.preventDefault();if(!busy)lock=Math.max(lock,n+120)}return}
+    if(d>0){if(y<b-4){e.preventDefault();go(b)}else if(y<c-4){e.preventDefault();go(c)}}
+    else if(y>b+4&&y<=c+8){e.preventDefault();go(b)}
+    else if(y>a+4&&y<=b+4){e.preventDefault();go(a)}
+  },{passive:false});
+  /* 키보드·터치·스크롤바 드래그: 멈추면 가까운 구간으로 */
   addEventListener("scroll",()=>{if(busy)return;const y=scrollY;if(y!==last){dir=y>last?1:-1;last=y}
-    clearTimeout(t);t=setTimeout(()=>{
-      if(!$("dv").hidden||document.documentElement.classList.contains("boot"))return;
-      const y=scrollY,r=at("reelsec"),vh=innerHeight,e=r+$("reelsec").offsetHeight;let to=null;
-      if(y>2&&y<r){const f=y/r;to=dir>0?(f>.08?r:0):(f<.92?0:r)}
-      else if(y>=r&&y<e-vh*.3){const f=(y-r)/(vh*.7);if(dir<0||f<.35)to=r}
-      if(to!==null&&Math.abs(to-y)>4){busy=true;scrollTo({top:Math.max(0,to),behavior:RM?"auto":"smooth"});setTimeout(()=>{busy=false;last=scrollY},RM?50:800)}
-    },130)},{passive:true})})();
+    clearTimeout(t);t=setTimeout(()=>{if(off()||busy)return;
+      const S=stops(),y=scrollY;if(y>=S[2]-4)return;const k=y<S[1]?0:1,s0=S[k],s1=S[k+1];
+      const to=dir>0?(y-s0>24?s1:s0):(s1-y>24?s0:s1);
+      if(Math.abs(to-y)>4)go(to)},140)},{passive:true})})();
 
 if(RM||/^#work-/.test(location.hash)){document.documentElement.classList.remove("boot");$("boot").remove();$("bt").remove()}
 else{enc($("bn"),"Jang Min Seo",()=>enc($("br"),"Compositing Artist",()=>setTimeout(bootOut,1000)));$("boot").onclick=bootOut;setTimeout(bootOut,9000)}
