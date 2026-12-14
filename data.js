@@ -15,7 +15,8 @@ window.SITE = {
   "Maya",
   "Substance 3D Painter",
   "Nuke",
-  "Unreal Engine"
+  "Unreal Engine",
+  "Whik Studio"
  ],
  "reel": "https://player.vimeo.com/video/1254452363?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479",
  "education": [
@@ -124,49 +125,6 @@ window.SITE = {
   },
   {
    "name": {
-    "ko": "로토스코핑",
-    "ja": "ロトスコープ",
-    "en": "Rotoscoping"
-   },
-   "works": [
-    {
-     "src": "img/roto.jpg",
-     "tools": "Nuke",
-     "summary": {
-      "ko": "움직이는 인물의 윤곽을 프레임마다 따낸 작업입니다.",
-      "ja": "動く人物の輪郭をフレームごとに切り抜いた作業です。",
-      "en": "Frame-by-frame cutout of a moving subject."
-     },
-     "before": "img/work02_before.jpg",
-     "videos": [
-      {
-       "src": "https://player.vimeo.com/video/1252326397?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
-      }
-     ],
-     "process": [
-      {
-       "ko": "소스 영상 확인",
-       "ja": "素材の確認",
-       "en": "Review the source footage"
-      },
-      {
-       "ko": "프레임마다 인물 윤곽을 따냄",
-       "ja": "フレームごとに人物の輪郭を切り抜く",
-       "en": "Cut out the subject frame by frame"
-      },
-      {
-       "ko": "체커보드로 알파 확인 후 마무리",
-       "ja": "チェッカーボードでアルファを確認して仕上げ",
-       "en": "Check the alpha on a checkerboard and finalize"
-      }
-     ],
-     "hero": "vid/roto_hero.mp4",
-     "hover": "vid/roto_sq.mp4"
-    }
-   ]
-  },
-  {
-   "name": {
     "ko": "와이어 제거",
     "ja": "ワイヤー除去",
     "en": "Wire Removal"
@@ -210,54 +168,44 @@ window.SITE = {
   },
   {
    "name": {
-    "ko": "3D 매트페인팅",
-    "ja": "3Dマットペインティング",
-    "en": "3D Matte Painting"
+    "ko": "로토스코핑",
+    "ja": "ロトスコープ",
+    "en": "Rotoscoping"
    },
    "works": [
     {
-     "src": "img/matte.jpg",
-     "tools": "Nuke, Maya, Substance 3D Painter, Photoshop",
+     "src": "img/roto.jpg",
+     "tools": "Nuke",
      "summary": {
-      "ko": "3D 공간을 만들어 인물 소스를 합성했습니다.",
-      "ja": "3D空間を作り、人物素材を合成しました。",
-      "en": "Built a 3D space and composited the subject footage into it."
+      "ko": "움직이는 인물의 윤곽을 프레임마다 따낸 작업입니다.",
+      "ja": "動く人物の輪郭をフレームごとに切り抜いた作業です。",
+      "en": "Frame-by-frame cutout of a moving subject."
      },
-     "before": "img/work04_before.jpg",
+     "before": "img/work02_before.jpg",
      "videos": [
       {
-       "src": "https://player.vimeo.com/video/1254452409?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
+       "src": "https://player.vimeo.com/video/1252326397?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
       }
      ],
      "process": [
       {
-       "ko": "소스 영상 확인 (그레이 배경 촬영)",
-       "ja": "素材の確認（グレーバック撮影）",
-       "en": "Review the source shot on a plain backdrop"
+       "ko": "소스 영상 확인",
+       "ja": "素材の確認",
+       "en": "Review the source footage"
       },
       {
-       "ko": "3D 공간 제작 후 인물 합성 (브레이크다운)",
-       "ja": "3D空間を制作し人物を合成（ブレイクダウン）",
-       "en": "Build the 3D set and composite the subject (breakdown)"
+       "ko": "프레임마다 인물 윤곽을 따냄",
+       "ja": "フレームごとに人物の輪郭を切り抜く",
+       "en": "Cut out the subject frame by frame"
       },
       {
-       "ko": "하늘 합성",
-       "ja": "空の合成",
-       "en": "Sky compositing"
-      },
-      {
-       "ko": "라이팅 조정",
-       "ja": "ライティングの調整",
-       "en": "Lighting adjustment"
-      },
-      {
-       "ko": "피사계 심도 적용 후 마무리",
-       "ja": "被写界深度を加えて仕上げ",
-       "en": "Add depth of field and finalize"
+       "ko": "체커보드로 알파 확인 후 마무리",
+       "ja": "チェッカーボードでアルファを確認して仕上げ",
+       "en": "Check the alpha on a checkerboard and finalize"
       }
      ],
-     "hero": "vid/matte_hero.mp4",
-     "hover": "vid/matte_sq.mp4"
+     "hero": "vid/roto_hero.mp4",
+     "hover": "vid/roto_sq.mp4"
     }
    ]
   },
@@ -306,6 +254,77 @@ window.SITE = {
      ],
      "hero": "vid/keying_hero.mp4",
      "hover": "vid/keying_sq.mp4"
+    }
+   ]
+  },
+  {
+   "name": {
+    "ko": "3D 매트페인팅",
+    "ja": "3Dマットペインティング",
+    "en": "3D Matte Painting"
+   },
+   "works": [
+    {
+     "src": "img/matte2.jpg",
+     "after": "img/matte2_after.jpg",
+     "before": "img/work06_before.jpg",
+     "tools": "Unreal Engine, Maya, Photoshop, Nuke, Whik Studio",
+     "summary": {
+      "ko": "언리얼 엔진과 마야로 3D 공간을 만들고, 누크에서 합성해 마무리했습니다.",
+      "ja": "Unreal EngineとMayaで3D空間を作り、Nukeで合成して仕上げました。",
+      "en": "Built the 3D space in Unreal Engine and Maya, then composited and finished it in Nuke."
+     },
+     "videos": [
+      {
+       "src": "https://player.vimeo.com/video/1255128291?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
+      }
+     ],
+     "hero": "vid/matte2_hero.mp4",
+     "hover": "vid/matte2_sq.mp4"
+    },
+    {
+     "src": "img/matte.jpg",
+     "tools": "Nuke, Maya, Substance 3D Painter, Photoshop",
+     "summary": {
+      "ko": "3D 공간을 만들어 인물 소스를 합성했습니다.",
+      "ja": "3D空間を作り、人物素材を合成しました。",
+      "en": "Built a 3D space and composited the subject footage into it."
+     },
+     "before": "img/work04_before.jpg",
+     "videos": [
+      {
+       "src": "https://player.vimeo.com/video/1254452409?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
+      }
+     ],
+     "process": [
+      {
+       "ko": "소스 영상 확인 (그레이 배경 촬영)",
+       "ja": "素材の確認（グレーバック撮影）",
+       "en": "Review the source shot on a plain backdrop"
+      },
+      {
+       "ko": "3D 공간 제작 후 인물 합성 (브레이크다운)",
+       "ja": "3D空間を制作し人物を合成（ブレイクダウン）",
+       "en": "Build the 3D set and composite the subject (breakdown)"
+      },
+      {
+       "ko": "하늘 합성",
+       "ja": "空の合成",
+       "en": "Sky compositing"
+      },
+      {
+       "ko": "라이팅 조정",
+       "ja": "ライティングの調整",
+       "en": "Lighting adjustment"
+      },
+      {
+       "ko": "피사계 심도 적용 후 마무리",
+       "ja": "被写界深度を加えて仕上げ",
+       "en": "Add depth of field and finalize"
+      }
+     ],
+     "hero": "vid/matte_hero.mp4",
+     "hover": "vid/matte_sq.mp4"
     }
    ]
   }
