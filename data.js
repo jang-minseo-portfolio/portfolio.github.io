@@ -18,7 +18,7 @@ window.SITE = {
   "Unreal Engine",
   "Whik Studio"
  ],
- "reel": "https://player.vimeo.com/video/1254452363?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479",
+ "reel": "vid/showreel.mp4",
  "education": [
   {
    "period": "2018",
@@ -98,19 +98,20 @@ window.SITE = {
      "before": "img/work01_before.jpg",
      "process": [
       {
-       "ko": "소스 영상 확인 · 카메라 움직임 트래킹",
-       "ja": "素材の確認・カメラの動きをトラッキング",
-       "en": "Review the source and track the camera"
+       "ko": "트래킹 후 프로젝트 노드로 깨끗한 벽면을 덧씌웠습니다. 인물의 몸은 Roto 노드로 가려지지 않게 살리고, 그림자는 Roto와 Grade 노드로 새로 만들었습니다.",
+       "ja": "トラッキング後、Projectノードできれいな壁面を重ねました。人物の体はRotoノードで隠れないように残し、影はRotoノードとGradeノードで新しく作りました。",
+       "en": "After tracking, I projected a clean wall over the stained area. The performer's body was kept unobscured with a Roto node, and the shadow was rebuilt with Roto and Grade nodes.",
+       "img": [
+        "img/p/cu1.jpg"
+       ]
       },
       {
-       "ko": "깨끗한 배경을 만들어 카드에 붙임",
-       "ja": "きれいな背景を作ってカードに貼る",
-       "en": "Build a clean plate and project it on a card"
-      },
-      {
-       "ko": "그래피티를 합성하고 그레인·색을 맞춤",
-       "ja": "グラフィティを合成し、グレインと色をなじませる",
-       "en": "Composite graffiti, match grain and color"
+       "ko": "같은 방법으로 다른 그래피티도 추가했습니다.",
+       "ja": "同じ方法で、ほかのグラフィティも追加しました。",
+       "en": "Other graffiti pieces were added with the same method.",
+       "img": [
+        "img/p/cu2.jpg"
+       ]
       }
      ],
      "videos": [
@@ -119,7 +120,12 @@ window.SITE = {
       }
      ],
      "hero": "vid/cleanup_hero.mp4",
-     "hover": "vid/cleanup_sq.mp4"
+     "hover": "vid/cleanup_sq.mp4",
+     "period": {
+      "ko": "약 1주",
+      "ja": "約1週間",
+      "en": "About 1 week"
+     }
     }
    ]
   },
@@ -146,23 +152,33 @@ window.SITE = {
      ],
      "process": [
       {
-       "ko": "소스 영상 확인 (와이어 위치 파악)",
-       "ja": "素材の確認（ワイヤー位置の把握）",
-       "en": "Review the source and locate the wires"
+       "ko": "트래킹한 영상을 Photoshop으로 가져와 클린 플레이트를 만들었습니다.",
+       "ja": "トラッキングした映像をPhotoshopに取り込み、クリーンプレートを作りました。",
+       "en": "I brought the tracked footage into Photoshop and built a clean plate."
       },
       {
-       "ko": "배경을 복원해 와이어 제거",
-       "ja": "背景を復元してワイヤーを除去",
-       "en": "Rebuild the background and remove the wires"
+       "ko": "만들어 둔 클린 플레이트와 Roto를 이용해 와이어를 지웠습니다.",
+       "ja": "作成したクリーンプレートとRotoを使い、ワイヤーを消しました。",
+       "en": "Using the clean plate and Roto, I erased the wires.",
+       "slider": [
+        "img/p/wr1.jpg",
+        "img/p/wr2.jpg",
+        1.6
+       ]
       },
       {
-       "ko": "최종 컬러·질감 정리",
-       "ja": "最終的な色と質感の調整",
-       "en": "Final color and texture pass"
+       "ko": "피부 위를 지나는 와이어는 가려지지 않은 얼굴 피부를 가져와 지웠습니다.",
+       "ja": "肌の上を通るワイヤーは、隠れていない顔の肌を使って消しました。",
+       "en": "Wires crossing the skin were removed using clean areas of the face."
       }
      ],
      "hero": "vid/wire_hero.mp4",
-     "hover": "vid/wire_sq.mp4"
+     "hover": "vid/wire_sq.mp4",
+     "period": {
+      "ko": "약 1주",
+      "ja": "約1週間",
+      "en": "About 1 week"
+     }
     }
    ]
   },
@@ -189,23 +205,18 @@ window.SITE = {
      ],
      "process": [
       {
-       "ko": "소스 영상 확인",
-       "ja": "素材の確認",
-       "en": "Review the source footage"
-      },
-      {
-       "ko": "프레임마다 인물 윤곽을 따냄",
-       "ja": "フレームごとに人物の輪郭を切り抜く",
-       "en": "Cut out the subject frame by frame"
-      },
-      {
-       "ko": "체커보드로 알파 확인 후 마무리",
-       "ja": "チェッカーボードでアルファを確認して仕上げ",
-       "en": "Check the alpha on a checkerboard and finalize"
+       "ko": "Tracker 노드와 Roto 노드를 사용해 인물을 배경에서 분리했습니다.",
+       "ja": "TrackerノードとRotoノードを使い、人物を背景から切り離しました。",
+       "en": "I separated the performer from the background using Tracker and Roto nodes."
       }
      ],
      "hero": "vid/roto_hero.mp4",
-     "hover": "vid/roto_sq.mp4"
+     "hover": "vid/roto_sq.mp4",
+     "period": {
+      "ko": "약 5주",
+      "ja": "約5週間",
+      "en": "About 5 weeks"
+     }
     }
    ]
   },
@@ -232,24 +243,28 @@ window.SITE = {
      ],
      "process": [
       {
-       "ko": "그린 스크린 소스 확인",
-       "ja": "グリーンバック素材の確認",
-       "en": "Review the green-screen source"
+       "ko": "Keyer 노드로 인물의 소프트 매트와 하드 매트를 추출해 배경과 합성했습니다. Grade와 ColorCorrect 노드로 인물과 배경의 색을 맞췄습니다.",
+       "ja": "Keyerノードで人物のソフトマットとハードマットを抽出し、背景と合成しました。GradeノードとColorCorrectノードで、人物と背景の色を合わせました。",
+       "en": "I pulled soft and hard mattes of the performer with a Keyer node and composited them over the background, matching color with Grade and ColorCorrect nodes.",
+       "img": [
+        "img/p/ky1.jpg"
+       ]
       },
       {
-       "ko": "키잉으로 알파(머리카락 포함) 추출",
-       "ja": "キーイングでアルファ（髪の毛を含む）を抽出",
-       "en": "Pull the alpha, including fine hair"
+       "ko": "인물의 잡티를 트래킹해, 잡티가 없는 피부로 덮었습니다.",
+       "ja": "人物のシミやニキビ跡をトラッキングし、きれいな肌で覆いました。",
+       "en": "I tracked the blemishes on the skin and covered them with clean skin.",
+       "img": [
+        "img/p/ky2.jpg"
+       ]
       },
       {
-       "ko": "배경 합성",
-       "ja": "背景の合成",
-       "en": "Composite the background"
-      },
-      {
-       "ko": "피부·입술 뷰티 보정",
-       "ja": "肌と唇のビューティー補正",
-       "en": "Beauty work on skin and lips"
+       "ko": "입술을 트래킹하고 Roto 노드로 입술만 분리했습니다. 잡티와 같은 방법으로 입술의 각질을 없애고, 살짝 블러를 주고 채도를 올렸습니다.",
+       "ja": "唇をトラッキングし、Rotoノードで唇だけを切り出しました。肌と同じ方法で唇の皮むけを消し、軽くぼかして彩度を上げました。",
+       "en": "I tracked the lips and isolated them with a Roto node, removed the chapped skin the same way as the blemishes, then added a slight blur and raised the saturation.",
+       "img": [
+        "img/p/ky3.jpg"
+       ]
       }
      ],
      "hero": "vid/keying_hero.mp4",
@@ -280,7 +295,65 @@ window.SITE = {
       }
      ],
      "hero": "vid/matte2_hero.mp4",
-     "hover": "vid/matte2_sq.mp4"
+     "hover": "vid/matte2_sq.mp4",
+     "process": [
+      {
+       "ko": "사용한 에셋입니다. (Post-Apocalyptic Factory – Overgrown Factory Facility & Vehicles / Indus North)",
+       "ja": "使用したアセットです。（Post-Apocalyptic Factory – Overgrown Factory Facility & Vehicles / Indus North）",
+       "en": "The asset used: Post-Apocalyptic Factory – Overgrown Factory Facility & Vehicles (Indus North).",
+       "img": [
+        "img/p/m1a.jpg"
+       ]
+      },
+      {
+       "ko": "영상 소스를 트래킹한 뒤 그 데이터를 Unreal Engine으로 가져와 에셋을 배치했습니다. 부족한 오브젝트(전봇대, 전선, 가게 간판, 전단지, 고인 물)는 Maya와 Substance Painter로 직접 만들었습니다.",
+       "ja": "映像素材をトラッキングし、そのデータをUnreal Engineに取り込んでアセットを配置しました。足りないオブジェクト（電柱、電線、店の看板、チラシ、水たまり）は、MayaとSubstance Painterで制作しました。",
+       "en": "After tracking the footage, I imported the data into Unreal Engine and placed the assets. Missing objects (utility pole, power lines, shop sign, flyers, standing water) were built in Maya and Substance Painter.",
+       "img": [
+        "img/p/m1_1.jpg"
+       ]
+      },
+      {
+       "ko": "전봇대에서 전기가 튀는 이펙트를 만들었습니다.",
+       "ja": "電柱から火花が散る電気のエフェクトを作りました。",
+       "en": "I created a sparking electricity effect on the utility pole.",
+       "img": [
+        "img/p/m1_2.jpg"
+       ]
+      },
+      {
+       "ko": "라이팅으로 전체적인 분위기를 잡았습니다.",
+       "ja": "ライティングで全体の雰囲気を整えました。",
+       "en": "I set the overall mood with lighting.",
+       "img": [
+        "img/p/m1_3.jpg"
+       ]
+      },
+      {
+       "ko": "렌더 카메라로 배경만 렌더링해 Nuke로 가져온 뒤, 인물을 합성했습니다.",
+       "ja": "レンダーカメラで背景のみをレンダリングしてNukeに取り込み、人物を合成しました。",
+       "en": "I rendered only the background through the render camera, brought it into Nuke and composited the performer.",
+       "img": [
+        "img/p/m1_4.jpg"
+       ]
+      },
+      {
+       "ko": "인물의 색을 조정하고 그림자를 배치했습니다.",
+       "ja": "人物の色を調整し、影を配置しました。",
+       "en": "I adjusted the performer's color and placed the shadows.",
+       "img": [
+        "img/p/m1_5.jpg"
+       ]
+      },
+      {
+       "ko": "Whik Studio에서 라이팅을 보강해 마무리했습니다.",
+       "ja": "Whik Studioでライティングを補強し、仕上げました。",
+       "en": "I reinforced the lighting in Whik Studio and finished the shot.",
+       "img": [
+        "img/p/m1_6.jpg"
+       ]
+      }
+     ]
     },
     {
      "src": "img/matte.jpg",
@@ -298,29 +371,29 @@ window.SITE = {
      ],
      "process": [
       {
-       "ko": "소스 영상 확인 (그레이 배경 촬영)",
-       "ja": "素材の確認（グレーバック撮影）",
-       "en": "Review the source shot on a plain backdrop"
+       "ko": "Camera Tracker 노드로 인물 소스의 카메라 움직임을 고정(트래킹)했습니다.",
+       "ja": "Camera Trackerノードで、人物素材のカメラの動きをトラッキングしました。",
+       "en": "I tracked the camera movement of the performer footage with a Camera Tracker node."
       },
       {
-       "ko": "3D 공간 제작 후 인물 합성 (브레이크다운)",
-       "ja": "3D空間を制作し人物を合成（ブレイクダウン）",
-       "en": "Build the 3D set and composite the subject (breakdown)"
+       "ko": "트래킹한 카메라를 Maya로 가져와 대략 배치한 뒤, Nuke에서 제대로 들어왔는지 확인하고 모델링과 텍스처링을 진행했습니다.",
+       "ja": "トラッキングしたカメラをMayaに取り込んでラフに配置し、Nukeで正しく取り込めているか確認してから、モデリングとテクスチャリングを行いました。",
+       "en": "I imported the tracked camera into Maya, roughed in the layout, confirmed in Nuke that it matched, then moved on to modeling and texturing."
       },
       {
-       "ko": "하늘 합성",
-       "ja": "空の合成",
-       "en": "Sky compositing"
+       "ko": "Maya 렌더링이 느려서, 오브젝트를 Nuke로 가져와 Project3D 노드로 텍스처를 입혔습니다. 배경에는 하늘과 산도 추가했습니다.",
+       "ja": "Mayaのレンダリングが遅かったため、オブジェクトをNukeに取り込み、Project3Dノードでテクスチャを貼りました。背景には空と山も追加しました。",
+       "en": "Because Maya renders were slow, I brought the objects into Nuke and textured them with Project3D nodes. A sky and mountains were added to the background."
       },
       {
-       "ko": "라이팅 조정",
-       "ja": "ライティングの調整",
-       "en": "Lighting adjustment"
+       "ko": "색 보정 후 그림자를 추가했습니다.",
+       "ja": "カラーコレクション後、影を追加しました。",
+       "en": "After color correction, I added shadows."
       },
       {
-       "ko": "피사계 심도 적용 후 마무리",
-       "ja": "被写界深度を加えて仕上げ",
-       "en": "Add depth of field and finalize"
+       "ko": "Noise 노드로 인물 뒤에 옅은 안개를 더해 마무리했습니다.",
+       "ja": "Noiseノードで人物の後ろにうっすらと霧を加え、仕上げました。",
+       "en": "I finished by adding a slight fog behind the performer with a Noise node."
       }
      ],
      "hero": "vid/matte_hero.mp4",
@@ -329,34 +402,5 @@ window.SITE = {
    ]
   }
  ],
- "sub": {
-  "name": {
-   "ko": "서브 작업",
-   "ja": "サブワーク",
-   "en": "Side Works"
-  },
-  "note": {
-   "ko": "캐릭터 디자인·이모티콘",
-   "ja": "キャラクターデザイン・スタンプ",
-   "en": "Character design & stickers"
-  },
-  "works": [
-   {
-    "src": "img/sub01.svg",
-    "title": {
-     "ko": "캐릭터 디자인",
-     "ja": "キャラクターデザイン",
-     "en": "Character Design"
-    }
-   },
-   {
-    "src": "img/sub02.svg",
-    "title": {
-     "ko": "이모티콘",
-     "ja": "スタンプ",
-     "en": "Stickers"
-    }
-   }
-  ]
- }
+ "reelPoster": "img/reel_poster.jpg"
 };
