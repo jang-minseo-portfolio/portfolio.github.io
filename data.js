@@ -402,5 +402,166 @@ window.SITE = {
    ]
   }
  ],
- "reelPoster": "img/reel_poster.jpg"
+ "reelPoster": "img/reel_poster.jpg",
+ "school": {
+  "name": {
+   "ko": "학교 작업",
+   "ja": "学校作業",
+   "en": "School Works"
+  },
+  "groups": [
+   {
+    "name": {
+     "ko": "팀 작업",
+     "ja": "チーム制作",
+     "en": "Team Projects"
+    },
+    "works": [
+     {
+      "title": {
+       "ko": "Christmas Wishes",
+       "ja": "Christmas Wishes",
+       "en": "Christmas Wishes"
+      },
+      "kind": {
+       "ko": "3D 애니메이션",
+       "ja": "3Dアニメーション",
+       "en": "3D Animation"
+      },
+      "team": {
+       "ko": "9명",
+       "ja": "9名",
+       "en": "9 members"
+      },
+      "role": {
+       "ko": "캐릭터 애니메이팅",
+       "ja": "キャラクターアニメーティング",
+       "en": "Character animation"
+      },
+      "src": "img/sc1.jpg",
+      "videos": [
+       {
+        "src": "https://player.vimeo.com/video/1255702139?h=710eba5652&title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
+       }
+      ]
+     },
+     {
+      "title": {
+       "ko": "도기보기 광고",
+       "ja": "Dogibogi Ad",
+       "en": "Dogibogi Ad"
+      },
+      "kind": {
+       "ko": "2D 애니메이션",
+       "ja": "2Dアニメーション",
+       "en": "2D Animation"
+      },
+      "team": {
+       "ko": "3명",
+       "ja": "3名",
+       "en": "3 members"
+      },
+      "role": {
+       "ko": "기획, 애니메이팅, 편집",
+       "ja": "企画・アニメーティング・編集",
+       "en": "Planning, animation, editing"
+      },
+      "src": "img/sc2.jpg",
+      "videos": [
+       {
+        "src": "https://player.vimeo.com/video/1255702151?h=17841aad3a&title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": {
+     "ko": "개인 작업",
+     "ja": "個人作品",
+     "en": "Individual Projects"
+    },
+    "works": [
+     {
+      "title": {
+       "ko": "Peace 광고",
+       "ja": "Peace Ad",
+       "en": "Peace Ad"
+      },
+      "kind": {
+       "ko": "스톱모션 애니메이션",
+       "ja": "ストップモーションアニメーション",
+       "en": "Stop-motion Animation"
+      },
+      "src": "img/sc3.jpg",
+      "videos": [
+       {
+        "src": "https://player.vimeo.com/video/1255702105?h=1f84e8bd93&title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
+       }
+      ]
+     },
+     {
+      "title": {
+       "ko": "카운트다운 애니메이션",
+       "ja": "カウントダウン",
+       "en": "Countdown Animation"
+      },
+      "kind": {
+       "ko": "2D 애니메이션",
+       "ja": "2Dアニメーション",
+       "en": "2D Animation"
+      },
+      "src": "img/sc4.jpg",
+      "videos": [
+       {
+        "src": "https://player.vimeo.com/video/1255702106?h=fed9507179&title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "chars": {
+  "name": {
+   "ko": "개인 제작",
+   "ja": "個人制作",
+   "en": "Personal Work"
+  },
+  "note": {
+   "ko": "캐릭터 제작 & 이모티콘(스탬프) 제작",
+   "ja": "キャラクター制作＆スタンプ制作",
+   "en": "Character design & animated stamp sets"
+  },
+  "items": [
+   {
+    "name": {
+     "ko": "쇼트",
+     "ja": "ショート",
+     "en": "Shot"
+    },
+    "desc": {
+     "ko": "딸기 숏케이크를 머리에 얹은 하얀 고양이 캐릭터",
+     "ja": "いちごのショートケーキを頭にのせた白い猫のキャラクター",
+     "en": "A white cat character with a strawberry shortcake on its head"
+    },
+    "dir": "img/stamp/shot_",
+    "count": 24
+   },
+   {
+    "name": {
+     "ko": "찍구미",
+     "ja": "SSIKUMMY",
+     "en": "SSIKUMMY"
+    },
+    "desc": {
+     "ko": "분홍·노랑·초록, 세 마리 생쥐 캐릭터",
+     "ja": "ピンク・黄色・緑、3匹のネズミのキャラクター",
+     "en": "Three mouse characters in pink, yellow and green"
+    },
+    "dir": "img/stamp/ssikummy_",
+    "count": 24
+   }
+  ]
+ }
 };

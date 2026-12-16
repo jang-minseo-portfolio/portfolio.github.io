@@ -232,7 +232,17 @@ html.cx,html.cx *{cursor:none!important}
 .fig:hover .ov,.fig:focus-visible .ov{opacity:1}
 @media(hover:none){.ov{opacity:1}}
 .cat.sub{padding-top:90px}
-@media(max-width:560px){.tgrid{grid-template-columns:repeat(2,1fr)}}
+.stn{font-weight:400;font-size:14px;color:#666;margin:6px 0 0}
+.stg{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(6px,1.2vw,14px);padding:20px 0 0}
+.stg button{border:0;padding:0;background:#f4f4f4;border-radius:14px;aspect-ratio:1;overflow:hidden;display:block;transition:transform .25s,background .25s}
+.stg button:hover{transform:translateY(-3px);background:#ececec}
+.stg img{width:100%;height:100%;object-fit:contain;display:block}
+#lb{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.78);display:grid;place-items:center;cursor:pointer}
+#lb img{width:min(520px,86vw);aspect-ratio:1;object-fit:contain;background:#fff;border-radius:22px}
+@media(max-width:700px){.stg{grid-template-columns:repeat(3,1fr)}}
+.gh{font-size:20px;font-weight:800;margin:44px 0 0}.gh:first-of-type{margin-top:28px}
+.tgrid.wide{grid-template-columns:repeat(2,1fr)}.wide .fig{aspect-ratio:16/9}
+@media(max-width:560px){.tgrid{grid-template-columns:repeat(2,1fr)}.tgrid.wide{grid-template-columns:1fr}}
 .mt{display:grid;grid-template-columns:110px 1fr;gap:10px 18px;margin:26px 0 0;padding-top:20px;border-top:1px solid var(--line);font-size:15px}
 .mt dt{color:var(--mut);font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding-top:3px}
 .mt dd{margin:0}
@@ -380,9 +390,9 @@ const h=(tg,c,x)=>{const e=document.createElement(tg);if(c)e.className=c;if(x!=n
 const AL="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share";
 const ICON='<svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 13 9 5 9-5"/></svg>';
 const UI={
-ko:{section:"섹션",category:"카테고리",credit:"크레딧",secv:"VFX · 컴포지트",edu:"학력·기본 정보",flow:"제작 프로세스",soon:"데모릴 준비 중입니다",thanks:"[끝까지 봐주셔서 진심으로 감사합니다.]",cart:n=>"의뢰서 · "+n+"건",sheet:"의뢰서에 담은 작품",close:"닫기",copy:"목록 복사",ok:"복사했어요",ng:"복사하지 못했어요",rm:"빼기",add:"의뢰서에 담기",del:"의뢰서에서 빼기",zoom:" 자세히 보기",more:"자세히 보기 →",back:"← 돌아가기",tools:"사용 툴",steps:"제작 순서",tinfo:"기본정보",tproc:"제작 순서",period:"작업 기간",photo:"프로필 사진",cats:"작품 카테고리",prev:"이전 작업",next:"다음 작업",ba:"Before / After 비교",up:"맨 위로",video:"영상",image:"이미지",final:"완성 영상",proc:"과정 영상",hint:"탭해서 전환",morew:"다른 작업"},
-ja:{section:"セクション",category:"カテゴリ",credit:"クレジット",secv:"Visual Effects（コンポジット）",edu:"学歴・基本情報",flow:"制作プロセス",soon:"デモリールは準備中です",thanks:"[ご覧いただき、誠にありがとうございます。]",cart:n=>"依頼書 · "+n+"件",sheet:"依頼書に追加した作品",close:"閉じる",copy:"リストをコピー",ok:"コピーしました",ng:"コピーできませんでした",rm:"外す",add:"依頼書に追加",del:"依頼書から外す",zoom:" の詳細を見る",more:"詳しく見る →",back:"← 戻る",tools:"使用ツール",steps:"制作手順",tinfo:"基本情報",tproc:"制作手順",period:"制作期間",photo:"プロフィール写真",cats:"作品カテゴリ",prev:"前の作品",next:"次の作品",ba:"Before / After 比較",up:"ページの先頭へ",video:"動画",image:"画像",final:"完成映像",proc:"制作過程",hint:"タップで切替",morew:"ほかの作品"},
-en:{section:"section",category:"category",credit:"credit",secv:"Visual Effects (Compositing)",edu:"Education & Profile",flow:"Process",soon:"Demo reel coming soon",thanks:"[Thank you very much for visiting.]",cart:n=>"Request · "+n,sheet:"Works added to request",close:"Close",copy:"Copy list",ok:"Copied",ng:"Copy failed",rm:"Remove",add:"Add to request",del:"Remove from request",zoom:": view details",more:"View details →",back:"← Back",tools:"Tools",steps:"Steps",tinfo:"Info",tproc:"Process",period:"Duration",photo:"Profile photo",cats:"Work categories",prev:"Previous",next:"Next",ba:"Before / After comparison",up:"Back to top",video:"Video",image:"Image",final:"Final video",proc:"Process",hint:"TAP TO SWITCH",morew:"More works"}};
+ko:{section:"섹션",category:"카테고리",credit:"크레딧",secv:"VFX · 컴포지트",edu:"학력·기본 정보",flow:"제작 프로세스",soon:"데모릴 준비 중입니다",thanks:"[끝까지 봐주셔서 진심으로 감사합니다.]",cart:n=>"의뢰서 · "+n+"건",sheet:"의뢰서에 담은 작품",close:"닫기",copy:"목록 복사",ok:"복사했어요",ng:"복사하지 못했어요",rm:"빼기",add:"의뢰서에 담기",del:"의뢰서에서 빼기",zoom:" 자세히 보기",more:"자세히 보기 →",back:"← 돌아가기",tools:"사용 툴",steps:"제작 순서",team:"제작 인원",role:"담당 작업",tinfo:"기본정보",tproc:"제작 순서",period:"작업 기간",photo:"프로필 사진",cats:"작품 카테고리",prev:"이전 작업",next:"다음 작업",ba:"Before / After 비교",up:"맨 위로",video:"영상",image:"이미지",final:"완성 영상",proc:"과정 영상",hint:"탭해서 전환",morew:"다른 작업"},
+ja:{section:"セクション",category:"カテゴリ",credit:"クレジット",secv:"Visual Effects（コンポジット）",edu:"学歴・基本情報",flow:"制作プロセス",soon:"デモリールは準備中です",thanks:"[ご覧いただき、誠にありがとうございます。]",cart:n=>"依頼書 · "+n+"件",sheet:"依頼書に追加した作品",close:"閉じる",copy:"リストをコピー",ok:"コピーしました",ng:"コピーできませんでした",rm:"外す",add:"依頼書に追加",del:"依頼書から外す",zoom:" の詳細を見る",more:"詳しく見る →",back:"← 戻る",tools:"使用ツール",steps:"制作手順",team:"制作人数",role:"担当",tinfo:"基本情報",tproc:"制作手順",period:"制作期間",photo:"プロフィール写真",cats:"作品カテゴリ",prev:"前の作品",next:"次の作品",ba:"Before / After 比較",up:"ページの先頭へ",video:"動画",image:"画像",final:"完成映像",proc:"制作過程",hint:"タップで切替",morew:"ほかの作品"},
+en:{section:"section",category:"category",credit:"credit",secv:"Visual Effects (Compositing)",edu:"Education & Profile",flow:"Process",soon:"Demo reel coming soon",thanks:"[Thank you very much for visiting.]",cart:n=>"Request · "+n,sheet:"Works added to request",close:"Close",copy:"Copy list",ok:"Copied",ng:"Copy failed",rm:"Remove",add:"Add to request",del:"Remove from request",zoom:": view details",more:"View details →",back:"← Back",tools:"Tools",steps:"Steps",team:"Team size",role:"Role",tinfo:"Info",tproc:"Process",period:"Duration",photo:"Profile photo",cats:"Work categories",prev:"Previous",next:"Next",ba:"Before / After comparison",up:"Back to top",video:"Video",image:"Image",final:"Final video",proc:"Process",hint:"TAP TO SWITCH",morew:"More works"}};
 let lang="ja",flat=[],fi=[],picked=new Set(),secs=[],ts=[],cur=0,sl=0,heroOK=true,reelVis=false;
 try{const p=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang");if(UI[p])lang=p}catch(e){}
 const t=v=>v==null?"":typeof v==="string"?v:(v[lang]||v.ja||v.en||v.ko||"");
@@ -408,6 +418,8 @@ function slide(n){const L=S.categories.length;sl=(n+L)%L;
   document.querySelectorAll(".dt").forEach((e,i)=>e.classList.toggle("on",i===sl));
   $("hl").textContent=t(S.categories[sl].name);arm()}
 
+function stampBox(src){const o=document.createElement("div");o.id="lb";const im=document.createElement("img");im.src=src;im.alt="";o.appendChild(im);
+  const x=()=>{o.remove();removeEventListener("keydown",k,true)},k=e=>{if(e.key==="Escape"){e.stopPropagation();x()}};o.onclick=x;addEventListener("keydown",k,true);document.body.appendChild(o)}
 function build(){
   const u=UI[lang];
   document.documentElement.lang=lang;document.title=S.name+" | "+t(S.role)+" Portfolio";
@@ -426,28 +438,35 @@ function build(){
   if(!r)rv.appendChild(h("span",0,u.soon));
   else rv.appendChild(vplayer(r,"Demo Reel",S.reelPoster))
 
-  secs=S.categories.map(c=>({name:t(c.name),works:c.works}));
+  secs=S.categories.map(c=>({name:t(c.name),works:c.works})).concat(S.school?[{name:t(S.school.name),school:S.school}]:[]).concat(S.chars?[{name:t(S.chars.name),chars:S.chars}]:[]);
   flat=[];fi=[];tabs.innerHTML="";g.innerHTML="";
   let mainGrid=null;
   secs.forEach((c,ci)=>{
     const tb=h("button","tab",c.name);tabs.appendChild(tb);fi[ci]=flat.length;
-    let wl;
-    if(c.sub){const s=h("section","cat sub");s.id="c"+ci;const hd=h("h3");hd.append(c.name);if(c.note)hd.appendChild(h("small",0,c.note));
-      s.appendChild(rev(hd));wl=h("div","tgrid");s.appendChild(wl);g.appendChild(s);tb.onclick=()=>s.scrollIntoView()}
-    else{if(!mainGrid){mainGrid=h("div","tgrid");mainGrid.id="tg";g.appendChild(mainGrid)}wl=mainGrid;const k=fi[ci];tb.onclick=()=>openW(k)}
-    c.works.forEach((w,wi)=>{
-      const it={w,cat:(c.sub?"":pad(ci+1)+"  ")+c.name,title:w.title?t(w.title):c.name+(c.works.length>1?" "+pad(wi+1):"")},i=flat.push(it)-1;
+    const lists=[];
+    if(c.chars){const sc=h("section","cat sub");sc.id="c"+ci;const hd=h("h3");hd.append(c.name);if(c.chars.note)hd.appendChild(h("small",0,t(c.chars.note)));sc.appendChild(rev(hd));
+      c.chars.items.forEach(ch=>{const bx=rev(h("div"));bx.appendChild(h("h4","gh",t(ch.name)));bx.appendChild(h("p","stn",t(ch.desc)));
+        const gr=h("div","stg");for(let k=1;k<=ch.count;k++){const src=ch.dir+pad(k)+".gif",b=h("button");b.type="button";b.setAttribute("aria-label",t(ch.name)+" "+k);
+          const im=h("img");im.alt="";im.loading="lazy";im.draggable=false;im.src=src;b.appendChild(im);b.onclick=()=>stampBox(src);gr.appendChild(b)}
+        bx.appendChild(gr);sc.appendChild(bx)});
+      g.appendChild(sc);tb.onclick=()=>scrollTo({top:sc.getBoundingClientRect().top+scrollY-62,behavior:"instant"});return}
+    if(c.school){const sc=h("section","cat sub");sc.id="c"+ci;const hd=h("h3");hd.append(c.name);sc.appendChild(rev(hd));
+      c.school.groups.forEach(gp=>{sc.appendChild(rev(h("h4","gh",t(gp.name))));const gl=h("div","tgrid wide");sc.appendChild(gl);lists.push({wl:gl,works:gp.works,gn:t(gp.name)})});
+      g.appendChild(sc);tb.onclick=()=>scrollTo({top:sc.getBoundingClientRect().top+scrollY-62,behavior:"instant"})}
+    else{if(!mainGrid){mainGrid=h("div","tgrid");mainGrid.id="tg";g.appendChild(mainGrid)}lists.push({wl:mainGrid,works:c.works});const k=fi[ci];tb.onclick=()=>openW(k)}
+    lists.forEach(L=>L.works.forEach((w,wi)=>{
+      const it={w,school:!!c.school,group:L.gn,cat:(c.school?"":pad(ci+1)+"  ")+c.name,title:w.title?t(w.title):c.name+(c.works.length>1?" "+pad(wi+1):"")},i=flat.push(it)-1;
       const box=rev(h("div","tile")),fig=h("div","fig"),im=h("img");
       im.alt="";im.loading="lazy";im.draggable=false;im.src=w.src;fig.appendChild(im);
-      const ov=h("div","ov");if(!c.sub)ov.appendChild(h("small",0,pad(ci+1)));ov.appendChild(h("b",0,it.title));fig.appendChild(ov);
+      const ov=h("div","ov");if(c.school){if(w.kind)ov.appendChild(h("small",0,t(w.kind)))}else ov.appendChild(h("small",0,pad(ci+1)));ov.appendChild(h("b",0,it.title));fig.appendChild(ov);
       fig.tabIndex=0;fig.setAttribute("role","button");fig.setAttribute("aria-label",it.title+u.zoom);
       fig.onclick=()=>openW(i);fig.onkeydown=e=>{if(e.target===fig&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openW(i)}};
       if(w.hover&&HOV){const v=h("video","hv");v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.preload="auto";v.src=w.hover;v.tabIndex=-1;v.setAttribute("aria-hidden","true");fig.insertBefore(v,ov);
         v.addEventListener("playing",()=>v.classList.add("on"));
         fig.onmouseenter=()=>{try{v.currentTime=0}catch(x){}const p=v.play();if(p&&p.catch)p.catch(()=>{})};
         fig.onmouseleave=()=>{v.pause();v.classList.remove("on")}}
-      box.appendChild(fig);wl.appendChild(box);
-    });
+      box.appendChild(fig);L.wl.appendChild(box);
+    }));
   });
   ts=[...tabs.children];
 
@@ -567,6 +586,7 @@ function renderDetail(i){
   const x=h("div","det"),fh=h("div","fhead"),ftb=h("div","ftabs"),fp=h("div","fp");
   fh.appendChild(h("p","sm",w.summary?t(w.summary):""));fh.appendChild(ftb);x.append(fh,fp);
   const info=()=>{const dl=h("dl","mt"),row=(k,v)=>{dl.appendChild(h("dt",0,k));dl.appendChild(h("dd",0,v))};
+    if(it.school){row(u.section,t(S.school.name)+" · "+it.group);row(u.category,t(w.kind));if(w.team)row(u.team,t(w.team));if(w.role)row(u.role,t(w.role));return dl}
     row(u.section,u.secv);row(u.category,it.title);if(w.period)row(u.period,t(w.period));if(w.tools)row(u.tools,t(w.tools));row(u.credit,"Compositor : "+t(S.name));return dl};
   const proc=()=>{const ol=h("ol","st");(w.process||[]).forEach(p=>{const li=h("li"),pp=h("p",0,t(p)),src=p.img&&p.img[0];
       if(src||p.slider){const bx=h("div","sm2");
