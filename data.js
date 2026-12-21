@@ -73,9 +73,9 @@ window.SITE = {
     "en": "Languages"
    },
    "value": {
-    "ko": "한국어 - 모국어\n일본어 - Japanese (JLPT N3 / N2 응시 예정)",
-    "ja": "韓国語 — ネイティブ\n日本語 — JLPT N3取得 / N2受験予定（2026年12月）",
-    "en": "Korean — Native\nJapanese — JLPT N3 / N2 Candidate (Dec. 2026)"
+    "ko": "한국어 - 모국어\n일본어 - JLPT N3 취득 / N2 결과 대기 중",
+    "ja": "韓国語 — ネイティブ\n日本語 — JLPT N3取得 / N2 結果待ち（2026年12月受験）",
+    "en": "Korean — Native\nJapanese — JLPT N3 / N2 taken (Dec. 2026), awaiting results"
    }
   }
  ],
