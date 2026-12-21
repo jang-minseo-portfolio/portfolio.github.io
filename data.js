@@ -402,7 +402,7 @@ window.SITE = {
    ]
   }
  ],
- "reelPoster": "img/reel_poster.jpg",
+ "reelPoster": "img/home_poster.jpg",
  "school": {
   "name": {
    "ko": "학교 작업",
@@ -546,7 +546,8 @@ window.SITE = {
      "en": "A white cat character with a strawberry shortcake on its head"
     },
     "dir": "img/stamp/shot_",
-    "count": 24
+    "count": 24,
+    "thumb": "img/stamp/shot_thumb.png"
    },
    {
     "name": {
@@ -560,8 +561,10 @@ window.SITE = {
      "en": "Three mouse characters in pink, yellow and green"
     },
     "dir": "img/stamp/ssikummy_",
-    "count": 24
+    "count": 24,
+    "thumb": "img/stamp/ssikummy_thumb.png"
    }
   ]
- }
+ },
+ "homeBg": "vid/home_bg.mp4"
 };
