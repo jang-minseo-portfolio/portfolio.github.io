@@ -268,7 +268,12 @@ window.SITE = {
       }
      ],
      "hero": "vid/keying_hero.mp4",
-     "hover": "vid/keying_sq.mp4"
+     "hover": "vid/keying_sq.mp4",
+     "period": {
+      "ko": "약 2주",
+      "ja": "約2週間",
+      "en": "About 2 weeks"
+     }
     }
    ]
   },
@@ -353,7 +358,12 @@ window.SITE = {
         "img/p/m1_6.jpg"
        ]
       }
-     ]
+     ],
+     "period": {
+      "ko": "약 7주",
+      "ja": "約7週間",
+      "en": "About 7 weeks"
+     }
     },
     {
      "src": "img/matte.jpg",
@@ -397,7 +407,12 @@ window.SITE = {
       }
      ],
      "hero": "vid/matte_hero.mp4",
-     "hover": "vid/matte_sq.mp4"
+     "hover": "vid/matte_sq.mp4",
+     "period": {
+      "ko": "약 7주",
+      "ja": "約7週間",
+      "en": "About 7 weeks"
+     }
     }
    ]
   }
@@ -552,13 +567,13 @@ window.SITE = {
    {
     "name": {
      "ko": "찍구미",
-     "ja": "SSIKUMMY",
-     "en": "SSIKUMMY"
+     "ja": "ちくみ",
+     "en": "JJICKUMMY"
     },
     "desc": {
-     "ko": "분홍·노랑·초록, 세 마리 생쥐 캐릭터",
-     "ja": "ピンク・黄色・緑、3匹のネズミのキャラクター",
-     "en": "Three mouse characters in pink, yellow and green"
+     "ko": "‘찍찍’과 구미젤리의 ‘구미’를 합쳐 만든 이름의 생쥐 캐릭터 (분홍·노랑·초록 세 마리)",
+     "ja": "「チクチク」と「グミ」を合わせて名付けた、ネズミのキャラクター（ピンク・黄色・緑の3匹）",
+     "en": "A mouse character named by combining “jjik-jjik” (squeak) and “gummy” (pink, yellow and green trio)"
     },
     "dir": "img/stamp/ssikummy_",
     "count": 24,
