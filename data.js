@@ -453,18 +453,23 @@ window.SITE = {
        "ja": "キャラクターアニメーティング",
        "en": "Character animation"
       },
-      "src": "img/sc1.jpg",
       "videos": [
        {
         "src": "https://player.vimeo.com/video/1255702139?h=710eba5652&title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
        }
-      ]
+      ],
+      "tools": "Unreal Engine, Premiere Pro",
+      "period": {
+       "ko": "16주",
+       "ja": "16週間",
+       "en": "16 weeks"
+      }
      },
      {
       "title": {
-       "ko": "도기보기 광고",
-       "ja": "Dogibogi Ad",
-       "en": "Dogibogi Ad"
+       "ko": "어플리케이션 ‘도기보기’ 가상광고",
+       "ja": "アプリ「ドギボギ」の仮想広告",
+       "en": "Virtual Ad for the App ‘Dogibogi’"
       },
       "kind": {
        "ko": "2D 애니메이션",
@@ -481,10 +486,41 @@ window.SITE = {
        "ja": "企画・アニメーティング・編集",
        "en": "Planning, animation, editing"
       },
-      "src": "img/sc2.jpg",
       "videos": [
        {
         "src": "https://player.vimeo.com/video/1255702151?h=17841aad3a&title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
+       }
+      ],
+      "tools": "CLIP STUDIO PAINT, Premiere Pro",
+      "period": {
+       "ko": "16주",
+       "ja": "16週間",
+       "en": "16 weeks"
+      },
+      "docs": [
+       {
+        "label": {
+         "ko": "스토리보드",
+         "ja": "ストーリーボード",
+         "en": "Storyboard"
+        },
+        "img": "img/sb_dogibogi.webp",
+        "cols": 4,
+        "rows": 2,
+        "n": 8,
+        "ratio": "1200/1722"
+       },
+       {
+        "label": {
+         "ko": "캐릭터 시트",
+         "ja": "キャラクターシート",
+         "en": "Character Sheet"
+        },
+        "img": "img/dogibogi_chars.webp",
+        "cols": 1,
+        "rows": 1,
+        "n": 1,
+        "ratio": "2576/1098"
        }
       ]
      }
@@ -499,19 +535,38 @@ window.SITE = {
     "works": [
      {
       "title": {
-       "ko": "Peace 광고",
-       "ja": "Peace Ad",
-       "en": "Peace Ad"
+       "ko": "브랜드 ‘Peace’ 가상광고",
+       "ja": "ブランド「Peace」の仮想広告",
+       "en": "Virtual Ad for the Brand ‘Peace’"
       },
       "kind": {
        "ko": "스톱모션 애니메이션",
        "ja": "ストップモーションアニメーション",
        "en": "Stop-motion Animation"
       },
-      "src": "img/sc3.jpg",
       "videos": [
        {
         "src": "https://player.vimeo.com/video/1255702105?h=1f84e8bd93&title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
+       }
+      ],
+      "tools": "Premiere Pro",
+      "period": {
+       "ko": "4주",
+       "ja": "4週間",
+       "en": "4 weeks"
+      },
+      "docs": [
+       {
+        "label": {
+         "ko": "스토리보드",
+         "ja": "ストーリーボード",
+         "en": "Storyboard"
+        },
+        "img": "img/sb_peace.webp",
+        "cols": 2,
+        "rows": 2,
+        "n": 4,
+        "ratio": "1200/1697"
        }
       ]
      },
@@ -526,10 +581,29 @@ window.SITE = {
        "ja": "2Dアニメーション",
        "en": "2D Animation"
       },
-      "src": "img/sc4.jpg",
       "videos": [
        {
-        "src": "https://player.vimeo.com/video/1255702106?h=fed9507179&title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
+        "src": "https://player.vimeo.com/video/1257264146?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
+       }
+      ],
+      "tools": "CLIP STUDIO PAINT, After Effects",
+      "period": {
+       "ko": "8주",
+       "ja": "8週間",
+       "en": "8 weeks"
+      },
+      "docs": [
+       {
+        "label": {
+         "ko": "스토리보드",
+         "ja": "ストーリーボード",
+         "en": "Storyboard"
+        },
+        "img": "img/sb_countdown.webp",
+        "cols": 3,
+        "rows": 2,
+        "n": 5,
+        "ratio": "1200/1697"
        }
       ]
      }
