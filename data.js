@@ -237,9 +237,9 @@ window.SITE = {
      ],
      "process": [
       {
-       "ko": "Keyer 노드로 인물의 소프트 매트와 하드 매트를 추출해 배경과 합성했습니다. Grade와 ColorCorrect 노드로 인물과 배경의 색을 맞췄습니다.",
-       "ja": "Keyerノードで人物のソフトマットとハードマットを抽出し、背景と合成しました。GradeノードとColorCorrectノードで、人物と背景の色を合わせました。",
-       "en": "I pulled soft and hard mattes of the performer with a Keyer node and composited them over the background, matching color with Grade and ColorCorrect nodes.",
+       "ko": "Keyer 노드로 인물의 소프트 매트와 하드 매트를 추출해 배경과 합성했습니다.",
+       "ja": "Keyerノードで人物のソフトマットとハードマットを抽出し、背景と合成しました。",
+       "en": "I pulled soft and hard mattes of the performer with a Keyer node and composited them over the background.",
        "img": [
         "img/p/ky1.jpg"
        ]
@@ -253,9 +253,9 @@ window.SITE = {
        ]
       },
       {
-       "ko": "입술을 트래킹하고 Roto 노드로 입술만 분리했습니다. 잡티와 같은 방법으로 입술의 각질을 없애고, 살짝 블러를 주고 채도를 올렸습니다.",
-       "ja": "唇をトラッキングし、Rotoノードで唇だけを切り出しました。肌と同じ方法で唇の皮むけを消し、軽くぼかして彩度を上げました。",
-       "en": "I tracked the lips and isolated them with a Roto node, removed the chapped skin the same way as the blemishes, then added a slight blur and raised the saturation.",
+       "ko": "입술을 트래킹하고 Roto 노드로 입술만 분리했습니다. 잡티와 같은 방법으로 입술의 각질을 없애고, 살짝 블러를 주고 채도를 올렸습니다. Grade와 ColorCorrect 노드로 인물과 배경의 색을 맞췄습니다.",
+       "ja": "唇をトラッキングし、Rotoノードで唇だけを切り出しました。肌と同じ方法で唇の皮むけを消し、軽くぼかして彩度を上げました。GradeノードとColorCorrectノードで、人物と背景の色を合わせました。",
+       "en": "I tracked the lips and isolated them with a Roto node, removed the chapped skin the same way as the blemishes, then added a slight blur and raised the saturation. Finally, I matched the color of the performer and the background with Grade and ColorCorrect nodes.",
        "img": [
         "img/p/ky3.jpg"
        ]
@@ -447,9 +447,9 @@ window.SITE = {
       ],
       "tools": "Unreal Engine, Premiere Pro",
       "period": {
-       "ko": "16주",
-       "ja": "16週間",
-       "en": "16 weeks"
+       "ko": "12주",
+       "ja": "12週間",
+       "en": "12 weeks"
       }
      },
      {
@@ -469,9 +469,9 @@ window.SITE = {
        "en": "3 members"
       },
       "role": {
-       "ko": "기획, 애니메이팅, 편집",
-       "ja": "企画・アニメーティング・編集",
-       "en": "Planning, animation, editing"
+       "ko": "캐릭터 디자인, 기획, 애니메이팅, 편집",
+       "ja": "キャラクターデザイン・企画・アニメーティング・編集",
+       "en": "Character design, planning, animation, editing"
       },
       "videos": [
        {
@@ -480,9 +480,9 @@ window.SITE = {
       ],
       "tools": "CLIP STUDIO PAINT, Premiere Pro",
       "period": {
-       "ko": "16주",
-       "ja": "16週間",
-       "en": "16 weeks"
+       "ko": "12주",
+       "ja": "12週間",
+       "en": "12 weeks"
       },
       "docs": [
        {
@@ -681,15 +681,33 @@ window.SITE = {
    "en": "Nuke Tool"
   },
   "sub": {
-   "ko": "배경 · 전경 색 보정",
-   "ja": "背景・前景のカラーマッチング",
-   "en": "Background / Foreground Color Match"
+   "ko": "Auto Color Match · 배경 · 전경 색 보정",
+   "ja": "Auto Color Match · 背景・前景のカラーマッチング",
+   "en": "Auto Color Match · Background / Foreground Color Match"
   },
   "lead": {
-   "ko": "합성에서 가장 시간이 걸리는 ‘전경 인물과 배경의 색 맞추기’를 빠르고 일정하게 할 수 있도록 Nuke에서 직접 만든 툴입니다.",
-   "ja": "合成で時間のかかる「前景の人物と背景の色合わせ」を、素早く安定して行えるよう、Nukeで自作したツールです。",
-   "en": "A tool I built in Nuke to make matching the color of a keyed foreground to its background faster and more consistent."
+   "ko": "전경 인물과 배경의 색을 맞추는 시간을 줄일 수 있도록 Nuke에서 직접 만든 툴입니다.",
+   "ja": "前景の人物と背景の色を合わせる時間を短縮できるよう、Nukeで自作したツールです。",
+   "en": "A tool I built in Nuke to cut down the time it takes to match the color of a foreground person to the background."
   },
+  "ratio": "4 / 3",
+  "videos": [
+   {
+    "src": "https://player.vimeo.com/video/1257403914?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
+   }
+  ],
+  "tabs": [
+   {
+    "ko": "툴 설명",
+    "ja": "ツール説明",
+    "en": "About"
+   },
+   {
+    "ko": "다운로드",
+    "ja": "ダウンロード",
+    "en": "Download"
+   }
+  ],
   "points": [
    {
     "h": {
@@ -698,9 +716,9 @@ window.SITE = {
      "en": "Purpose"
     },
     "p": {
-     "ko": "키잉한 전경이 배경 위에서 ‘따로 노는’ 느낌을 줄이고, 배경의 색과 밝기에 자연스럽게 어울리도록 보정합니다.",
-     "ja": "キーイングした前景が背景から浮いて見えないよう、背景の色と明るさになじませます。",
-     "en": "Reduces the “pasted-on” look of a keyed foreground so it sits naturally in the color and brightness of the background."
+     "ko": "키잉한 전경이 배경에서 떠 보이지 않도록, 색을 자연스럽게 맞추는 출발점을 빠르게 만듭니다.",
+     "ja": "キーイングした前景が背景から浮いて見えないよう、色をなじませる出発点を素早く作ります。",
+     "en": "Quickly creates a starting point that blends a keyed foreground into the background, so it does not look pasted on."
     }
    },
    {
@@ -710,9 +728,21 @@ window.SITE = {
      "en": "How it works"
     },
     "p": {
-     "ko": "배경과 전경을 연결하면 전경의 색을 배경에 맞춰 조정할 수 있습니다. 작업마다 같은 방식으로 쓸 수 있어 수정도 쉽습니다.",
-     "ja": "背景と前景をつなぐと、前景の色を背景に合わせて調整できます。毎回同じ手順で使えるため、修正も簡単です。",
-     "en": "Connect the background and the foreground, then adjust the foreground color to the background. The same setup works for every shot, which keeps revisions simple."
+     "ko": "입력 1에 배경, 입력 2에 전경을 연결하고 Analyze를 누르면, 두 영상의 평균 색을 바탕으로 보정값이 자동으로 설정됩니다. 보정이 지나치지 않도록 상한과 하한을 두었습니다.",
+     "ja": "入力1に背景、入力2に前景をつなぎ、Analyzeを押すと、両方の平均色から補正値が自動で設定されます。補正が極端にならないよう、上限と下限を設けています。",
+     "en": "Connect the background to input 1 and the foreground to input 2, then press Analyze. Correction values are set from the average color of both, within upper and lower limits so the result never goes extreme."
+    }
+   },
+   {
+    "h": {
+     "ko": "조절",
+     "ja": "調整",
+     "en": "Controls"
+    },
+    "p": {
+     "ko": "Amount와 Mix 슬라이더로 강도를 조절하고, 밝기·채도·색상·자동 합성을 각각 켜고 끌 수 있습니다.",
+     "ja": "AmountとMixのスライダーで強さを調整でき、明るさ・彩度・色相・自動合成はそれぞれ切り替えられます。",
+     "en": "Amount and Mix sliders set the strength, and brightness, saturation, hue and auto merge can each be switched on or off."
     }
    },
    {
@@ -722,12 +752,53 @@ window.SITE = {
      "en": "Result"
     },
     "p": {
-     "ko": "작업 시간을 줄이고, 샷마다 색 보정의 기준이 흔들리지 않습니다.",
-     "ja": "作業時間を短縮でき、ショットごとの色補正の基準がぶれません。",
-     "en": "Saves time and keeps the color-correction standard steady from shot to shot."
+     "ko": "버튼 한 번으로 자연스러운 기본 보정이 만들어져, 세부 조정에 더 많은 시간을 쓸 수 있습니다.",
+     "ja": "ワンクリックで自然な下地ができ、細かい調整に時間を使えます。",
+     "en": "One click gives a natural base, leaving more time for fine tuning."
     }
    }
   ],
-  "tools": "Nuke"
+  "note": {
+   "ko": "분석은 현재 프레임 전체의 평균 색을 사용합니다. 출발점으로 쓰고, 마지막은 눈으로 보며 조정해 주세요.",
+   "ja": "解析は現在のフレーム全体の平均色を使います。出発点として使い、最後は目で見て調整してください。",
+   "en": "The analysis uses the average color of the whole current frame. Use it as a starting point and finish by eye."
+  },
+  "dl": {
+   "file": "tools/auto_color_match.py",
+   "btn": {
+    "ko": "auto_color_match.py 다운로드",
+    "ja": "auto_color_match.py をダウンロード",
+    "en": "Download auto_color_match.py"
+   },
+   "steps": [
+    {
+     "ko": "위 버튼으로 auto_color_match.py를 다운로드합니다.",
+     "ja": "上のボタンから auto_color_match.py をダウンロードします。",
+     "en": "Download auto_color_match.py with the button above."
+    },
+    {
+     "ko": "~/.nuke 폴더에 파일을 넣습니다. (Windows: C:/Users/사용자이름/.nuke, macOS/Linux: ~/.nuke)",
+     "ja": "~/.nuke フォルダにファイルを入れます。（Windows: C:/Users/ユーザー名/.nuke、macOS/Linux: ~/.nuke）",
+     "en": "Put the file in your ~/.nuke folder. (Windows: C:/Users/<your name>/.nuke, macOS/Linux: ~/.nuke)"
+    },
+    {
+     "ko": "~/.nuke/menu.py 에 아래 두 줄을 추가합니다. 파일이 없으면 새로 만듭니다.",
+     "ja": "~/.nuke/menu.py に次の2行を追加します。ファイルがなければ新しく作ります。",
+     "en": "Add the two lines below to ~/.nuke/menu.py. Create the file if it does not exist."
+    },
+    {
+     "ko": "Nuke를 재시작하면 MyTools > Auto Color Match (Ctrl+Alt+M) 로 불러올 수 있습니다.",
+     "ja": "Nukeを再起動すると、MyTools > Auto Color Match（Ctrl+Alt+M）で呼び出せます。",
+     "en": "Restart Nuke, then call it from MyTools > Auto Color Match (Ctrl+Alt+M)."
+    },
+    {
+     "ko": "배경은 입력 1, 전경은 입력 2에 연결하고 Analyze를 누릅니다.",
+     "ja": "背景を入力1、前景を入力2につなぎ、Analyzeを押します。",
+     "en": "Connect the background to input 1 and the foreground to input 2, then press Analyze."
+    }
+   ],
+   "code": "import auto_color_match\nauto_color_match.register_menu()",
+   "codeAt": 3
+  }
  }
 };
