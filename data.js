@@ -119,8 +119,6 @@ window.SITE = {
        "src": "https://player.vimeo.com/video/1252326336?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
       }
      ],
-     "hero": "vid/cleanup_hero.mp4",
-     "hover": "vid/cleanup_sq.mp4",
      "period": {
       "ko": "약 1주",
       "ja": "約1週間",
@@ -172,8 +170,6 @@ window.SITE = {
        "en": "Wires crossing the skin were removed using clean areas of the face."
       }
      ],
-     "hero": "vid/wire_hero.mp4",
-     "hover": "vid/wire_sq.mp4",
      "period": {
       "ko": "약 1주",
       "ja": "約1週間",
@@ -210,8 +206,6 @@ window.SITE = {
        "en": "I separated the performer from the background using Tracker and Roto nodes."
       }
      ],
-     "hero": "vid/roto_hero.mp4",
-     "hover": "vid/roto_sq.mp4",
      "period": {
       "ko": "약 5주",
       "ja": "約5週間",
@@ -267,8 +261,6 @@ window.SITE = {
        ]
       }
      ],
-     "hero": "vid/keying_hero.mp4",
-     "hover": "vid/keying_sq.mp4",
      "period": {
       "ko": "약 2주",
       "ja": "約2週間",
@@ -299,8 +291,6 @@ window.SITE = {
        "src": "https://player.vimeo.com/video/1255128291?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
       }
      ],
-     "hero": "vid/matte2_hero.mp4",
-     "hover": "vid/matte2_sq.mp4",
      "process": [
       {
        "ko": "사용한 에셋입니다. (Post-Apocalyptic Factory – Overgrown Factory Facility & Vehicles / Indus North)",
@@ -406,8 +396,6 @@ window.SITE = {
        "en": "I finished by adding a slight fog behind the performer with a Noise node."
       }
      ],
-     "hero": "vid/matte_hero.mp4",
-     "hover": "vid/matte_sq.mp4",
      "period": {
       "ko": "약 7주",
       "ja": "約7週間",
@@ -417,7 +405,6 @@ window.SITE = {
    ]
   }
  ],
- "reelPoster": "img/home_poster.jpg",
  "school": {
   "name": {
    "ko": "학교 작업",
@@ -636,7 +623,21 @@ window.SITE = {
     },
     "dir": "img/stamp/shot_",
     "count": 24,
-    "thumb": "img/stamp/shot_thumb.png"
+    "thumb": "img/stamp/shot_thumb.png",
+    "docs": [
+     {
+      "label": {
+       "ko": "캐릭터 시트",
+       "ja": "キャラクターシート",
+       "en": "Character Sheet"
+      },
+      "img": "img/stamp/shot_sheet.webp",
+      "cols": 1,
+      "rows": 1,
+      "n": 1,
+      "ratio": "2400/1161"
+     }
+    ]
    },
    {
     "name": {
@@ -645,15 +646,88 @@ window.SITE = {
      "en": "JJICKUMMY"
     },
     "desc": {
-     "ko": "‘찍찍’과 구미젤리의 ‘구미’를 합쳐 만든 이름의 생쥐 캐릭터 (분홍·노랑·초록 세 마리)",
-     "ja": "「チクチク」と「グミ」を合わせて名付けた、ネズミのキャラクター（ピンク・黄色・緑の3匹）",
-     "en": "A mouse character named by combining “jjik-jjik” (squeak) and “gummy” (pink, yellow and green trio)"
+     "ko": "‘찍찍’과 구미젤리의 ‘구미’를 합쳐 만든 이름의, 구미젤리를 닮은 생쥐 캐릭터",
+     "ja": "「チクチク」と「グミ」を合わせて名付けた、グミキャンディのようなネズミのキャラクター",
+     "en": "A gummy-candy-like mouse character, named by combining “jjik-jjik” (squeak) and “gummy”"
     },
     "dir": "img/stamp/ssikummy_",
     "count": 24,
-    "thumb": "img/stamp/ssikummy_thumb.png"
+    "thumb": "img/stamp/ssikummy_thumb.png",
+    "docs": [
+     {
+      "label": {
+       "ko": "캐릭터 시트",
+       "ja": "キャラクターシート",
+       "en": "Character Sheet"
+      },
+      "img": "img/stamp/ssikummy_sheet.webp",
+      "cols": 1,
+      "rows": 1,
+      "n": 1,
+      "ratio": "2400/989"
+     }
+    ]
    }
   ]
  },
- "homeBg": "vid/home_bg.mp4"
+ "homeClip": {
+  "sec": 2.5,
+  "start": 1
+ },
+ "nuke": {
+  "title": {
+   "ko": "Nuke Tool",
+   "ja": "Nuke Tool",
+   "en": "Nuke Tool"
+  },
+  "sub": {
+   "ko": "배경 · 전경 색 보정",
+   "ja": "背景・前景のカラーマッチング",
+   "en": "Background / Foreground Color Match"
+  },
+  "lead": {
+   "ko": "합성에서 가장 시간이 걸리는 ‘전경 인물과 배경의 색 맞추기’를 빠르고 일정하게 할 수 있도록 Nuke에서 직접 만든 툴입니다.",
+   "ja": "合成で時間のかかる「前景の人物と背景の色合わせ」を、素早く安定して行えるよう、Nukeで自作したツールです。",
+   "en": "A tool I built in Nuke to make matching the color of a keyed foreground to its background faster and more consistent."
+  },
+  "points": [
+   {
+    "h": {
+     "ko": "목적",
+     "ja": "目的",
+     "en": "Purpose"
+    },
+    "p": {
+     "ko": "키잉한 전경이 배경 위에서 ‘따로 노는’ 느낌을 줄이고, 배경의 색과 밝기에 자연스럽게 어울리도록 보정합니다.",
+     "ja": "キーイングした前景が背景から浮いて見えないよう、背景の色と明るさになじませます。",
+     "en": "Reduces the “pasted-on” look of a keyed foreground so it sits naturally in the color and brightness of the background."
+    }
+   },
+   {
+    "h": {
+     "ko": "사용 방법",
+     "ja": "使い方",
+     "en": "How it works"
+    },
+    "p": {
+     "ko": "배경과 전경을 연결하면 전경의 색을 배경에 맞춰 조정할 수 있습니다. 작업마다 같은 방식으로 쓸 수 있어 수정도 쉽습니다.",
+     "ja": "背景と前景をつなぐと、前景の色を背景に合わせて調整できます。毎回同じ手順で使えるため、修正も簡単です。",
+     "en": "Connect the background and the foreground, then adjust the foreground color to the background. The same setup works for every shot, which keeps revisions simple."
+    }
+   },
+   {
+    "h": {
+     "ko": "효과",
+     "ja": "効果",
+     "en": "Result"
+    },
+    "p": {
+     "ko": "작업 시간을 줄이고, 샷마다 색 보정의 기준이 흔들리지 않습니다.",
+     "ja": "作業時間を短縮でき、ショットごとの色補正の基準がぶれません。",
+     "en": "Saves time and keeps the color-correction standard steady from shot to shot."
+    }
+   }
+  ],
+  "tools": "Nuke"
+ }
 };
