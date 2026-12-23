@@ -123,6 +123,9 @@ window.SITE = {
       "ko": "약 1주",
       "ja": "約1週間",
       "en": "About 1 week"
+     },
+     "beforeVideo": {
+      "src": "https://player.vimeo.com/video/1257532976?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
      }
     }
    ]
@@ -174,6 +177,9 @@ window.SITE = {
       "ko": "약 1주",
       "ja": "約1週間",
       "en": "About 1 week"
+     },
+     "beforeVideo": {
+      "src": "https://player.vimeo.com/video/1257533556?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
      }
     }
    ]
@@ -210,6 +216,9 @@ window.SITE = {
       "ko": "약 5주",
       "ja": "約5週間",
       "en": "About 5 weeks"
+     },
+     "beforeVideo": {
+      "src": "https://player.vimeo.com/video/1257532997?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
      }
     }
    ]
@@ -265,6 +274,9 @@ window.SITE = {
       "ko": "약 2주",
       "ja": "約2週間",
       "en": "About 2 weeks"
+     },
+     "beforeVideo": {
+      "src": "https://player.vimeo.com/video/1257529669?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
      }
     }
    ]
@@ -353,6 +365,9 @@ window.SITE = {
       "ko": "약 7주",
       "ja": "約7週間",
       "en": "About 7 weeks"
+     },
+     "beforeVideo": {
+      "src": "https://player.vimeo.com/video/1257533457?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
      }
     },
     {
@@ -400,6 +415,9 @@ window.SITE = {
       "ko": "약 7주",
       "ja": "約7週間",
       "en": "About 7 weeks"
+     },
+     "beforeVideo": {
+      "src": "https://player.vimeo.com/video/1257533455?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
      }
     }
    ]
@@ -442,7 +460,8 @@ window.SITE = {
       },
       "videos": [
        {
-        "src": "https://player.vimeo.com/video/1255702139?h=710eba5652&title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
+        "src": "https://player.vimeo.com/video/1255702139?h=710eba5652&title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479",
+        "tt": true
        }
       ],
       "tools": "Unreal Engine, Premiere Pro",
@@ -450,6 +469,18 @@ window.SITE = {
        "ko": "12주",
        "ja": "12週間",
        "en": "12 weeks"
+      },
+      "part": {
+       "label": {
+        "ko": "담당 파트",
+        "ja": "担当パート",
+        "en": "My Part"
+       },
+       "videos": [
+        {
+         "src": "https://player.vimeo.com/video/1257528276?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
+        }
+       ]
       }
      },
      {
@@ -475,7 +506,8 @@ window.SITE = {
       },
       "videos": [
        {
-        "src": "https://player.vimeo.com/video/1255702151?h=17841aad3a&title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
+        "src": "https://player.vimeo.com/video/1255702151?h=17841aad3a&title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479",
+        "tt": true
        }
       ],
       "tools": "CLIP STUDIO PAINT, Premiere Pro",
@@ -509,7 +541,19 @@ window.SITE = {
         "n": 1,
         "ratio": "2576/1098"
        }
-      ]
+      ],
+      "part": {
+       "label": {
+        "ko": "담당 파트",
+        "ja": "担当パート",
+        "en": "My Part"
+       },
+       "videos": [
+        {
+         "src": "https://player.vimeo.com/video/1257528298?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
+        }
+       ]
+      }
      }
     ]
    },
@@ -690,7 +734,6 @@ window.SITE = {
    "ja": "前景の人物と背景の色を合わせる時間を短縮できるよう、Nukeで自作したツールです。",
    "en": "A tool I built in Nuke to cut down the time it takes to match the color of a foreground person to the background."
   },
-  "ratio": "4 / 3",
   "videos": [
    {
     "src": "https://player.vimeo.com/video/1257403914?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
