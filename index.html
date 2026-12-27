@@ -228,6 +228,7 @@ html.dtl #home{display:none}
 /* 모달 */
 .rm{position:fixed;inset:0;z-index:80;background:rgba(10,10,14,.9);display:grid;place-items:center;animation:vin .3s ease-out}
 .rm video{width:min(1180px,92vw);max-height:84svh;background:#000;border-radius:4px;box-shadow:0 20px 80px rgba(0,0,0,.6)}
+.rm iframe{width:min(1180px,92vw,calc(84svh * 1.7778));aspect-ratio:16/9;border:0;background:#000;border-radius:4px;box-shadow:0 20px 80px rgba(0,0,0,.6)}
 .rm .x{position:absolute;right:max(14px,2vw);top:max(14px,2vw);width:46px;height:46px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:26px;line-height:1;transition:background .2s}
 .rm .x:hover{background:rgba(255,255,255,.28)}
 #lb{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.72);display:grid;place-items:center;cursor:pointer}
@@ -359,14 +360,20 @@ function vcompare(w,u,vid,bef,fb){
   pb.onclick=()=>{if(!A)return;playing?pause():play()};
   sk.oninput=()=>{if(!A)return;seeking=true;seek(sk.value/1000*dur)};sk.onchange=()=>{seeking=false};
   fs.onclick=()=>{const f=r.requestFullscreen||r.webkitRequestFullscreen;if(f)f.call(r)};
-  vsdk().then(()=>{A=new Vimeo.Player(fa);B=new Vimeo.Player(fbf);return Promise.all([A.ready(),B.ready()])})
-    .then(()=>Promise.all([A.setVolume(0),B.setVolume(0),A.getDuration().then(d=>{dur=d})]))
-    .then(()=>Promise.all([A.pause(),B.pause()])).then(()=>Promise.all([A.setCurrentTime(0),B.setCurrentTime(0)]))
-    .then(()=>{r.classList.add("rdy");ui();play();
-      A.on("timeupdate",d=>{cur=d.seconds;ui()});A.on("ended",()=>{seek(0);play()});
+  let dead=false,okd=false;
+  const bail=()=>{if(okd||dead)return;dead=true;try{A&&A.destroy();B&&B.destroy()}catch(e){}if(fb)fb(r)};
+  const tmo=(p,ms)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j(new Error("timeout")),ms))]);
+  const wd=setTimeout(bail,10000);
+  vsdk().then(()=>{A=new Vimeo.Player(fa);B=new Vimeo.Player(fbf);return tmo(Promise.all([A.ready(),B.ready()]),10000)})
+    .then(()=>{if(dead)return;okd=true;clearTimeout(wd);r.classList.add("rdy");
+      A.setVolume(0).catch(()=>{});B.setVolume(0).catch(()=>{});
+      tmo(A.getDuration(),4000).then(d=>{dur=d;ui()}).catch(()=>{});
+      play();
+      A.on("timeupdate",d=>{cur=d.seconds;if(d.duration)dur=d.duration;ui()});
+      A.on("ended",()=>{seek(0);play()});
       const iv=setInterval(()=>{if(!r.isConnected){clearInterval(iv);try{A.destroy();B.destroy()}catch(e){}return}
         if(playing)B.getCurrentTime().then(tb=>{if(Math.abs(tb-cur)>.25)B.setCurrentTime(cur).catch(()=>{})}).catch(()=>{})},900)})
-    .catch(()=>{if(fb)fb(r)});
+    .catch(()=>{clearTimeout(wd);bail()});
   return r}
 function slider(w,u,ba){
   const b=h("div","ba"),a=h("img"),f=h("img","b");
@@ -450,11 +457,13 @@ function dust(){
   if("IntersectionObserver" in window)new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis)go()}),{threshold:0}).observe($("home"));else go();
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&vis)go()});go()}
 function reelOpen(){
-  const o=h("div","rm"),v=h("video"),x=h("button","x","×");x.type="button";x.setAttribute("aria-label","Close");
-  v.src=S.reel;v.controls=true;v.autoplay=true;v.playsInline=true;o.append(v,x);document.body.appendChild(o);document.documentElement.classList.add("lock");
-  const close=()=>{v.pause();o.remove();document.documentElement.classList.remove("lock");removeEventListener("keydown",k,true)},k=e=>{if(e.key==="Escape")close()};
+  const vm=/vimeo\.com\/video\/(\d+)/.exec(S.reel||""),o=h("div","rm"),v=h(vm?"iframe":"video"),x=h("button","x","×");x.type="button";x.setAttribute("aria-label","Close");
+  if(vm){v.src="https://player.vimeo.com/video/"+vm[1]+"?autoplay=1&title=0&byline=0&portrait=0&dnt=1&app_id=58479";v.allow="autoplay; fullscreen; picture-in-picture";v.setAttribute("allowfullscreen","");v.title="Showreel";v.className="rmv"}
+  else{v.src=S.reel;v.controls=true;v.autoplay=true;v.playsInline=true}
+  o.append(v,x);document.body.appendChild(o);document.documentElement.classList.add("lock");
+  const close=()=>{if(!vm)v.pause();o.remove();document.documentElement.classList.remove("lock");removeEventListener("keydown",k,true)},k=e=>{if(e.key==="Escape")close()};
   x.onclick=close;o.onclick=e=>{if(e.target===o)close()};addEventListener("keydown",k,true);
-  const p=v.play();if(p&&p.catch)p.catch(()=>{});
+  if(!vm){const p=v.play();if(p&&p.catch)p.catch(()=>{})}
 }
 
 /* ---------- 언어 ---------- */

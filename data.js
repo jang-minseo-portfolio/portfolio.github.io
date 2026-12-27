@@ -18,7 +18,7 @@ window.SITE = {
   "Unreal Engine",
   "Whik Studio"
  ],
- "reel": "vid/showreel.mp4",
+ "reel": "https://player.vimeo.com/video/1257769098",
  "education": [
   {
    "period": "2018",
@@ -202,7 +202,7 @@ window.SITE = {
      "before": "img/work02_before.jpg",
      "videos": [
       {
-       "src": "https://player.vimeo.com/video/1252326397?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
+       "src": "https://player.vimeo.com/video/1257736572?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
       }
      ],
      "process": [
