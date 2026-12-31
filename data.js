@@ -18,7 +18,7 @@ window.SITE = {
   "Unreal Engine",
   "Whik Studio"
  ],
- "reel": "https://player.vimeo.com/video/1257769098",
+ "reel": "https://player.vimeo.com/video/1258898762",
  "education": [
   {
    "period": "2018",
@@ -202,7 +202,7 @@ window.SITE = {
      "before": "img/work02_before.jpg",
      "videos": [
       {
-       "src": "https://player.vimeo.com/video/1257736572?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
+       "src": "https://player.vimeo.com/video/1258896305?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
       }
      ],
      "process": [
@@ -218,7 +218,8 @@ window.SITE = {
       "en": "About 5 weeks"
      },
      "beforeVideo": {
-      "src": "https://player.vimeo.com/video/1257532997?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
+      "src": "https://player.vimeo.com/video/1257532997?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479",
+      "speed": 0.5
      }
     }
    ]
@@ -368,6 +369,10 @@ window.SITE = {
      },
      "beforeVideo": {
       "src": "https://player.vimeo.com/video/1257533457?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
+     },
+     "model": {
+      "tex": "0d659e8443064afb8809fe41c55310b8",
+      "wire": "0dd4206ded8b408da2e6d1ba1d8e49ce"
      }
     },
     {
@@ -381,7 +386,7 @@ window.SITE = {
      "before": "img/work04_before.jpg",
      "videos": [
       {
-       "src": "https://player.vimeo.com/video/1254452409?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
+       "src": "https://player.vimeo.com/video/1258896372?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
       }
      ],
      "process": [
@@ -418,6 +423,10 @@ window.SITE = {
      },
      "beforeVideo": {
       "src": "https://player.vimeo.com/video/1257533455?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
+     },
+     "model": {
+      "tex": "5fe2f1e9a0264fa5971032a03cad07e8",
+      "wire": "f5729b9f95ec426ca0182fbaba55d720"
      }
     }
    ]
@@ -842,6 +851,28 @@ window.SITE = {
    ],
    "code": "import auto_color_match\nauto_color_match.register_menu()",
    "codeAt": 3
+  }
+ },
+ "modelUI": {
+  "tab": {
+   "ko": "모델링",
+   "ja": "モデリング",
+   "en": "Modeling"
+  },
+  "ao": {
+   "ko": "AO",
+   "ja": "AO",
+   "en": "AO"
+  },
+  "wire": {
+   "ko": "와이어프레임",
+   "ja": "ワイヤーフレーム",
+   "en": "Wireframe"
+  },
+  "tex": {
+   "ko": "텍스처",
+   "ja": "テクスチャ",
+   "en": "Texture"
   }
  }
 };
