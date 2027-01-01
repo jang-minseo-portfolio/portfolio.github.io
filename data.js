@@ -163,9 +163,9 @@ window.SITE = {
        ]
       },
       {
-       "ko": "만들어 둔 클린 플레이트를 이용해 와이어를 지웠습니다.",
-       "ja": "作成したクリーンプレートを使って、ワイヤーを消しました。",
-       "en": "I erased the wires using the clean plate I had made.",
+       "ko": "만들어 둔 클린 플레이트를 이용해 하늘의 와이어를 지웠습니다.",
+       "ja": "作成したクリーンプレートを使って、空のワイヤーを消しました。",
+       "en": "I erased the wires in the sky using the clean plate I had made.",
        "img": [
         "img/p/wr_woman.jpg"
        ]
@@ -213,9 +213,9 @@ window.SITE = {
      ],
      "process": [
       {
-       "ko": "Tracker 노드와 Roto 노드를 사용해 인물을 배경에서 분리했습니다.",
-       "ja": "TrackerノードとRotoノードを使い、人物を背景から切り離しました。",
-       "en": "I separated the performer from the background using Tracker and Roto nodes."
+       "ko": "로토스코핑을 한 뒤 배경과 합성하고, 카메라 움직임을 추가했습니다.",
+       "ja": "ロトスコーピングを行った後、背景と合成し、カメラの動きを加えました。",
+       "en": "After rotoscoping, I composited the result with the background and added camera movement."
       }
      ],
      "period": {
