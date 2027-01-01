@@ -593,7 +593,10 @@ function modelTab(w,u){
   /* 한 모델에 텍스처가 들어 있는 경우: AO·와이어프레임에서는 베이스 컬러 텍스처를 끄고 밝은 회색 단색으로 표시 */
   const clay=(o,on)=>{if(!o.mats||o.clayOn===on)return;o.clayOn=on;
     o.mats.forEach(orig=>{try{const mt=JSON.parse(JSON.stringify(orig));
-      if(on){const ch=mt.channels||{};["AlbedoPBR","DiffuseColor","DiffusePBR"].forEach(k=>{if(ch[k]){ch[k].enable=true;ch[k].color=[.6,.6,.6];delete ch[k].texture;delete ch[k].factor}})}
+      if(on){const ch=mt.channels||{},set=(k,f)=>{if(ch[k]){ch[k].enable=true;delete ch[k].texture;Object.assign(ch[k],f)}},off=k=>{if(ch[k])ch[k].enable=false};
+        ["AlbedoPBR","DiffuseColor","DiffusePBR"].forEach(k=>set(k,{color:[.6,.6,.6]}));
+        set("MetalnessPBR",{factor:0});set("RoughnessPBR",{factor:.85});set("GlossinessPBR",{factor:.15});set("SpecularF0",{factor:.5});
+        ["EmitColor","NormalMap","BumpMap","AOPBR","CavityPBR","SpecularColor","SpecularPBR","ClearCoat","ClearCoatNormalMap","ClearCoatRoughness","SheenPBR","Matcap","DisplacementMap","SubsurfaceScattering","SubsurfaceTranslucency"].forEach(off)}
       o.api.setMaterial(mt,()=>{})}catch(e){}})};
   const apply=(o,m)=>{if(!o.api||!o.ready){o.pend=m;return}o.pend=null;const wf=m==="wire",ao=m==="ao";if(o.clay)clay(o,m!=="tex");
     try{o.api.setWireframe(wf,{color:"000000FF"})}catch(e){}

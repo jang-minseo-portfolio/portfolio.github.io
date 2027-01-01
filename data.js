@@ -18,7 +18,7 @@ window.SITE = {
   "Unreal Engine",
   "Whik Studio"
  ],
- "reel": "https://player.vimeo.com/video/1258898762",
+ "reel": "https://player.vimeo.com/video/1259127970",
  "education": [
   {
    "period": "2018",
@@ -453,17 +453,17 @@ window.SITE = {
        ]
       },
       {
-       "ko": "색 보정 후 그림자를 추가했습니다.",
-       "ja": "カラーコレクション後、影を追加しました。",
-       "en": "After color correction, I added shadows.",
+       "ko": "인물을 합성한 후 그림자를 추가했습니다.",
+       "ja": "人物を合成した後、影を追加しました。",
+       "en": "After compositing the performer, I added shadows.",
        "img": [
         "img/p/m2_4.jpg"
        ]
       },
       {
-       "ko": "인물 뒤에 옅은 안개를 더하고 피사계심도를 넣어 마무리했습니다.",
-       "ja": "人物の後ろにうっすらと霧を加え、被写界深度を入れて仕上げました。",
-       "en": "I finished by adding a light fog behind the performer and applying depth of field.",
+       "ko": "색 보정 후 인물 뒤에 옅은 안개를 더하고 피사계심도를 넣어 마무리했습니다.",
+       "ja": "色補正後、人物の後ろにうっすらと霧を加え、被写界深度を入れて仕上げました。",
+       "en": "After color correction, I finished by adding a light fog behind the performer and applying depth of field.",
        "img": [
         "img/p/m2_5.jpg"
        ]
