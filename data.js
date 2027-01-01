@@ -98,9 +98,9 @@ window.SITE = {
      "before": "img/work01_before.jpg",
      "process": [
       {
-       "ko": "트래킹 후 프로젝트 노드로 깨끗한 벽면을 덧씌웠습니다. 인물의 몸은 Roto 노드로 가려지지 않게 살리고, 그림자는 Roto와 Grade 노드로 새로 만들었습니다.",
-       "ja": "トラッキング後、Projectノードできれいな壁面を重ねました。人物の体はRotoノードで隠れないように残し、影はRotoノードとGradeノードで新しく作りました。",
-       "en": "After tracking, I projected a clean wall over the stained area. The performer's body was kept unobscured with a Roto node, and the shadow was rebuilt with Roto and Grade nodes.",
+       "ko": "트래킹 후 포토샵에서 작업한 깨끗한 벽면을 덧씌웠습니다. 인물의 몸은 가려지지 않게 살리고, 그림자도 새로 만들었습니다.",
+       "ja": "トラッキング後、Photoshopで作成したきれいな壁面を重ねました。人物の体は隠れないように残し、影も新しく作りました。",
+       "en": "After tracking, I overlaid a clean wall I had prepared in Photoshop. The performer's body was kept unobscured, and I rebuilt the shadow as well.",
        "img": [
         "img/p/cu1.jpg"
        ]
@@ -155,12 +155,7 @@ window.SITE = {
       {
        "ko": "트래킹한 영상을 Photoshop으로 가져와 클린 플레이트를 만들었습니다.",
        "ja": "トラッキングした映像をPhotoshopに取り込み、クリーンプレートを作りました。",
-       "en": "I brought the tracked footage into Photoshop and built a clean plate."
-      },
-      {
-       "ko": "만들어 둔 클린 플레이트와 Roto를 이용해 와이어를 지웠습니다.",
-       "ja": "作成したクリーンプレートとRotoを使い、ワイヤーを消しました。",
-       "en": "Using the clean plate and Roto, I erased the wires.",
+       "en": "I brought the tracked footage into Photoshop and built a clean plate.",
        "slider": [
         "img/p/wr1.jpg",
         "img/p/wr2.jpg",
@@ -168,9 +163,20 @@ window.SITE = {
        ]
       },
       {
+       "ko": "만들어 둔 클린 플레이트를 이용해 와이어를 지웠습니다.",
+       "ja": "作成したクリーンプレートを使って、ワイヤーを消しました。",
+       "en": "I erased the wires using the clean plate I had made.",
+       "img": [
+        "img/p/wr_woman.jpg"
+       ]
+      },
+      {
        "ko": "피부 위를 지나는 와이어는 가려지지 않은 얼굴 피부를 가져와 지웠습니다.",
        "ja": "肌の上を通るワイヤーは、隠れていない顔の肌を使って消しました。",
-       "en": "Wires crossing the skin were removed using clean areas of the face."
+       "en": "Wires crossing the skin were removed using clean areas of the face.",
+       "img": [
+        "img/wire_removal.jpg"
+       ]
       }
      ],
      "period": {
@@ -218,8 +224,7 @@ window.SITE = {
       "en": "About 5 weeks"
      },
      "beforeVideo": {
-      "src": "https://player.vimeo.com/video/1257532997?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479",
-      "speed": 0.5
+      "src": "https://player.vimeo.com/video/1257532997?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
      }
     }
    ]
@@ -247,9 +252,9 @@ window.SITE = {
      ],
      "process": [
       {
-       "ko": "Keyer 노드로 인물의 소프트 매트와 하드 매트를 추출해 배경과 합성했습니다.",
-       "ja": "Keyerノードで人物のソフトマットとハードマットを抽出し、背景と合成しました。",
-       "en": "I pulled soft and hard mattes of the performer with a Keyer node and composited them over the background.",
+       "ko": "키잉을 통해 인물을 기존 배경과 분리한 뒤 새로운 배경과 합성했습니다.",
+       "ja": "キーイングで人物を元の背景から切り離し、新しい背景と合成しました。",
+       "en": "I separated the performer from the original background through keying, then composited them onto a new background.",
        "img": [
         "img/p/ky1.jpg"
        ]
@@ -263,9 +268,9 @@ window.SITE = {
        ]
       },
       {
-       "ko": "입술을 트래킹하고 Roto 노드로 입술만 분리했습니다. 잡티와 같은 방법으로 입술의 각질을 없애고, 살짝 블러를 주고 채도를 올렸습니다. Grade와 ColorCorrect 노드로 인물과 배경의 색을 맞췄습니다.",
-       "ja": "唇をトラッキングし、Rotoノードで唇だけを切り出しました。肌と同じ方法で唇の皮むけを消し、軽くぼかして彩度を上げました。GradeノードとColorCorrectノードで、人物と背景の色を合わせました。",
-       "en": "I tracked the lips and isolated them with a Roto node, removed the chapped skin the same way as the blemishes, then added a slight blur and raised the saturation. Finally, I matched the color of the performer and the background with Grade and ColorCorrect nodes.",
+       "ko": "입술의 각질을 없애고 채도를 올렸습니다. 인물과 배경의 색도 맞췄습니다.",
+       "ja": "唇の皮むけを消し、彩度を上げました。人物と背景の色も合わせました。",
+       "en": "I removed the chapped skin on the lips and raised their saturation. I also matched the colors of the performer and the background.",
        "img": [
         "img/p/ky3.jpg"
        ]
@@ -371,8 +376,41 @@ window.SITE = {
       "src": "https://player.vimeo.com/video/1257533457?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
      },
      "model": {
-      "tex": "0d659e8443064afb8809fe41c55310b8",
-      "wire": "0dd4206ded8b408da2e6d1ba1d8e49ce"
+      "objects": [
+       {
+        "name": {
+         "ko": "전봇대",
+         "ja": "電柱",
+         "en": "Utility Pole"
+        },
+        "tex": "0d659e8443064afb8809fe41c55310b8",
+        "wire": "0dd4206ded8b408da2e6d1ba1d8e49ce"
+       },
+       {
+        "name": {
+         "ko": "간판 1",
+         "ja": "看板 1",
+         "en": "Sign 1"
+        },
+        "all": "6a16a2a922304d7ca47407a1c137b076"
+       },
+       {
+        "name": {
+         "ko": "간판 2",
+         "ja": "看板 2",
+         "en": "Sign 2"
+        },
+        "all": "a15b60faade74e8fba07645d68fd9b90"
+       },
+       {
+        "name": {
+         "ko": "간판 3",
+         "ja": "看板 3",
+         "en": "Sign 3"
+        },
+        "all": "6e5abdde09254b4198d2e9ecc62f52cf"
+       }
+      ]
      }
     },
     {
@@ -391,29 +429,44 @@ window.SITE = {
      ],
      "process": [
       {
-       "ko": "Camera Tracker 노드로 인물 소스의 카메라 움직임을 고정(트래킹)했습니다.",
-       "ja": "Camera Trackerノードで、人物素材のカメラの動きをトラッキングしました。",
-       "en": "I tracked the camera movement of the performer footage with a Camera Tracker node."
+       "ko": "인물 소스의 카메라 움직임을 고정하고, 배경과 분리했습니다.",
+       "ja": "人物素材のカメラの動きを固定し、背景から切り離しました。",
+       "en": "I locked down the camera movement of the performer footage and separated the performer from the background.",
+       "img": [
+        "img/work04_before.jpg"
+       ]
       },
       {
-       "ko": "트래킹한 카메라를 Maya로 가져와 대략 배치한 뒤, Nuke에서 제대로 들어왔는지 확인하고 모델링과 텍스처링을 진행했습니다.",
-       "ja": "トラッキングしたカメラをMayaに取り込んでラフに配置し、Nukeで正しく取り込めているか確認してから、モデリングとテクスチャリングを行いました。",
-       "en": "I imported the tracked camera into Maya, roughed in the layout, confirmed in Nuke that it matched, then moved on to modeling and texturing."
+       "ko": "트래킹한 카메라를 Maya로 가져와 배치한 뒤, 모델링과 텍스처링을 진행했습니다.",
+       "ja": "トラッキングしたカメラをMayaに取り込んで配置し、モデリングとテクスチャリングを行いました。",
+       "en": "I imported the tracked camera into Maya, set up the layout, and then modeled and textured the assets.",
+       "img": [
+        "img/p/m2_2.jpg"
+       ]
       },
       {
-       "ko": "Maya 렌더링이 느려서, 오브젝트를 Nuke로 가져와 Project3D 노드로 텍스처를 입혔습니다. 배경에는 하늘과 산도 추가했습니다.",
-       "ja": "Mayaのレンダリングが遅かったため、オブジェクトをNukeに取り込み、Project3Dノードでテクスチャを貼りました。背景には空と山も追加しました。",
-       "en": "Because Maya renders were slow, I brought the objects into Nuke and textured them with Project3D nodes. A sky and mountains were added to the background."
+       "ko": "Maya에서 작업한 모델을 Nuke로 가져와 하늘과 산을 추가로 배치했습니다.",
+       "ja": "Mayaで作成したモデルをNukeに取り込み、空と山を追加で配置しました。",
+       "en": "I brought the models made in Maya into Nuke and added a sky and mountains.",
+       "img": [
+        "img/p/m2_3.jpg"
+       ]
       },
       {
        "ko": "색 보정 후 그림자를 추가했습니다.",
        "ja": "カラーコレクション後、影を追加しました。",
-       "en": "After color correction, I added shadows."
+       "en": "After color correction, I added shadows.",
+       "img": [
+        "img/p/m2_4.jpg"
+       ]
       },
       {
-       "ko": "Noise 노드로 인물 뒤에 옅은 안개를 더해 마무리했습니다.",
-       "ja": "Noiseノードで人物の後ろにうっすらと霧を加え、仕上げました。",
-       "en": "I finished by adding a slight fog behind the performer with a Noise node."
+       "ko": "인물 뒤에 옅은 안개를 더하고 피사계심도를 넣어 마무리했습니다.",
+       "ja": "人物の後ろにうっすらと霧を加え、被写界深度を入れて仕上げました。",
+       "en": "I finished by adding a light fog behind the performer and applying depth of field.",
+       "img": [
+        "img/p/m2_5.jpg"
+       ]
       }
      ],
      "period": {
@@ -426,7 +479,7 @@ window.SITE = {
      },
      "model": {
       "tex": "5fe2f1e9a0264fa5971032a03cad07e8",
-      "wire": "f5729b9f95ec426ca0182fbaba55d720"
+      "wire": "dac308b7ef0a456fb677ec78b9543006"
      }
     }
    ]
@@ -487,9 +540,14 @@ window.SITE = {
        },
        "videos": [
         {
-         "src": "https://player.vimeo.com/video/1257528276?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
+         "src": "https://player.vimeo.com/video/1259112708?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
         }
        ]
+      },
+      "synopsis": {
+       "ko": "크리스마스 이브, 아이가 잠든 것을 확인한 엄마는 양말 속 소원 쪽지를 펼쳐 보지만 글씨를 알아볼 수 없다. 아이의 소원을 알아내려 고민하던 엄마는 마침내 종합장에서 쪽지와 똑같은 단어를 발견한다. ‘언니.’ 엄마는 웃고 있는 아이의 언니 사진을 한참 바라본 뒤, 잠든 아이를 꼭 안아 준다.",
+       "ja": "クリスマスイブ、子どもが眠ったのを確かめた母親は、靴下の中の願い事のメモを開くが、文字が読めない。子どもの願いを知ろうと悩んだ末、ついにノートの中にメモと同じ言葉を見つける。「お姉ちゃん」。母親は笑顔で写る子どものお姉ちゃんの写真をしばらく見つめたあと、眠る子どもをそっと抱きしめる。",
+       "en": "On Christmas Eve, after making sure her child is asleep, a mother opens the wish note in the stocking, but she can't make out the writing. Puzzling over what her child wished for, she finally finds the same word in a notebook: \"Big sister.\" The mother gazes at a photo of the child's smiling big sister for a long moment, then holds her sleeping child close."
       }
      },
      {
@@ -562,6 +620,11 @@ window.SITE = {
          "src": "https://player.vimeo.com/video/1257528298?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
         }
        ]
+      },
+      "synopsis": {
+       "ko": "밤마다 어둠 속에서 누군가의 기척을 느낀 주인공은 불안에 잠을 이루지 못한다. 기척의 정체가 반려견은 아닐까 의심한 주인공은 반려견을 대신 지켜봐 주는 앱 ‘도기보기’를 설치한다. 화면을 확인한 주인공은 자신이 무언가를 오해했다고 생각하며 안도하지만…",
+       "ja": "夜ごと暗闇の中で誰かの気配を感じた主人公は、不安で眠れずにいる。気配の正体は愛犬ではないかと疑った主人公は、代わりに見守ってくれるアプリ「ドギボギ」をインストールする。画面を確認した主人公は、何かを勘違いしていたのだと安心するが…",
+       "en": "Night after night, the protagonist senses someone's presence in the dark and can't sleep. Suspecting that the presence might be their dog, they install \"Dogibogi,\" an app that watches over pets on their behalf. Checking the screen, the protagonist feels relieved, thinking they had misunderstood something, but…"
       }
      }
     ]
@@ -608,7 +671,12 @@ window.SITE = {
         "n": 4,
         "ratio": "1200/1697"
        }
-      ]
+      ],
+      "synopsis": {
+       "ko": "은행을 습격한 종이 도둑들. 기뻐하는 것도 잠시, 스테이플러 경찰에게 쫓기게 된다. 도망치려 하지만 이내 경찰들에게 포위되고, 결국 붙잡히면서 마을은 다시 평화를 되찾는다.",
+       "ja": "銀行を襲った紙泥棒たち。喜んだのも束の間、ホチキス警察に追われることになる。逃げようとするがすぐに警官たちに包囲され、ついに捕まって、町は再び平和を取り戻す。",
+       "en": "Paper thieves rob a bank. Their joy is short-lived, as they soon find themselves chased by the stapler police. They try to escape but are quickly surrounded, and once they are finally caught, the town returns to peace."
+      }
      },
      {
       "title": {
@@ -645,7 +713,12 @@ window.SITE = {
         "n": 5,
         "ratio": "1200/1697"
        }
-      ]
+      ],
+      "theme": {
+       "ko": "운동 종목을 소재로 한 카운트다운 애니메이션",
+       "ja": "スポーツ種目をテーマにしたカウントダウンアニメーション",
+       "en": "A countdown animation themed around sports"
+      }
      }
     ]
    }
@@ -699,9 +772,9 @@ window.SITE = {
      "en": "JJICKUMMY"
     },
     "desc": {
-     "ko": "‘찍찍’과 구미젤리의 ‘구미’를 합쳐 만든 이름의, 구미젤리를 닮은 생쥐 캐릭터",
-     "ja": "「チクチク」と「グミ」を合わせて名付けた、グミキャンディのようなネズミのキャラクター",
-     "en": "A gummy-candy-like mouse character, named by combining “jjik-jjik” (squeak) and “gummy”"
+     "ko": "쥐 울음소리를 나타내는 한국어 의성어 ‘찍’과 구미젤리의 ‘구미’를 합쳐 만든 이름의, 구미젤리를 닮은 생쥐 캐릭터",
+     "ja": "韓国語でネズミの鳴き声を表す擬音語「찍(チッ)」と、グミキャンディの「グミ」を組み合わせて名付けた、グミキャンディのようなネズミのキャラクター",
+     "en": "A gummy-candy-like mouse character, named by combining “jjik,” the Korean onomatopoeia for a mouse’s squeak, with “gummy”"
     },
     "dir": "img/stamp/ssikummy_",
     "count": 24,
@@ -745,7 +818,11 @@ window.SITE = {
   },
   "videos": [
    {
-    "src": "https://player.vimeo.com/video/1257403914?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
+    "src": {
+     "ko": "https://player.vimeo.com/video/1259119015?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479",
+     "ja": "https://player.vimeo.com/video/1259119016?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479",
+     "en": "https://player.vimeo.com/video/1259119198?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479"
+    }
    }
   ],
   "tabs": [
@@ -851,7 +928,8 @@ window.SITE = {
    ],
    "code": "import auto_color_match\nauto_color_match.register_menu()",
    "codeAt": 3
-  }
+  },
+  "vr": "1918 / 1170"
  },
  "modelUI": {
   "tab": {

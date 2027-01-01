@@ -173,6 +173,10 @@ html.dtl #home{display:none}
 .st .sm2{grid-column:2;grid-row:1;width:100%;aspect-ratio:16/9;border:1px solid #ddd;border-radius:8px;overflow:hidden;background:#eee;position:relative}
 .st .sm2>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 .st .sm2>.ba{position:absolute;inset:0;aspect-ratio:auto;border-radius:0}
+.sm2 .ex{position:absolute;right:8px;bottom:8px;z-index:4;width:34px;height:34px;border:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.sm2 .ex:hover{background:rgba(0,0,0,.85)}.sm2 .ex svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#lb .slw{position:relative;width:min(94vw,calc(88svh * var(--r)));aspect-ratio:var(--r);cursor:default;box-shadow:0 20px 80px rgba(0,0,0,.6)}
+#lb .slw>.ba{position:absolute;inset:0;aspect-ratio:auto}
 .st p{grid-column:3;grid-row:1;margin:0;font-size:15.5px;line-height:1.85}
 .st li.nop p{grid-column:2/4}.st li.nop::before{align-self:center}
 .dg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.4vw,20px)}
@@ -184,13 +188,17 @@ html.dtl #home{display:none}
 .hb.on{opacity:1;pointer-events:auto;transform:none}
 .hb:hover{background:rgba(24,24,28,.92)}
 .hb svg{width:21px;height:21px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.mbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
-.mbar button{font:500 13px/1 'Jost','Mulish','Zen Kaku Gothic New',sans-serif;letter-spacing:.08em;padding:10px 18px;border:1px solid #9a9a9a;border-radius:999px;background:transparent;color:#444;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.mobj{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.mobj button{font:500 13px/1 'Jost','Mulish','Zen Kaku Gothic New',sans-serif;letter-spacing:.08em;padding:10px 18px;border:1px solid #9a9a9a;border-radius:999px;background:transparent;color:#444;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.mobj button:hover{border-color:#222;color:#111}
+.mobj button[aria-pressed="true"]{background:#1c1c20;border-color:#1c1c20;color:#fff}
+.mbar{position:absolute;top:12px;right:56px;z-index:3;display:flex;gap:6px}
+.mbar button{font:500 12px/1 'Jost','Mulish','Zen Kaku Gothic New',sans-serif;letter-spacing:.06em;padding:8px 13px;border:1px solid rgba(0,0,0,.18);border-radius:999px;background:rgba(255,255,255,.82);color:#333;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .2s,color .2s,border-color .2s}
 .mbar button:hover{border-color:#222;color:#111}
 .mbar button[aria-pressed="true"]{background:#1c1c20;border-color:#1c1c20;color:#fff}
-.mbox{position:relative;width:100%;aspect-ratio:16/9;background:#14141a;border-radius:4px;overflow:hidden}
+.mbox{position:relative;width:100%;aspect-ratio:16/9;background:#e9e9ec;border-radius:4px;overflow:hidden}
 .mbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.ds{border-left:2px solid #8b8b8b;padding-left:clamp(14px,1.8vw,30px);min-width:0}
+.ds{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;border-left:2px solid #8b8b8b;padding-left:clamp(14px,1.8vw,30px);min-width:0}
 .ds h3{margin:0 0 14px;font:500 clamp(15px,1.4vw,22px)/1.3 'Jost','Mulish','Zen Kaku Gothic New',sans-serif;letter-spacing:.06em}
 .ds ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .ds .dsg{display:flex;align-items:center;gap:10px;margin:22px 0 10px;font:500 11px/1 'Jost','Mulish','Zen Kaku Gothic New',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#888}
@@ -199,7 +207,8 @@ html.dtl #home{display:none}
 .ds a{display:grid;grid-template-columns:54px 1fr;gap:12px;align-items:center;padding:6px;border-radius:8px;color:#777;transition:background .2s,color .2s}
 .ds a:hover{background:rgba(0,0,0,.05);color:#111}
 .ds a.on{color:#111;background:rgba(0,0,0,.07);font-weight:600}
-.ds a img{width:54px;height:54px;object-fit:cover;border-radius:6px;background:#ddd}
+.ds a,.ds img{-webkit-user-drag:none;user-drag:none}
+.ds a img{pointer-events:none;width:54px;height:54px;object-fit:cover;border-radius:6px;background:#ddd}
 .ds a.c img{object-fit:contain;background:#fff;padding:3px}
 .ds a span{font:400 14px/1.4 'Jost','Mulish','Zen Kaku Gothic New',sans-serif;min-width:0}
 .nk{padding:clamp(30px,5vw,80px) clamp(18px,4vw,70px) 80px}
@@ -295,9 +304,9 @@ const S=window.SITE,$=id=>document.getElementById(id);
 const h=(tg,c,x)=>{const e=document.createElement(tg);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const AL="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share";
 const UI={
-ko:{section:"섹션",category:"카테고리",credit:"크레딧",secv:"VFX · 컴포지트",edu:"학력",about:"기본 정보",tools:"사용 툴",team:"제작 인원",role:"담당 작업",tinfo:"기본정보",tproc:"제작 순서",period:"작업 기간",ba:"Before / After 비교",list:"작품 목록",back:"돌아가기",final:"완성 영상",stamps:"스탬프",thanks:"[끝까지 봐주셔서 진심으로 감사합니다.]"},
-ja:{section:"セクション",category:"カテゴリ",credit:"クレジット",secv:"Visual Effects（コンポジット）",edu:"学歴",about:"基本情報",tools:"使用ツール",team:"制作人数",role:"担当",tinfo:"基本情報",tproc:"制作手順",period:"制作期間",ba:"Before / After 比較",list:"作品一覧",back:"戻る",final:"完成映像",stamps:"スタンプ",thanks:"[ご覧いただき、誠にありがとうございます。]"},
-en:{section:"section",category:"category",credit:"credit",secv:"Visual Effects (Compositing)",edu:"Education",about:"Profile",tools:"Tools",team:"Team size",role:"Role",tinfo:"Info",tproc:"Process",period:"Duration",ba:"Before / After comparison",list:"Works",back:"Back",final:"Final video",stamps:"stamps",thanks:"[Thank you very much for visiting.]"}};
+ko:{section:"섹션",category:"카테고리",credit:"크레딧",secv:"VFX · 컴포지트",edu:"학력",about:"기본 정보",tools:"사용 툴",team:"제작 인원",role:"담당 작업",syn:"시놉시스",theme:"주제",tinfo:"기본정보",tproc:"제작 순서",period:"작업 기간",ba:"Before / After 비교",list:"작품 목록",back:"돌아가기",final:"완성 영상",stamps:"스탬프",thanks:"[끝까지 봐주셔서 진심으로 감사합니다.]"},
+ja:{section:"セクション",category:"カテゴリ",credit:"クレジット",secv:"Visual Effects（コンポジット）",edu:"学歴",about:"基本情報",tools:"使用ツール",team:"制作人数",role:"担当",syn:"あらすじ",theme:"テーマ",tinfo:"基本情報",tproc:"制作手順",period:"制作期間",ba:"Before / After 比較",list:"作品一覧",back:"戻る",final:"完成映像",stamps:"スタンプ",thanks:"[ご覧いただき、誠にありがとうございます。]"},
+en:{section:"section",category:"category",credit:"credit",secv:"Visual Effects (Compositing)",edu:"Education",about:"Profile",tools:"Tools",team:"Team size",role:"Role",syn:"Synopsis",theme:"Theme",tinfo:"Info",tproc:"Process",period:"Duration",ba:"Before / After comparison",list:"Works",back:"Back",final:"Final video",stamps:"stamps",thanks:"[Thank you very much for visiting.]"}};
 let lang="ja";
 try{const p=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang");if(UI[p])lang=p}catch(e){}
 const t=v=>v==null?"":typeof v==="string"?v:(v[lang]||v.ja||v.en||v.ko||"");
@@ -314,10 +323,11 @@ function vsdk(){if(window.Vimeo&&Vimeo.Player)return Promise.resolve();
   return _vs||(_vs=new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="https://player.vimeo.com/api/player.js";sc.onload=res;sc.onerror=()=>{_vs=null;rej()};document.head.appendChild(sc)}))}
 const vmBg=(id,hh)=>"https://player.vimeo.com/video/"+id+"?background=1&autoplay=1&muted=1&loop=1&controls=0&dnt=1&title=0&byline=0&portrait=0&autopause=0"+(hh?"&h="+hh:"");
 /* Vimeo에 설정한 썸네일을 그대로 사용 (Vimeo oEmbed, 한 번 받으면 브라우저에 저장) */
+const nkCur=()=>{const n=S.nuke||{};return(n._l&&n._l[lang])||n};
 function vimeoThumbs(){
-  const list=[];S.categories.forEach(c=>c.works.forEach(w=>list.push(w)));(S.school?S.school.groups:[]).forEach(g=>g.works.forEach(w=>{list.push(w);if(w.part)list.push(w.part)}));if(S.nuke&&S.nuke.videos)list.push(S.nuke);
+  const list=[];S.categories.forEach(c=>c.works.forEach(w=>list.push(w)));(S.school?S.school.groups:[]).forEach(g=>g.works.forEach(w=>{list.push(w);if(w.part)list.push(w.part)}));if(S.nuke&&S.nuke.videos){const ns=S.nuke.videos[0].src;if(ns&&typeof ns==="object"){S.nuke._l={};["ko","ja","en"].forEach(k=>{const o={videos:[{src:ns[k]||ns.ja||ns.en}]};S.nuke._l[k]=o;list.push(o)})}else list.push(S.nuke)}
   let tm=0;
-  const refresh=()=>{clearTimeout(tm);tm=setTimeout(()=>{if(st.c===3){const ps=document.querySelector(".nk .pst"),vp=document.querySelector(".nk .vp");if(ps&&S.nuke.thumb)ps.style.backgroundImage="url('"+S.nuke.thumb+"')";if(vp&&S.nuke.vr){vp.style.aspectRatio=S.nuke.vr;vp.parentNode.style.setProperty("--vr",vrNum(S.nuke.vr))}return}if(st.c<0||st.c>2)return;CATS=buildCats();const its=CATS[st.c].items;
+  const refresh=()=>{clearTimeout(tm);tm=setTimeout(()=>{if(st.c===3){const cu=nkCur(),ps=document.querySelector(".nk .pst"),vp=document.querySelector(".nk .vp");if(ps&&cu.thumb)ps.style.backgroundImage="url('"+cu.thumb+"')";if(vp&&cu.vr){vp.style.aspectRatio=cu.vr;vp.parentNode.style.setProperty("--vr",vrNum(cu.vr))}return}if(st.c<0||st.c>2)return;CATS=buildCats();const its=CATS[st.c].items;
     if(st.w>=0&&its[st.w]&&its[st.w].w&&its[st.w].w.thumb){const ps=document.querySelector(".md .vp .pst");if(ps)ps.style.backgroundImage="url('"+its[st.w].w.thumb+"')"}
     document.querySelectorAll(".tile .fig").forEach((fg,i)=>{const it=its[i];if(it&&it.src)setImg(fg,it)});
     document.querySelectorAll(".ds li a img").forEach((im,i)=>{const it=its[i];if(it&&it.src&&im.getAttribute("src")!==it.src)im.src=it.src})},80)};
@@ -395,6 +405,10 @@ function slider(w,u,ba){
   const r=h("input");r.type="range";r.min=0;r.max=100;r.value=50;r.setAttribute("aria-label",u.ba);
   r.oninput=()=>b.style.setProperty("--x",r.value+"%");
   b.append(a,f,h("span","lab l","Before"),h("span","lab r","After"),h("span","line"),r);return b}
+function sliderBox(w,u,ba){const o=h("div");o.id="lb";o.className="doc";const cl=h("button","cl","×"),b=h("div","slw");cl.type="button";cl.setAttribute("aria-label","Close");
+  b.style.setProperty("--r",String(ba[2]||1.6));b.appendChild(slider(w,u,ba.slice(0,2)));o.appendChild(b);
+  const x=()=>{o.remove();removeEventListener("keydown",kd,true)},kd=e=>{if(e.key==="Escape"){e.stopPropagation();x()}};
+  cl.onclick=x;o.appendChild(cl);o.onclick=e=>{if(e.target===o)x()};addEventListener("keydown",kd,true);document.body.appendChild(o)}
 function pgStyle(el,d,k){const c=k%d.cols,r=Math.floor(k/d.cols);
   el.style.aspectRatio=d.ratio.replace("/"," / ");el.style.backgroundImage="url('"+d.img+"')";el.style.backgroundSize=d.cols*100+"% "+d.rows*100+"%";
   el.style.backgroundPosition=(d.cols>1?c/(d.cols-1)*100:0)+"% "+(d.rows>1?r/(d.rows-1)*100:0)+"%"}
@@ -517,7 +531,7 @@ function infoRows(it,u){
   const dl=h("dl","mt"),row=(k,v)=>{dl.appendChild(h("dt",0,k));dl.appendChild(h("dd",0,v))};
   if(it.type==="c"){row(u.section,t(S.chars.name));row(u.category,t(S.chars.note));row(u.stamps,String(it.c.count));return dl}
   const w=it.w;
-  if(it.school){row(u.section,t(S.school.name)+" · "+it.group);row(u.category,t(w.kind));if(w.period)row(u.period,t(w.period));if(w.tools)row(u.tools,t(w.tools));if(w.team)row(u.team,t(w.team));if(w.role)row(u.role,t(w.role));return dl}
+  if(it.school){row(u.section,t(S.school.name)+" · "+it.group);row(u.category,t(w.kind));if(w.period)row(u.period,t(w.period));if(w.tools)row(u.tools,t(w.tools));if(w.team)row(u.team,t(w.team));if(w.role)row(u.role,t(w.role));if(w.synopsis)row(u.syn,t(w.synopsis));if(w.theme)row(u.theme,t(w.theme));return dl}
   row(u.section,u.secv);row(u.category,it.sec);if(w.period)row(u.period,t(w.period));if(w.tools)row(u.tools,t(w.tools));row(u.credit,"Compositor : "+S.name);return dl}
 function renderDetail(c,i){
   const u=UI[lang],it=CATS[c].items[i],v=h("div","dv"),m=h("div","dm"),top=h("div","dt");
@@ -541,7 +555,7 @@ function renderDetail(c,i){
   const fh=h("div","fhead"),fp=h("div","fp");md.append(fh,fp);fh.setAttribute("role","tablist");
   const info=()=>{const d=h("div");if(it.type==="v"&&it.w.summary)d.appendChild(h("p","sm",t(it.w.summary)));if(it.type==="c")d.appendChild(h("p","sm",t(it.c.desc)));d.appendChild(infoRows(it,u));return d};
   const proc=()=>{const ol=h("ol","st");(it.w.process||[]).forEach(p=>{const li=h("li"),pp=h("p",0,t(p)),src=p.img&&p.img[0];
-      if(src||p.slider){const bx=h("div","sm2");if(p.slider)bx.appendChild(slider(it.w,u,p.slider.slice(0,2)));else{const im=h("img");im.alt="";im.draggable=false;im.loading="lazy";im.src=src;bx.appendChild(im)}li.appendChild(bx)}else li.classList.add("nop");
+      if(src||p.slider){const bx=h("div","sm2");if(p.slider){bx.appendChild(slider(it.w,u,p.slider.slice(0,2)));const ex=h("button","ex");ex.type="button";ex.setAttribute("aria-label","Enlarge");ex.innerHTML='<svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';ex.onclick=e=>{e.stopPropagation();sliderBox(it.w,u,p.slider)};bx.appendChild(ex)}else{const im=h("img");im.alt="";im.draggable=false;im.loading="lazy";im.src=src;bx.appendChild(im)}li.appendChild(bx)}else li.classList.add("nop");
       li.appendChild(pp);ol.appendChild(li)});return ol};
   const tl=[{l:u.tinfo,f:info}];
   if(it.type==="v"&&it.w.part){const pt=it.w.part;tl.push({l:t(pt.label),f:()=>{const d=h("div");if(it.w.role)d.appendChild(h("p","sm",u.role+" : "+t(it.w.role)));d.appendChild(vplayer(pt.videos[0].src,it.title,pt.thumb||"",pt.vr));return d}})}
@@ -553,10 +567,10 @@ function renderDetail(c,i){
   tl.forEach((x,k)=>{const b=h("button","ft",x.l);b.type="button";b.setAttribute("role","tab");b.onclick=()=>show(k);bt.push(b);fh.appendChild(b)});
   show(0);
   /* 작품 목록 */
-  const sd=h("aside","ds");sd.appendChild(h("h3",0,u.list));let ul=null,lg;
+  const sd=h("aside","ds");["dragstart","selectstart"].forEach(ev=>sd.addEventListener(ev,e=>e.preventDefault()));sd.appendChild(h("h3",0,u.list));let ul=null,lg;
   CATS[c].items.forEach((x,k)=>{
     if(!ul||(c===1&&x.group!==lg)){lg=x.group;if(c===1)sd.appendChild(h("h4","dsg",x.group));ul=h("ul");sd.appendChild(ul)}
-    const li=h("li"),a=h("a",(k===i?"on ":"")+(x.type==="c"?"c":""));a.href="#w"+c+"-"+k;
+    const li=h("li"),a=h("a",(k===i?"on ":"")+(x.type==="c"?"c":""));a.href="#w"+c+"-"+k;a.draggable=false;
     const im=h("img");im.alt="";im.loading="lazy";im.draggable=false;if(x.src)im.src=x.src;a.append(im,h("span",0,x.title));li.appendChild(a);ul.appendChild(li)});
   v.append(m,sd);return v}
 
@@ -564,34 +578,37 @@ function renderDetail(c,i){
 let _sk=null;
 function sksdk(){if(window.Sketchfab)return Promise.resolve();
   return _sk||(_sk=new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js";sc.onload=res;sc.onerror=()=>{_sk=null;rej()};document.head.appendChild(sc)}))}
-const SKA="autoplay; fullscreen; xr-spatial-tracking",skUrl=id=>"https://sketchfab.com/models/"+id+"/embed?dnt=1";
+const SKA="autoplay; fullscreen; xr-spatial-tracking",skUrl=id=>"https://sketchfab.com/models/"+id+"/embed?dnt=1&autostart=1&preload=1";
 function skFrame(){const f=h("iframe");f.title="3D model";f.allow=SKA;f.setAttribute("allowfullscreen","");return f}
 function modelTab(w,u){
-  const M=w.model,MU=S.modelUI||{},d=h("div","mdl"),bar=h("div","mbar"),box=h("div","mbox");d.append(bar,box);
-  const bs={};let cur="tex",texF=null,wireF=null,api=null,ready=false,pend=null;
-  /* AO = SSAO 켜고 와이어프레임 끔 / 와이어프레임 = 와이어프레임 켜고 SSAO 끔 */
-  const apply=mode=>{if(!api||!ready){pend=mode;return}pend=null;const wf=mode==="wire";
-    try{api.setWireframe(wf,{color:"F2F2F2FF"})}catch(e){}
-    try{api.getPostProcessing(ps=>{const o=Object.assign({},ps||{});o.enable=true;let f=false;
-      Object.keys(o).forEach(k=>{if(/^ssao.*enable$/i.test(k)||/^enable.*ssao$/i.test(k)){o[k]=!wf;f=true}});if(!f)o.ssaoEnable=!wf;
-      try{api.setPostProcessing(o)}catch(e){}})}catch(e){}};
-  const initWire=()=>{if(wireF)return;wireF=skFrame();box.appendChild(wireF);
-    let done=false;const fb=()=>{if(done)return;done=true;wireF.src=skUrl(M.wire)},to=setTimeout(fb,20000);
-    sksdk().then(()=>{const cl=new Sketchfab("1.12.1",wireF);
-      cl.init(M.wire,{success:a=>{if(done)return;api=a;a.start();a.addEventListener("viewerready",()=>{if(done)return;done=true;clearTimeout(to);ready=true;apply(pend||cur)})},
+  const M=w.model,MU=S.modelUI||{},OB=M.objects||[M],d=h("div","mdl"),bar=h("div","mbar"),box=h("div","mbox"),ST=OB.map(()=>({}));
+  let oi=0,mode="tex";const bs={},ob=[];
+  /* tex = 와이어·AO 끔 / ao = SSAO 켬 / wire = 와이어프레임(검정) 켬 */
+  const apply=(o,m)=>{if(!o.api||!o.ready){o.pend=m;return}o.pend=null;const wf=m==="wire",ao=m==="ao";
+    try{o.api.setWireframe(wf,{color:"000000FF"})}catch(e){}
+    try{o.api.getPostProcessing(ps=>{const x=Object.assign({},ps||{});x.enable=true;let f=false;
+      Object.keys(x).forEach(k=>{if(/^ssao.*enable$/i.test(k)||/^enable.*ssao$/i.test(k)){x[k]=ao;f=true}});if(!f)x.ssaoEnable=ao;
+      try{o.api.setPostProcessing(x)}catch(e){}})}catch(e){}};
+  const initApi=(o,id)=>{if(o.apiF)return;const f=skFrame();o.apiF=f;box.insertBefore(f,bar);
+    let done=false;const fb=()=>{if(done)return;done=true;f.src=skUrl(id)},to=setTimeout(fb,20000);
+    sksdk().then(()=>{const cl=new Sketchfab("1.12.1",f);
+      cl.init(id,{success:a=>{if(done)return;o.api=a;a.start();a.addEventListener("viewerready",()=>{if(done)return;done=true;clearTimeout(to);o.ready=true;apply(o,o.pend||mode)})},
         error:()=>{clearTimeout(to);fb()},autostart:1,preload:1,dnt:1,ui_infos:1,ui_controls:1,ui_stop:0})}).catch(()=>{clearTimeout(to);fb()})};
-  const show=mode=>{cur=mode;Object.keys(bs).forEach(k=>bs[k].setAttribute("aria-pressed",k===mode));
-    if(mode==="tex"){if(!texF){texF=skFrame();texF.src=skUrl(M.tex);box.appendChild(texF)}}else initWire();
-    if(texF)texF.style.display=mode==="tex"?"":"none";if(wireF)wireF.style.display=mode==="tex"?"none":"";
-    if(mode!=="tex")apply(mode)};
-  [["ao",MU.ao],["wire",MU.wire],["tex",MU.tex]].forEach(([k,l])=>{const b=h("button",0,t(l)||k);b.type="button";b.setAttribute("aria-pressed","false");b.onclick=()=>show(k);bs[k]=b;bar.appendChild(b)});
-  show("tex");return d}
+  const show=()=>{const o=ST[oi],m=OB[oi];
+    ST.forEach(x=>{[x.texF,x.apiF].forEach(f=>{if(f)f.style.display="none"})});
+    if(m.all){initApi(o,m.all);o.apiF.style.display="";apply(o,mode)}
+    else if(mode==="tex"){if(!o.texF){o.texF=skFrame();o.texF.src=skUrl(m.tex);box.insertBefore(o.texF,bar)}o.texF.style.display=""}
+    else{initApi(o,m.wire);o.apiF.style.display="";apply(o,mode)}
+    Object.keys(bs).forEach(k=>bs[k].setAttribute("aria-pressed",k===mode));ob.forEach((b,k)=>b.setAttribute("aria-pressed",k===oi))};
+  [["ao",MU.ao],["wire",MU.wire],["tex",MU.tex]].forEach(([k,l])=>{const b=h("button",0,t(l)||k);b.type="button";b.setAttribute("aria-pressed","false");b.onclick=()=>{mode=k;show()};bs[k]=b;bar.appendChild(b)});
+  if(OB.length>1){const row=h("div","mobj");OB.forEach((m,k)=>{const b=h("button",0,t(m.name)||String(k+1));b.type="button";b.setAttribute("aria-pressed","false");b.onclick=()=>{oi=k;show()};ob.push(b);row.appendChild(b)});d.appendChild(row)}
+  box.appendChild(bar);d.appendChild(box);show();return d}
 
 /* ---------- Nuke Tool ---------- */
 function renderNuke(){const n=S.nuke||{},p=h("div","nk");
   p.appendChild(h("h1",0,t(n.title)||"Nuke Tool"));if(n.sub)p.appendChild(h("p","sub",t(n.sub)));if(n.lead)p.appendChild(h("p","nl",t(n.lead)));
   const m=h("div","nkm");p.appendChild(m);
-  const v=n.videos&&n.videos[0];if(v){m.style.setProperty("--vr",n.vr?vrNum(n.vr):1.7778);m.appendChild(vplayer(v.src,t(n.title),n.thumb||"",n.vr||"16 / 9"))}
+  const cu=nkCur(),v=n.videos&&n.videos[0];if(v){const vr=cu.vr||n.vr;m.style.setProperty("--vr",vr?vrNum(vr):1.7778);m.appendChild(vplayer(t(v.src),t(n.title),cu.thumb||n.thumb||"",vr||"16 / 9"))}
   const fh=h("div","fhead"),fp=h("div","fp");fh.setAttribute("role","tablist");m.append(fh,fp);
   const about=()=>{const d=h("div"),ol=h("ol","pt");(n.points||[]).forEach(x=>{const li=h("li");li.append(h("h3",0,t(x.h)),h("p",0,t(x.p)));ol.appendChild(li)});d.appendChild(ol);if(n.note)d.appendChild(h("p","nkn",t(n.note)));return d};
   const dl=n.dl||{},down=()=>{const d=h("div"),a=h("a","dlb");a.href=dl.file;a.setAttribute("download","");
