@@ -590,19 +590,24 @@ function modelTab(w,u){
   const M=w.model,MU=S.modelUI||{},OB=M.objects||[M],d=h("div","mdl"),bar=h("div","mbar"),box=h("div","mbox"),ST=OB.map(()=>({}));
   let oi=0,mode="tex";const bs={},ob=[];
   /* tex = 와이어·AO 끔 / ao = SSAO 켬 / wire = 와이어프레임(검정) 켬 */
-  const apply=(o,m)=>{if(!o.api||!o.ready){o.pend=m;return}o.pend=null;const wf=m==="wire",ao=m==="ao";
+  /* 한 모델에 텍스처가 들어 있는 경우: AO·와이어프레임에서는 베이스 컬러 텍스처를 끄고 밝은 회색 단색으로 표시 */
+  const clay=(o,on)=>{if(!o.mats||o.clayOn===on)return;o.clayOn=on;
+    o.mats.forEach(orig=>{try{const mt=JSON.parse(JSON.stringify(orig));
+      if(on){const ch=mt.channels||{};["AlbedoPBR","DiffuseColor","DiffusePBR"].forEach(k=>{if(ch[k]){ch[k].enable=true;ch[k].color=[.6,.6,.6];delete ch[k].texture;delete ch[k].factor}})}
+      o.api.setMaterial(mt,()=>{})}catch(e){}})};
+  const apply=(o,m)=>{if(!o.api||!o.ready){o.pend=m;return}o.pend=null;const wf=m==="wire",ao=m==="ao";if(o.clay)clay(o,m!=="tex");
     try{o.api.setWireframe(wf,{color:"000000FF"})}catch(e){}
     try{o.api.getPostProcessing(ps=>{const x=Object.assign({},ps||{});x.enable=true;let f=false;
       Object.keys(x).forEach(k=>{if(/^ssao.*enable$/i.test(k)||/^enable.*ssao$/i.test(k)){x[k]=ao;f=true}});if(!f)x.ssaoEnable=ao;
       try{o.api.setPostProcessing(x)}catch(e){}})}catch(e){}};
-  const initApi=(o,id)=>{if(o.apiF)return;const f=skFrame();o.apiF=f;box.insertBefore(f,bar);
+  const initApi=(o,id,cl)=>{if(o.apiF)return;o.clay=!!cl;const f=skFrame();o.apiF=f;box.insertBefore(f,bar);
     let done=false;const fb=()=>{if(done)return;done=true;f.src=skUrl(id)},to=setTimeout(fb,20000);
     sksdk().then(()=>{const cl=new Sketchfab("1.12.1",f);
-      cl.init(id,{success:a=>{if(done)return;o.api=a;a.start();a.addEventListener("viewerready",()=>{if(done)return;done=true;clearTimeout(to);o.ready=true;apply(o,o.pend||mode)})},
+      cl.init(id,{success:a=>{if(done)return;o.api=a;a.start();a.addEventListener("viewerready",()=>{if(done)return;done=true;clearTimeout(to);o.ready=true;if(o.clay){try{a.getMaterialList((e,ms)=>{if(!e&&ms)o.mats=JSON.parse(JSON.stringify(ms));apply(o,o.pend||mode)})}catch(e){apply(o,o.pend||mode)}}else apply(o,o.pend||mode)})},
         error:()=>{clearTimeout(to);fb()},autostart:1,preload:1,dnt:1,ui_infos:1,ui_controls:1,ui_stop:0})}).catch(()=>{clearTimeout(to);fb()})};
   const show=()=>{const o=ST[oi],m=OB[oi];
     ST.forEach(x=>{[x.texF,x.apiF].forEach(f=>{if(f)f.style.display="none"})});
-    if(m.all){initApi(o,m.all);o.apiF.style.display="";apply(o,mode)}
+    if(m.all){initApi(o,m.all,true);o.apiF.style.display="";apply(o,mode)}
     else if(mode==="tex"){if(!o.texF){o.texF=skFrame();o.texF.src=skUrl(m.tex);box.insertBefore(o.texF,bar)}o.texF.style.display=""}
     else{initApi(o,m.wire);o.apiF.style.display="";apply(o,mode)}
     Object.keys(bs).forEach(k=>bs[k].setAttribute("aria-pressed",k===mode));ob.forEach((b,k)=>b.setAttribute("aria-pressed",k===oi))};

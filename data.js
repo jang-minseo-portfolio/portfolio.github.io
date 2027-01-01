@@ -400,7 +400,7 @@ window.SITE = {
          "ja": "看板 2",
          "en": "Sign 2"
         },
-        "all": "a15b60faade74e8fba07645d68fd9b90"
+        "all": "1dffc4eb8eda4f7a905bdf7428d3ef1a"
        },
        {
         "name": {
